@@ -3,7 +3,7 @@
 > **SmashPro Fleet Equipment Passport**  
 > Version: 1.4<br>
 > Status: Shipped / Ocean Transit — Pacific Crossing<br>
-> Last Updated: 2026-11-16
+> Last Updated: 2026-11-28
 
 ---
 
@@ -355,6 +355,18 @@ Public vessel observations through November 15 support completion of the East As
 Lifecycle evidence now supports Packing Preparation, Wooden Crate, Qingdao Export Staging, Freight Booked, Factory Handoff, Vessel Assignment and Ocean Departure as complete. **Ocean Transit** is current. Container Loading remains pending because the supplier reported that port-loading photography/evidence was unavailable. Export Inspection also remains pending until documentary evidence is received.
 
 U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pending.
+
+---
+
+# November 27–28, 2026 Caribbean / Savannah Update
+
+Public vessel observations show **TALOS / 1289-045E** completed the Panama leg and departed **Colón on November 27**. On November 28 the vessel is underway in the Caribbean and is broadcasting **Savannah** as its destination.
+
+This materially strengthens the voyage-level Savannah evidence, but it does **not** establish that SP-MZIGO-26E's individual crate will discharge there. The container number and bill of lading remain unavailable, so U.S. cargo arrival stays pending until shipment-specific evidence is received.
+
+Current vessel schedules support a Savannah arrival window around **December 1–3, 2026**. The original supplier ETA of November 28 remains preserved as historical supplier evidence rather than a current arrival promise.
+
+**Current Passport journey:** Ocean Transit · Caribbean / Savannah Next.
 
 ---
 
