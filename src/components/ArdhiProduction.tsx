@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines } from '../data/ardhiFlagship';
+import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines, ardhiTrackSupplierProcedure } from '../data/ardhiFlagship';
 import { isFleetLifecycleEvent, mergePublicLifecycleEvents, publicLifecycleForAsset } from '../data/fleetLifecycle';
 import type { FleetLifecycleEvent } from '../data/fleetLifecycle';
 import '../styles/ardhi-production.css';
@@ -68,6 +68,20 @@ export function ArdhiMaintenancePlan() {
     <p className="eyebrow">Lifetime care / preparation</p><h2 id="maintenance-title">Maintenance starts with a verified baseline.</h2>
     <p>The engine label is documented: a Runtong 739 cc twin-cylinder gasoline engine on the YF380 plate. Operating time is operator-reported — roughly five field hours — with no verified hour-meter reading. Service intervals follow manufacturer guidance once its applicability to the delivered YF380 is confirmed.</p>
     {trackArticle?.state === 'published' && trackArticle.url && <p className="ardhi-field-journal-callout"><span>Field Repair 003 · Thrown track recovery</span><a href={trackArticle.url}>Read Field Repair 003</a></p>}
+    <details className="ardhi-factory-track-reference" id="ardhi-track-supplier-guidance">
+      <summary>Factory-supplied track-tensioner guidance · Nov 30, 2026</summary>
+      <div>
+        <p><strong>Source:</strong> {ardhiTrackSupplierProcedure.source}. This is supplier correspondence, not a verified maintenance specification or operator authorization.</p>
+        <p><strong>Tool identified:</strong> {ardhiTrackSupplierProcedure.tool}.</p>
+        <p>{ardhiTrackSupplierProcedure.description} <a href={ardhiTrackSupplierProcedure.referenceVideo}>Earlier supplier tensioner demonstration</a>.</p>
+        <h3>Supplier-described adjustment sequence</h3>
+        <ol>{ardhiTrackSupplierProcedure.reportedSequence.map(step => <li key={step}>{step}</li>)}</ol>
+        <h3>Safety and engineering questions still open</h3>
+        <ul>{ardhiTrackSupplierProcedure.unresolved.map(item => <li key={item}>{item}</li>)}</ul>
+        <p><strong>Recent owner observation:</strong> {ardhiTrackSupplierProcedure.followup}</p>
+        <p>Exact sag and torque values, roller/spacer modifications and a verified right-undercarriage diagnosis remain pending. Consult the OEM before acting on a supplier demonstration.</p>
+      </div>
+    </details>
     <section aria-labelledby="ardhi-active-service-title">
       <h3 id="ardhi-active-service-title">Active service items</h3>
       <p>{feedState === 'live' ? 'Reviewed Digital HQ database feed, supplemented by pending editorial records.' : feedState === 'loading' ? 'Checking Digital HQ lifecycle feed; showing last reviewed editorial records.' : 'Digital HQ lifecycle feed unavailable; showing last reviewed editorial records, which may be stale.'} An open safety-critical repair does not grant operating clearance.</p>
