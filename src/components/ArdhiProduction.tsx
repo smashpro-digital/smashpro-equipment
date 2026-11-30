@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines, ardhiTrackSupplierProcedure } from '../data/ardhiFlagship';
+import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines, ardhiTrackSupplierProcedure, ardhiTrackFieldKit } from '../data/ardhiFlagship';
 import { isFleetLifecycleEvent, mergePublicLifecycleEvents, publicLifecycleForAsset } from '../data/fleetLifecycle';
 import type { FleetLifecycleEvent } from '../data/fleetLifecycle';
 import '../styles/ardhi-production.css';
@@ -81,6 +81,13 @@ export function ArdhiMaintenancePlan() {
         <p><strong>Recent owner observation:</strong> {ardhiTrackSupplierProcedure.followup}</p>
         <p>Exact sag and torque values, roller/spacer modifications and a verified right-undercarriage diagnosis remain pending. Consult the OEM before acting on a supplier demonstration.</p>
       </div>
+    </details>
+    <details className="ardhi-field-toolkit" id="ardhi-track-field-kit">
+      <summary>ARDHI track field recovery kit · owner-reported acquired</summary>
+      <p>{ardhiTrackFieldKit.source}. These tools are recorded as available or delivered, not a verified lifting or repair procedure.</p>
+      <ul>{ardhiTrackFieldKit.items.map(item => <li key={item.name}><strong>{item.name}</strong>: {item.detail}</li>)}</ul>
+      <p><strong>Safety:</strong> {ardhiTrackFieldKit.safety}</p>
+      <p><strong>Outstanding:</strong> {ardhiTrackFieldKit.gaps}</p>
     </details>
     <section aria-labelledby="ardhi-active-service-title">
       <h3 id="ardhi-active-service-title">Active service items</h3>
