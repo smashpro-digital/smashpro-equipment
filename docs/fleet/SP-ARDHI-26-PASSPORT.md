@@ -23,6 +23,12 @@ Hailey Li of Infront Machinery supplied an illustrated 32 mm wrench reference, l
 
 The owner reported operating November 27, 28, and 29 without another track derailment. This recent observation does not prove final tension or the root cause of the earlier right-track migration.
 
+## Field recovery toolkit — November 30, 2026
+
+**Owner-reported acquired/delivered:** Jack, adjustable wrench, ratcheting wrenches and green-handled pry bars are now part of the ARDHI field recovery kit. The November 25–29 Amazon order screenshot specifically supports delivery of a HARSKIYER 16 mm flex-head ratcheting wrench, a HARRINGTON ratcheting wrench (size unreadable), another ratcheting wrench (size not established), and a green-handled pry-bar set. The adjustable wrench and CAT Wheelie 2-ton jack are previously reported field-recovery tools. **Receipt/delivery alone does not prove a tool is inspected, fit for use, or an approved service procedure.**
+
+See [supplier track-tensioner guidance and tool kit inventory](SP-ARDHI-26-OEM-TRACK-TENSION-GUIDANCE-20261130.md#ardhi-field-track-recovery-kit). The jack must never be the sole means of support; OEM support points, proper cribbing/stands and applicable load ratings require separate confirmation.
+
 ## Track repair update — November 17, 2026
 
 **Owner-reported:** The November 8 thrown rubber track (Field Repair 003 / DEF-003) has been reinstalled following supplier guidance and the repair is complete. Track operation was included in the November 16 passed inspection. DEF-003 is no longer service-blocking; independent undercarriage verification and OEM tension-specification documentation continue under lifetime care. This update records repair completion only; it does not add commissioning completion, operational release, or rental availability.
