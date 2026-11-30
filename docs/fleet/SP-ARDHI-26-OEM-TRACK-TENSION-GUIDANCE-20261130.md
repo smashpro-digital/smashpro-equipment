@@ -33,6 +33,21 @@
 
 Display the supplier note in **SP-ARDHI-26 → Maintenance / Lifetime Care** as dated, attributable guidance with explicit caveats. Link the existing demonstration video; keep original Alibaba screenshot evidence privately archived until publishing rights/permissions are reviewed. Do not automatically update any service-release, commissioning, warranty acceptance, or rental-availability flag.
 
+## ARDHI field track recovery kit
+
+**Recorded November 30, 2026.** Owner reports that a field kit has been assembled, using earlier field-repair tools plus deliveries pictured in an Amazon Orders screenshot. The photo supports reported arrival of several items, but not actual on-machine fitment.
+
+| Tool | Evidence / received date | Purpose / limit |
+|---|---|---|
+| CAT Wheelie 2-ton jack | Owner-reported previously acquired during thrown-track recovery | Recovery support candidate; actual lift/support suitability not verified; never rely solely on a hydraulic jack |
+| Adjustable wrench | Used earlier by owner on large track-tensioner nut | Sized by jaw opening around the reported 32 mm setting; confirm physical engagement; avoid rounding nut |
+| HARSKIYER 16 mm flex-head ratcheting wrench | Amazon screenshot: delivered November 25 | Candidate tool for small adjustment nut; verify clearance and proper fit |
+| HARRINGTON ratcheting wrench | Amazon screenshot: delivered November 25 | Size and exact model unreadable; do not infer 32 mm |
+| Additional ratcheting wrench | Amazon screenshot: delivered November 27 | Brand/model/size not established |
+| Green-handled pry-bar set | Amazon screenshot: delivered November 29 | Inventory only, not a factory-approved method to lever a rubber track into place |
+
+**Not supplied/verified:** rated stands or cribbing, lift points, an OEM-specific procedure, PPE inventory, final track tension/sag specification, all wrench sizes, tool serials, and actual field-kit condition. Avoid physical track adjustment or lifting based solely on this inventory. No new completed maintenance or repair event is implied.
+
 ## Requests pending OEM clarification
 
 1. Factory YF380 track sag/tension measurement with reference points, tolerance, and measurement conditions.
