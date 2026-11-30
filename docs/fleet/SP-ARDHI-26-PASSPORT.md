@@ -5,7 +5,7 @@
 >
 > Status: Inspection Passed / Commissioning Approved (owner reported)
 >
-> Last Updated: 2026-11-17
+> Last Updated: 2026-11-30
 
 > **Historical October 6 snapshot (superseded by delivery below):** SP-ARDHI-26 is an owned SmashPro fleet asset in international delivery logistics. The freight-forwarder record carried an **October 5, 2026** planning target. Public vessel context now records EVER MAX voyage 1374-016E departing Colón on October 1 and reaching **Savannah anchorage on October 6 at 06:43 UTC**. This is a vessel-level checkpoint only. SP-ARDHI-26 cargo discharge, U.S. customs clearance, cargo release, final-mile delivery, receipt, and commissioning remain unconfirmed. Arrival is not commissioning. The machine must be received, inspected, commissioned, and cleared through the applicable operational/compliance gates before it is represented as available for customer work or as an active operating fleet asset.
 
@@ -16,6 +16,18 @@
 **Attachment status:** The 42-inch grapple (SP-ATT-GRP-042) has verified hydraulic connection and jaw operation, but its quick-attach locking pins cannot engage due to an obstruction. Grapple mechanical fitment and operational release remain **on hold**. The issue is being addressed in its separate attachment workstream; do not use the grapple for work until both locking pins fully engage and fitment is approved.
 
 **Ecosystem presentation rule:** Show ARDHI as *Inspection Passed / Commissioning Approved*, bucket and pallet forks as *Tested*, and grapple as *Hydraulic Function Verified / Mechanical Locking Hold*. Do not conflate attachment fitment with base-machine readiness. Do not automatically enable customer booking, rental, or operational authorization from this documentation update. Preserve prior historical events.
+
+## Supplier track-tensioner guidance — November 30, 2026
+
+Hailey Li of Infront Machinery supplied an illustrated 32 mm wrench reference, locknut / adjustment-nut sequence, and proposed guide-wheel spacer concept through Alibaba chat. The [dated supplier guidance record](SP-ARDHI-26-OEM-TRACK-TENSION-GUIDANCE-20261130.md) preserves her description, uncertainties, and pending engineering questions. This is **supplier-provided guidance**, not a complete manufacturer-approved adjustment procedure: the precise YF380 tension/sag value, maximum safe travel, roller diagnosis and any sheet-metal modification remain **unverified**. No fabrication, independent inspection, maintenance sign-off, or operational approval is implied.
+
+The owner reported operating November 27, 28, and 29 without another track derailment. This recent observation does not prove final tension or the root cause of the earlier right-track migration.
+
+## Field recovery toolkit — November 30, 2026
+
+**Owner-reported acquired/delivered:** Jack, adjustable wrench, ratcheting wrenches and green-handled pry bars are now part of the ARDHI field recovery kit. The November 25–29 Amazon order screenshot specifically supports delivery of a HARSKIYER 16 mm flex-head ratcheting wrench, a HARRINGTON ratcheting wrench (size unreadable), another ratcheting wrench (size not established), and a green-handled pry-bar set. The adjustable wrench and CAT Wheelie 2-ton jack are previously reported field-recovery tools. **Receipt/delivery alone does not prove a tool is inspected, fit for use, or an approved service procedure.**
+
+See [supplier track-tensioner guidance and tool kit inventory](SP-ARDHI-26-OEM-TRACK-TENSION-GUIDANCE-20261130.md#ardhi-field-track-recovery-kit). The jack must never be the sole means of support; OEM support points, proper cribbing/stands and applicable load ratings require separate confirmation.
 
 ## Track repair update — November 17, 2026
 
