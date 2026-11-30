@@ -11,7 +11,7 @@ const passportNav = readFileSync(new URL('../src/components/ArdhiPassportJourney
 const compiledLifecycle = ts.transpileModule(data, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
 const { publicLifecycleForAsset } = await import('data:text/javascript;base64,' + Buffer.from(compiledLifecycle).toString('base64'));
 const compiledFlagship = ts.transpileModule(flagship, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } }).outputText;
-const { commissioningChecks, maintenanceBaselines, ardhiTrackSupplierProcedure } = await import('data:text/javascript;base64,' + Buffer.from(compiledFlagship).toString('base64'));
+const { commissioningChecks, maintenanceBaselines, ardhiTrackSupplierProcedure, ardhiTrackFieldKit } = await import('data:text/javascript;base64,' + Buffer.from(compiledFlagship).toString('base64'));
 test('ARDHI maintenance renders lifecycle projection, not only legacy snapshots', () => {
   assert.match(ui, /mergePublicLifecycleEvents\('SP-ARDHI-26'/);
   assert.match(ui, /Active service items/);
@@ -87,4 +87,13 @@ test('supplier track guidance is visible in ARDHI maintenance without asserting 
   assert.match(ui, /id="ardhi-track-supplier-guidance"/);
   assert.match(ui, /Supplier-described adjustment sequence/);
   assert.match(ui, /Exact sag and torque values/);
+});
+
+test('owner-reported ARDHI field kit is documented without lifting or wrench-fit approval', () => {
+  assert.equal(ardhiTrackFieldKit.recordedOn, '2026-11-30');
+  assert.match(ardhiTrackFieldKit.items.map(item => item.name).join(' '), /16 mm flex-head ratcheting wrench/);
+  assert.match(ardhiTrackFieldKit.items.map(item => item.name).join(' '), /CAT Wheelie 2-ton jack/);
+  assert.match(ardhiTrackFieldKit.safety, /jack alone is not sufficient support/);
+  assert.match(ui, /id="ardhi-track-field-kit"/);
+  assert.match(ui, /owner-reported acquired/);
 });
