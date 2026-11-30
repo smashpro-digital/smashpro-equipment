@@ -86,6 +86,29 @@ export type MaintenanceBaseline = {
   system: string; updated?: string; known: string; outstanding: string;
   thumbnailHint: string; thumbnail?: { src: string; alt: string };
 };
+/** Supplier-supplied YF380 tensioner reference, not an approved service setting.
+ * Based on owner-provided Alibaba chat screenshots captured by November 30, 2026.
+ * Never infer a safe sag measurement, torque, or modification from these notes.
+ */
+export const ardhiTrackSupplierProcedure = {
+  recordedOn: '2026-11-30',
+  source: 'Hailey Li / Infront Machinery, Alibaba technical chat',
+  tool: '32 mm wrench for the large tensioner nut, as identified by the supplier',
+  referenceVideo: 'https://smashpro.app/wp-content/uploads/2026/11/4384934179181.PNM_.mp4',
+  description: 'Supplier explanation of the YF380 track-tensioner components; final safe tension is not established by the demonstration.',
+  reportedSequence: [
+    'The supplier labels the outer locknut red and the adjustment nut blue. Her sequence is to loosen the red nut, adjust the blue nut, then secure the red nut again.',
+    'For the illustrated setup, she says moving the adjustment downward (yellow arrow) tightens the track and upward (blue arrow) loosens it. Verify orientation on the actual machine before any work.',
+  ],
+  unresolved: [
+    'Hailey suggested moving the adjustment to its maximum position. No applicable millimeter sag specification or maximum permitted tension has been supplied; this suggestion must NOT be treated as an approved final tension setting.',
+    'Hailey suggested adding sheet metal if a guide wheel is loose within a gap. No thickness, attachment detail, engineering approval, or applicability to this YF380 has been established. Do not install or weld a spacer based on the chat alone.',
+    'The supplier called the illustrated guide-wheel position normal wear. This is her assessment, not an independently verified diagnosis of ARDHI\'s right-side recurring misalignment.',
+    'Before further adjustments or use, confirm proper track seating, damaged guide lugs, roller/idler condition, and the OEM safe inspection and support procedure. Keep hands clear of moving or tensioned components.',
+  ],
+  followup: 'Owner reported no track derailments during November 27–29 field work; exact tension and cause of earlier tracking incidents remain unverified.',
+} as const;
+
 export const maintenanceBaselines: MaintenanceBaseline[] = [
   { system: 'Engine', updated: '2026-11-08', thumbnailHint: 'Engine label or service check', known: 'Label documents a Runtong 739 cc twin-cylinder gasoline engine (YF380 plate photographed October 26). Roughly five field hours are operator-reported — no verified hour-meter reading. An oil overfill was corrected (reported); the October 26 hot-smell observation is preserved.', outstanding: 'Throttle travel restored November 8 following dust removal and dry lubrication, with full lever travel owner-verified. Engine RPM/governor calibration not independently verified. Verified oil baseline and service intervals await manufacturer guidance.' },
   { system: 'Hydraulics', updated: '2026-10-31', thumbnailHint: 'Hydraulic controls or hose check', known: 'Bucket, grading and loader functions have operated under load in reported field sessions. The owner identifies the middle lever as auxiliary-hydraulic control; manufacturer confirmation is pending.', outstanding: 'Fluid specification, level verification, leak inspection and a service baseline. No float capability is claimed.' },
