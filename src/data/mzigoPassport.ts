@@ -18,9 +18,9 @@ export const mzigoFinalPayment = {
 };
 
 export const mzigoPublicLocation = {
-  label: "Caribbean transit · Savannah next",
+  label: "Savannah confirmed destination · ETA Dec 3",
   verification: "Supplier shipment evidence plus public vessel-route context; not cargo-specific live tracking",
-  observedAt: "2026-11-28",
+  observedAt: "2026-12-01",
   evidenceHref: "#shipping-evidence",
 };
 
@@ -48,4 +48,4 @@ const currentIndex = mzigoLifecycle.findIndex(stage => stage.status === "current
 export const mzigoCurrentStage = mzigoLifecycle[currentIndex].label;
 export const mzigoNextStage = mzigoLifecycle[currentIndex + 1].label;
 export const mzigoStatusLabel = `Shipped · ${mzigoCurrentStage.toLowerCase()}`;
-export const mzigoStatusDetail = "Supplier-confirmed shipment QDOH26100023 remains in ocean transit on the supplier-provided NUE TALOS 1289-045E voyage context. Public vessel observations show TALOS completed the Panama leg, departed Colón on November 27, and is now underway in the Caribbean with Savannah broadcast as the vessel destination. Current vessel schedules support a Savannah arrival window around December 1–3. This strengthens voyage-level destination evidence but does not prove SP-MZIGO-26E cargo discharge without container/B/L evidence. Container loading, export inspection, U.S. cargo arrival, customs, delivery, commissioning and field validation remain pending.";
+export const mzigoStatusDetail = "Supplier confirmation on December 1 identifies Port Savannah as the U.S. destination, December 3 as the current port ETA, TALOS/1289E/QDOH26100023 as the supplied B/L & container reference string, and door-to-door delivery service to Hopkins, South Carolina. U.S. Arrival remains pending because ETA is not arrival evidence. Estimated discharge/cargo-ready timing, customs clearance status, local South Carolina delivery carrier, last-mile tracking and delivery-appointment requirements remain pending. The supplied reference string is preserved verbatim and is not decomposed into a conventional container number without documentary confirmation.";
