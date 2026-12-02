@@ -83,7 +83,7 @@ The October 1 final machine installment is USD 855.00. The separate Alibaba proc
 
 ## 9. Payment Terms
 
-Deposit paid, confirmed by the SmashPro Equipment Passport build status; its amount and date remain undocumented. Final payment completed October 1, 2026 and closes the remaining machine balance. The machine is paid in full. The October 6–7 evidence now documents packing/crating and supplier-reported Qingdao warehouse staging; freight booking and sailing remain unconfirmed.
+Deposit paid, confirmed by the SmashPro Equipment Passport build status; its amount and date remain undocumented. Final payment completed October 1, 2026 and closes the remaining machine balance. The machine is paid in full. The October 6–7 evidence documents packing/crating and Qingdao staging. Later supplier confirmation establishes ocean shipment, Port Savannah as the U.S. destination, a Dec. 3 port ETA and door-to-door delivery service to Hopkins, South Carolina.
 
 ### Payment history (append-only)
 
@@ -99,8 +99,8 @@ Evidence: [October 1 payment transcription](evidence/SP-MZIGO-26E-ALIBABA-PAYMEN
 | Field | Terms |
 | --- | --- |
 | Packaging | Not documented |
-| Destination | South Carolina, USA |
-| Delivery estimate | Not documented |
+| Destination | Port Savannah, then door-to-door delivery to Hopkins, South Carolina (supplier-confirmed Dec. 1) |
+| Delivery estimate | Port ETA Dec. 3, 2026; final-mile delivery timing pending |
 
 ## 11. Warranty
 
@@ -128,16 +128,16 @@ Not documented. Banking instructions must be independently verified with the ven
 | Quality inspection | Passed | Supplied 2026-09-15 production status |
 | SmashPro build approval | Approved | Supplied 2026-09-15 production status |
 | Final payment | Complete | 2026-10-01; invoice #I020261001784090010205 |
-| Shipping preparation | Current | Payment complete; no shipping completion inferred |
+| Shipping preparation | Complete | Packing/crating and subsequent shipment documented |
 | Final tie-down hardware installation/evidence | Pending | Earlier factory anchor detail does not close final shipping verification |
 | Final shipping-preparation inspection | Pending | Not documented |
 | Crate completion | Photographed October 6 | Completed-crate original private because of visible contact label |
-| Factory departure / freight booking | Pending | Not documented |
+| Factory departure / freight booking | Complete | Shipment QDOH26100023 departed Oct. 23 |
 | Export crating | Photographed October 6 | Skid, crate assembly and accessory loadout |
 | Qingdao warehouse staging | Supplier-reported October 7 | User-relayed supplier statement; not sea departure or terminal clearance |
-| Vessel booking / ocean departure | Pending | Not documented |
-| Ocean freight | Pending | Not documented |
-| U.S. delivery | Pending | Not documented |
+| Vessel booking / ocean departure | Complete | TALOS / 1289E supplier voyage reference; departed Oct. 23 |
+| Ocean freight | Current | Port Savannah supplier-confirmed destination; ETA Dec. 3 |
+| U.S. delivery | Pending | Door-to-door service confirmed; discharge, customs, local carrier, tracking and appointment details pending |
 
 ## 14. Future Documentation Register
 
@@ -145,9 +145,9 @@ Not documented. Banking instructions must be independently verified with the ven
 | --- | --- | --- |
 | Proforma invoice | Pending | To be added |
 | Full manufacturer specification sheet | Pending | To be added |
-| Shipping documents | Pending | To be added |
-| Bill of lading | Pending | To be added |
-| Container number | Pending | To be added |
+| Shipping documents | Partial supplier reference | TALOS/1289E/QDOH26100023 supplied as “B/L & container ref”; underlying documents pending |
+| Bill of lading | Reference supplied, document pending | Preserve TALOS/1289E/QDOH26100023 verbatim until identifiers are documented |
+| Container number | Pending | Do not infer a conventional container number from the supplier reference string |
 | Serial number | Photographed | QLUP202609010001 on physical manufacturer plate |
 | Motor serial numbers | Pending | To be added |
 | Battery specification sheet | Pending | To be added |
