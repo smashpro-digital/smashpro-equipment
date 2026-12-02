@@ -10,7 +10,7 @@ export const ardhiDelivery = {
   status: postDelivery.status,
   carrier: 'R+L Carriers', pro: 'IACO468333', origin: 'CONVOY USA-SAVANNAH',
   cratedWeight: 'Approximately 950 kg',
-  summary: 'ARDHI arrived October 26, 2026. Delivery, crate opening, receiving checks and field evaluation are documented. Inspection passed and commissioning was approved November 16, 2026 (owner-reported); completion sign-offs continue per the commissioning checklist.',
+  summary: 'ARDHI arrived October 26, 2026. Delivery, crate opening, receiving checks and field evaluation are documented. Inspection passed November 16, 2026, and ARDHI was fully commissioned December 2, 2026 (owner-confirmed).',
   evidence: 'Carrier confirmation and photographs of the wooden shipping crate on the ground, confirmed by the owner on October 26, 2026. Delivery photographs are published below; the carrier confirmation document remains unpublished.',
 } as const;
 
@@ -56,7 +56,7 @@ export const ardhiDeliveryStages = [
 
 export const ardhiFirstStartEvent: TimelineEvent = {
   id: firstStartObservation.id, occurredAt: firstStartObservation.date, kind: 'status',
-  title: firstStartObservation.title, detail: `${firstStartObservation.source}: ${firstStartObservation.summary} Not commissioned; no confirmed engine defect.`, publicDisplay: true,
+  title: firstStartObservation.title, detail: `${firstStartObservation.source}: ${firstStartObservation.summary} Historical observation; superseded by the December 2, 2026 commissioning.`, publicDisplay: true,
 };
 export const ardhiMediaCollections = [
   { id: 'delivery', title: 'Delivery', slots: ['R+L delivery confirmation document - AWAITING MEDIA', 'Freight crate photographs - published below', 'Delivery video - AWAITING MEDIA'], mediaIds: ardhiDeliveryPhotos.map(p => p.id!) },
@@ -68,4 +68,4 @@ export const ardhiMediaCollections = [
   { id: 'attachments', title: 'Attachments', slots: ['Fitment inspection', 'Attachment testing'], mediaIds: [] },
 ];
 
-export const ardhiCommissioningEvents: TimelineEvent[] = commissioningObservations.map(record => ({ id: record.id, occurredAt: record.date, kind: 'status', title: record.title, detail: `${record.source}: ${record.summary} Not commissioned, operational or rental-ready.`, publicDisplay: true }));
+export const ardhiCommissioningEvents: TimelineEvent[] = commissioningObservations.map(record => ({ id: record.id, occurredAt: record.date, kind: 'status', title: record.title, detail: `${record.source}: ${record.summary} Historical observation; superseded by the December 2, 2026 commissioning.`, publicDisplay: true }));

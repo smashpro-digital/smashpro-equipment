@@ -1,10 +1,10 @@
 {
   "assetId": "SP-ARDHI-26",
-  "asOf": "2026-11-16",
+  "asOf": "2026-12-02",
   "source": "Operator report; supporting media pending where indicated",
-  "status": "Inspection passed / Commissioning approved",
-  "summary": "SP-ARDHI-26 passed inspection and was approved for commissioning on November 16, 2026 (owner-reported). The general-purpose bucket and pallet forks are tested, and the November 8 thrown track has been reinstalled with the repair reported complete. Commissioning completion sign-offs continue per the public checklist; the 42-inch grapple remains on a separate mechanical-locking hold.",
-  "readiness": "Approved for commissioning as of November 16, 2026 (owner-reported). Commissioning approval is authorization to commission — not completion of every commissioning procedure and not a release for customer work. Rental availability has not been announced.",
+  "status": "Fully commissioned / In service",
+  "summary": "SP-ARDHI-26 and the 42-inch Loflin root grapple were fully commissioned on December 2, 2026 (owner-confirmed), following the November 16 inspection pass. The bucket, pallet forks and root grapple are released for estimate-based customer work. SmashPro holds general liability and equipment insurance.",
+  "readiness": "Fully commissioned December 2, 2026 (owner-confirmed) and released for estimate-based customer work. Rental availability has not been announced. Trailer loading remains subject to the separate loading-ramp hold.",
   "milestones": [
     {
       "key": "delivery",
