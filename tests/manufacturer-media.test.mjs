@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { test } from 'node:test';
+
+const root = new URL('..', import.meta.url).pathname;
+const library = readFileSync(new URL('../src/data/manufacturerMedia.ts', import.meta.url), 'utf8');
+const components = readFileSync(new URL('../src/components/ManufacturerMedia.tsx', import.meta.url), 'utf8');
+const page = readFileSync(new URL('../src/pages/ShelleyesEvaluationPages.tsx', import.meta.url), 'utf8');
+const missing = readFileSync(new URL('../docs/media-equipment/shelleyes-missing-official-assets.md', import.meta.url), 'utf8');
+const domains = readFileSync(new URL('../docs/liveview/external-domains-desktop-approval.md', import.meta.url), 'utf8');
+
+const entries = [...library.matchAll(/\{\s*id: "([^"]+)",[\s\S]*?privateStorage: PRIVATE_LIBRARY,\s*\}/g)].map((m) => ({ id: m[1], body: m[0] }));
+
+function walk(dir) {
+  return readdirSync(dir).flatMap((name) => {
+    if (['node_modules', '.git', 'dist'].includes(name)) return [];
+    const path = join(dir, name);
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+}
+
+test('every library asset records source, integrity, attribution and usage permission', () => {
+  assert.ok(entries.length >= 3);
+  const ids = new Set();
+  for (const { id, body } of entries) {
+    assert.ok(!ids.has(id), `duplicate id ${id}`); ids.add(id);
+    assert.match(body, /sha256: "[0-9a-f]{64}"/, `${id} sha256`);
+    assert.match(body, /channel: "(gmail-attachment|gmail-attachment-embedded|manufacturer-website|wordpress-media)"/, `${id} channel`);
+    assert.match(body, /receivedOn: "\d{4}-\d{2}-\d{2}"/, `${id} receivedOn`);
+    assert.match(body, /attribution: "[^"]+"/, `${id} attribution`);
+    assert.match(body, /status: "(approved|pending-written-approval|reference-only)"/, `${id} usage`);
+    assert.match(body, /alt: "[^"]{8,}"/, `${id} alt text`);
+  }
+});
+
+test('no asset is approved or published without a written approval reference', () => {
+  for (const { id, body } of entries) {
+    if (/status: "approved"/.test(body)) {
+      assert.match(body, /approvalReference: "[^"]+"/, `${id} needs approvalReference`);
+      assert.match(body, /publicPath: "\/equipment\/images\/manufacturers\//, `${id} needs publicPath`);
+    } else {
+      assert.doesNotMatch(body, /publicPath:/, `${id} is not approved and must not have a public path`);
+    }
+  }
+  assert.match(library, /asset\.usage\.status === "approved" && Boolean\(asset\.publicPath\)/);
+  assert.match(library, /Boolean\(asset\.usage\.approvalReference\)/);
+});
+
+test('pending manufacturer files are not committed to this public repository', () => {
+  const pendingHashes = entries.filter(({ body }) => !/status: "approved"/.test(body)).map(({ body }) => body.match(/sha256: "([0-9a-f]{64})"/)[1]);
+  const files = walk(root).filter((p) => /\.(png|jpe?g|webp|svg|gif|pdf)$/i.test(p));
+  const offenders = files.filter((p) => /shelleyes|s7p|s7-plus|s7plus/i.test(p.split('/').pop()));
+  assert.deepEqual(offenders, [], 'manufacturer media must stay in private storage until approved');
+  assert.ok(pendingHashes.length > 0);
+  assert.ok(!existsSync(join(root, 'images/manufacturers/shelleyes')));
+});
+
+test('library holds no private contacts, message identifiers, prices or shipment details', () => {
+  for (const text of [library, missing, domains]) {
+    assert.doesNotMatch(text, /Leon|leon@|@shelleyes\.com|SEL26K098|Payoneer|\$\d|1a2[0-9a-f]{14}|ANGjdJ/);
+    assert.doesNotMatch(text, /\d{4}\s?\d{4}\s?\d{4}|9261\s?2904|Willow Grove|Hopkins|29061|803-215/);
+    assert.doesNotMatch(text, /drive\.google\.com\/(file|drive)/);
+  }
+});
+
+test('gallery only renders approved assets and never substitutes stand-in imagery', () => {
+  assert.match(components, /publicMediaFor\(manufacturer, \{ product, kinds: \["product", "packaging"\] \}\)/);
+  assert.match(components, /if \(!isPubliclyDisplayable\(asset\)/);
+  assert.match(components, /Stand-in or unrelated product photos are never used/);
+  assert.match(components, /<source type="image\/webp"/);
+  assert.match(components, /loading=\{eager \? "eager" : "lazy"\}/);
+  assert.match(components, /width=\{largest\.width\}/);
+  assert.doesNotMatch(components, /akaso|gopro|unsplash|pexels|stock/i);
+});
+
+test('logo badge falls back to a text badge until the logo is approved', () => {
+  assert.match(components, /approvedLogoFor\(manufacturer\)/);
+  assert.match(components, /mfr-badge--text/);
+  assert.match(components, /rel="noopener noreferrer"/);
+});
+
+test('evaluation passport mounts the gallery and badge and keeps the disclaimer truthful', () => {
+  assert.match(page, /<ManufacturerProductGallery manufacturer=\{manufacturer\} product=\{productName\}/);
+  assert.match(page, /<ManufacturerLogoBadge manufacturer=\{manufacturer\}/);
+  assert.match(page, /No supplier logo, image or field-test result is represented here\./);
+  assert.match(page, /publicMediaFor\(manufacturer, \{ product: productName \}\)\.length/);
+  assert.doesNotMatch(page, /partner(ship)? with Shelleyes|sponsored by|authorized dealer/i);
+});
+
+test('missing official assets and external domains are documented separately', () => {
+  assert.match(missing, /High-resolution/i);
+  assert.match(missing, /SVG/);
+  assert.match(missing, /written permission/i);
+  for (const host of ['shelleyes.com', 'www.hologram.io', 'cdn.sanity.io', 'smashpro.app']) assert.ok(domains.includes(host), host);
+});
