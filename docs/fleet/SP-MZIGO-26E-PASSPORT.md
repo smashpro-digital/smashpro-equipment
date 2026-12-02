@@ -2,8 +2,8 @@
 
 > **SmashPro Fleet Equipment Passport**  
 > Version: 1.4<br>
-> Status: Shipped / Ocean Transit — Pacific Crossing<br>
-> Last Updated: 2026-11-28
+> Status: Shipped / Ocean Transit — Savannah Confirmed Destination<br>
+> Last Updated: 2026-12-01
 
 ---
 
@@ -277,7 +277,7 @@ SP-ARDHI-26 is intended for loading, digging, grading, and material placement. S
 
 # Shipping / Readiness
 
-Current public state: **Shipped / Ocean Transit — Pacific Crossing**
+Current public state: **Shipped / Ocean Transit — Savannah Confirmed Destination**
 
 Completed or visually documented:
 
@@ -305,7 +305,7 @@ Open milestones requiring separate confirmation:
 - Customs release
 - Fleet commissioning
 
-Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Supplier-reported Qingdao warehouse staging is current; freight booking and all sea-transit, receipt and commissioning gates remain pending.
+Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Historical Qingdao staging has been superseded by supplier-confirmed ocean shipment. Savannah is now the supplier-confirmed destination port with a December 3 ETA and door-to-door delivery service; actual U.S. arrival, discharge, customs, final-mile delivery and commissioning remain pending.
 
 ---
 
@@ -370,6 +370,25 @@ Current vessel schedules support a Savannah arrival window around **December 1�
 
 ---
 
+# December 1, 2026 Supplier Destination Confirmation
+
+The supplier now confirms **Port Savannah** as the U.S. destination and **December 3, 2026** as the current port ETA. The supplier also identifies the shipment as **door-to-door delivery** to Hopkins, South Carolina.
+
+The supplier supplied the reference string **TALOS/1289E/QDOH26100023** under the label “B/L & container ref.” Preserve that string verbatim. It is not decomposed or represented as a conventional physical container number until documentary evidence establishes the individual identifiers.
+
+This confirmation promotes Savannah from vessel-schedule context to **supplier-confirmed destination port**. It does **not** complete the U.S. Arrival milestone because December 3 remains an ETA rather than an arrival event.
+
+Still pending from the shipping chain:
+
+- estimated discharge time and cargo-ready time
+- customs clearance status
+- local South Carolina delivery carrier
+- last-mile tracking number
+- delivery appointment requirement
+- actual U.S. arrival and discharge evidence
+
+---
+
 # Maintenance Log
 
 | Hours | Service |
@@ -383,7 +402,7 @@ Current vessel schedules support a Savannah arrival window around **December 1�
 | Field | Status |
 |------|--------|
 | Fleet Status | 🟢 Paid in Full |
-| Operational Status | Qingdao export staging (supplier-reported) |
+| Operational Status | Ocean transit · Savannah confirmed destination · ETA Dec. 3 |
 | Service Hours | 0 / Pre-commissioning |
 | Fleet Classification | Founders Fleet Asset |
 | Fleet Priority | Tier 1 |
