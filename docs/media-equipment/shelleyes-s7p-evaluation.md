@@ -32,7 +32,7 @@ Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP
 | Bench / field tests | Not started; planned tests are hypotheses |
 | Vendor relationship | Paid supplier of one evaluation unit; no sponsorship, reseller or dealer status |
 | Commercial terms | Internal Digital HQ record only; no invoice, price, payment or negotiation details |
-| Images | No supplier imagery/logo until usage rights are documented |
+| Images | No supplier imagery/logo until usage rights are documented. Received media is catalogued in the manufacturer media library (`manufacturer-media-library.md`); the passport gallery stays in its pending state until an approval reference is recorded |
 
 ## Field test evidence to collect (after acquisition)
 
