@@ -389,6 +389,14 @@ Still pending from the shipping chain:
 
 ---
 
+## December 2, 2026 — vessel offshore Savannah (voyage context only)
+
+Public AIS observations for TALOS (IMO 9728930, voyage 1289-045E) indicate anchorage offshore of Tybee Island on December 1 at 17:45 UTC; the December 2 08:00 UTC observation places the vessel in the same offshore area. This is vessel-level evidence, not crate geolocation or confirmed terminal arrival. The supplier's December 3 port ETA is retained as supplier-reported. A GPA-derived export schedule published December 1 lists estimated Garden City berthing December 3 at 19:00 ET, while Flexport's Evergreen schedule lists December 4. Schedule estimates are not actual berth or discharge events. The vessel is near Savannah; cargo-specific arrival, discharge, customs release, local transport, delivery and commissioning remain unconfirmed. No newer Kylin/Moreen message was found in connected Gmail during this review; the existing December 1 supplier record is retained.
+
+Public voyage sources: [Skypace AIS](https://skypace.com/vessels/talos), [Econdb vessel observation](https://www.econdb.com/maritime/vessels/249769000/TALOS/), [GPA-derived schedule](https://www.seawayexport.com/sailing-schedules/carriers/evergreen), [Flexport carrier schedule](https://atlas.flexport.com/vessel/imo%3A9728930/mmsi%3A249769000/name%3Atalos). Observed/reviewed December 2, 2026.
+
+Keep SP-MZIGO-26E / SPP-2026-0002 as the physical asset and passport, distinct from SP-MTC-001 platform and SP-MZIGO-27E commercial catalog. Do not advance cargo gates or publish private shipment identifiers from this observation.
+
 # Maintenance Log
 
 | Hours | Service |
