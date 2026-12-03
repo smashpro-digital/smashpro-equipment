@@ -8,7 +8,8 @@ const domainSource = readFileSync("src/domain/liveviewCommerce.ts", "utf8");
 const domainUrl = "data:text/javascript;base64," + Buffer.from(ts.transpileModule(domainSource, options).outputText).toString("base64");
 const lv = await import(domainUrl);
 const dataCode = ts.transpileModule(readFileSync("src/data/liveviewProducts.ts", "utf8"), options).outputText.replace("../domain/liveviewCommerce", domainUrl);
-const { liveViewProducts, liveViewPartners } = await import("data:text/javascript;base64," + Buffer.from(dataCode).toString("base64"));
+const dataUrl = "data:text/javascript;base64," + Buffer.from(dataCode).toString("base64");
+const { liveViewProducts, liveViewPartners } = await import(dataUrl);
 
 const page = readFileSync("src/pages/LiveVestCatalogPage.tsx", "utf8");
 const components = readFileSync("src/components/LiveViewCommerce.tsx", "utf8");
@@ -159,4 +160,45 @@ test("production build never enables the interest form or checkout implicitly", 
   assert.doesNotMatch(deploy, /VITE_LIVEVIEW_PRODUCT_INTEREST/);
   assert.doesNotMatch(readFileSync(".env.example", "utf8"), /VITE_LIVEVIEW_PRODUCT_INTEREST=1/);
   assert.match(components, /const checkoutEnabled = false/);
+});
+
+
+// Render the real component in Node rather than testing validation helpers alone.
+// Replace only the Vite environment access with its disabled preview default.
+const componentCode = ts.transpileModule(components, {
+  compilerOptions: { ...options.compilerOptions, jsx: ts.JsxEmit.ReactJSX },
+}).outputText
+  .replace('"react/jsx-runtime"', JSON.stringify(import.meta.resolve("react/jsx-runtime")))
+  .replace('"react"', JSON.stringify(import.meta.resolve("react")))
+  .replace('"../data/liveviewProducts"', JSON.stringify(dataUrl))
+  .replace('"../domain/liveviewCommerce"', JSON.stringify(domainUrl))
+  .replace('import.meta.env.VITE_LIVEVIEW_PRODUCT_INTEREST', 'undefined');
+const { LiveViewProductGrid, PartnerCard } = await import("data:text/javascript;base64," + Buffer.from(componentCode).toString("base64"));
+const { createElement } = await import("react");
+const { renderToStaticMarkup } = await import("react-dom/server");
+
+test("invalid AVAILABLE product renders no availability, claim or inquiry CTA", () => {
+  const invalid = { ...base(), availability: "AVAILABLE", summary: "UNVERIFIED_PRODUCT_CLAIM", sourcing: "UNVERIFIED_SOURCE_CLAIM", fleetInquiry: true };
+  assert.ok(lv.commercialRecordErrors(invalid, liveViewPartners).length);
+  const html = renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [invalid], partners: liveViewPartners }));
+  assert.match(html, /Unverified concept/);
+  assert.match(html, /Not for sale/);
+  assert.doesNotMatch(html, />Available<|UNVERIFIED_PRODUCT_CLAIM|UNVERIFIED_SOURCE_CLAIM|Register interest|Fleet inquiry|<a /);
+});
+
+test("unapproved partner renders no confirmed relationship, sponsorship or case-study link", () => {
+  const invalid = { ...confirmedPartner, agreementRef: undefined, relationship: "UNVERIFIED_PARTNER_CLAIM", sponsorship: { approvalRef: "", description: "UNVERIFIED_SPONSOR_CLAIM" }, caseStudyHref: "/example" };
+  assert.ok(lv.partnerRecordErrors(invalid).length);
+  const html = renderToStaticMarkup(createElement(PartnerCard, { partner: invalid }));
+  assert.match(html, /Relationship unverified/);
+  assert.doesNotMatch(html, />Confirmed partner<|UNVERIFIED_PARTNER_CLAIM|UNVERIFIED_SPONSOR_CLAIM|<a /);
+});
+
+test("valid concept and confirmed partner retain their existing presentation", () => {
+  const html = renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [base()], partners: liveViewPartners }));
+  assert.match(html, />Concept</);
+  assert.match(html, /Register interest/);
+  const partnerHtml = renderToStaticMarkup(createElement(PartnerCard, { partner: confirmedPartner }));
+  assert.match(partnerHtml, /Confirmed partner/);
+  assert.match(partnerHtml, /Not a sponsorship/);
 });
