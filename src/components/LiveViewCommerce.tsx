@@ -17,9 +17,18 @@ export function LiveViewProductGrid({ products = liveViewProducts, partners = li
   return (
     <div className="lv-product-grid">
       {products.map((product) => {
-        const cta = callToActionFor(product, checkoutEnabled);
-        // Fail closed: a record with any unbacked commercial claim renders as a plain concept card.
+        // Fail closed before rendering any commercial or descriptive claim from an invalid record.
         const valid = commercialRecordErrors(product, partners).length === 0;
+        if (!valid) {
+          return (
+            <article key={product.sku} className="lv-product">
+              <span className="lv-availability lv-availability--concept">Unverified concept</span>
+              <h3>{product.name}</h3>
+              <p>Product details are under review. Not for sale.</p>
+            </article>
+          );
+        }
+        const cta = callToActionFor(product, checkoutEnabled);
         const image = valid ? product.images?.[0] : undefined;
         const attribution = valid ? manufacturerAttribution(product.manufacturer, partners) : null;
         const specs = valid && product.manufacturer?.verified ? product.manufacturer.specs : [];
@@ -56,9 +65,19 @@ export function LiveViewProductGrid({ products = liveViewProducts, partners = li
 }
 
 export function PartnerCard({ partner }: { partner: PartnerRecord }) {
+  const valid = partnerRecordErrors(partner).length === 0;
+  if (!valid) {
+    return (
+      <article className="lv-partner lv-partner--prospective">
+        <strong className="lv-partner__name">{partner.name}</strong>
+        <span className="lv-partner__status">Relationship unverified</span>
+        <small>No partnership or sponsorship claim is verified.</small>
+      </article>
+    );
+  }
   return (
     <article className={`lv-partner lv-partner--${partner.status}`}>
-      {partner.approvedLogo && partnerRecordErrors(partner).length === 0 ? <img src={partner.approvedLogo.src} alt={partner.approvedLogo.alt} height={32} /> : <strong className="lv-partner__name">{partner.name}</strong>}
+      {partner.approvedLogo ? <img src={partner.approvedLogo.src} alt={partner.approvedLogo.alt} height={32} /> : <strong className="lv-partner__name">{partner.name}</strong>}
       <span className="lv-partner__status">{partnerStatusLabels[partner.status]}</span>
       <p>{partner.relationship}</p>
       {partner.caseStudyHref ? <a href={partner.caseStudyHref}>Read the evaluation record</a> : null}
