@@ -33,7 +33,7 @@ Typography: Eurostile Extd Black (`EurostileExt-Bla`) and Eurostile Extd Medium 
 ## Revision and approval register (references only)
 | Asset | Treatment / item | Revision | Approval | Production | Placement register |
 |---|---|---|---|---|---|
-| SP-ATT-GRP-001 | RHINO BITE · NEO PROTOCOL character kit | R2 (proposed) | Proposed — owner review | Not authorised | [Placement register](../fleet/SP-ATT-GRP-001-RHINO-BITE-GRAPHICS-PLACEMENT.md) |
+| SP-ATT-GRP-001 | RHINO BITE · NEO PROTOCOL character kit | R2 revision requested 2026-12-04 | Owner-approved revision direction (design only) | Not authorised (no cutting, production or balance payment) | [Placement register](../fleet/SP-ATT-GRP-001-RHINO-BITE-GRAPHICS-PLACEMENT.md) |
 | SP-ATT-GRP-001 | Nameplate / attachment ID / Passport QR (templates) | R0 | Proposed | Not authorised (QR blocked on canonical URL update) | same |
 | Fleet | Corporate wordmark placement (12 in horizontal, 10 in vertical) | R0 | Proposed | Not authorised | — |
 

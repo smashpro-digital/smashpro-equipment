@@ -28,11 +28,12 @@ test("graphics records reference committed standards and placement registers, ne
   }
 });
 
-test("RHINO BITE is a treatment of SP-ATT-GRP-001, proposed R2, not installed", () => {
+test("RHINO BITE is a treatment of SP-ATT-GRP-001, R2 revision requested, not installed", () => {
   const grapple = attachments.find(item => item.passportId === "SP-ATT-GRP-001");
   assert.equal(grapple.publicPath, "/equipment/attachments/sp-att-grp-001/");
   assert.equal(grapple.graphics.standard, "OVIS-01");
-  assert.equal(grapple.graphics.approval, "proposed");
+  assert.equal(grapple.graphics.approval, "revision-requested");
+  assert.match(grapple.graphics.artworkRevision, /^R2 revision requested/);
   assert.equal(grapple.graphics.productionReady, false);
   assert.equal(grapple.graphics.installed, false);
   assert.match(grapple.graphics.treatment, /RHINO BITE/);

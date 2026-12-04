@@ -245,7 +245,7 @@ export interface AttachmentPassport {
 }
 
 /** OVIS-01 approval states. Only "production-approved" may carry productionReady: true. */
-export type EquipmentGraphicsApproval = "concept" | "proposed" | "owner-approved-design" | "production-approved";
+export type EquipmentGraphicsApproval = "concept" | "proposed" | "revision-requested" | "owner-approved-design" | "production-approved";
 
 export interface EquipmentGraphicsRecord {
   /** Governing standard, e.g. "OVIS-01". */
