@@ -5,9 +5,10 @@ import { createServer } from "vite";
 
 const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true, include: [] }, appType: "custom" });
 const { attachments } = await server.ssrLoadModule("/src/data/attachments.ts");
+const { equipment } = await server.ssrLoadModule("/src/data/equipment.ts");
 await server.close();
 
-const withGraphics = attachments.filter(item => item.graphics);
+const withGraphics = [...attachments, ...equipment].filter(item => item.graphics).map(item => ({ passportId: item.passportId ?? item.fleetId, graphics: item.graphics }));
 
 test("OVIS-01 gate: nothing is production-ready without production approval", () => {
   for (const { passportId, graphics } of withGraphics) {
@@ -23,7 +24,7 @@ test("graphics records reference committed standards and placement registers, ne
     assert.ok(graphics.placementIds.length > 0);
     for (const key of ["film", "laminate", "colours", "substrate"]) assert.ok(graphics.material[key], `${passportId} material.${key}`);
     assert.match(graphics.mastersLocation, /Private/);
-    assert.doesNotMatch(JSON.stringify(graphics), /\\.(ai|aic|psd|svg|pdf)\\b/i, `${passportId} must not point at master artwork files`);
+    assert.doesNotMatch(JSON.stringify(graphics), /\.(ai|aic|psd|svg|pdf)\b/i, `${passportId} must not point at master artwork files`);
   }
 });
 
@@ -35,4 +36,10 @@ test("RHINO BITE is a treatment of SP-ATT-GRP-001, proposed R2, not installed", 
   assert.equal(grapple.graphics.productionReady, false);
   assert.equal(grapple.graphics.installed, false);
   assert.match(grapple.graphics.treatment, /RHINO BITE/);
+});
+
+test("the master-artwork guard rejects file references", () => {
+  const guard = /\.(ai|aic|psd|svg|pdf)\b/i;
+  for (const ref of ["Private: artwork/master.ai", "https://example.com/master.svg", "cut.PDF"]) assert.match(ref, guard);
+  assert.doesNotMatch("Private: Google Drive Equipment Identity archive", guard);
 });

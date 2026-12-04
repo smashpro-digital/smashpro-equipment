@@ -26,8 +26,8 @@ Typography: Eurostile Extd Black (`EurostileExt-Bla`) and Eurostile Extd Medium 
 4. Record the revision in the register. Production starts only after validated dimensions and written owner approval.
 
 ## Canonical Equipment Passport URLs
-- Machines: `https://smashpro.app/equipment/<fleet-id>.html` (e.g. `sp-ardhi-26.html`).
-- Attachments: `https://smashpro.app/equipment/attachments/<passport-id>/` (from `publicPath` in `src/data/attachments.ts`).
+- Always encode `https://smashpro.app` + the record's `publicPath`: `src/data/equipment.ts` for machines, `src/data/attachments.ts` for attachments. **Never derive the path from the fleet ID.** For example, SP-MZIGO-26E's path is `/sp-mzigo-26.html`, not `sp-mzigo-26e.html`.
+- Attachments follow `/equipment/attachments/<passport-id>/`.
 - **SP-ATT-GRP-001:** `https://smashpro.app/equipment/attachments/sp-att-grp-001/` — verified live 2026-12-04. `…/equipment/sp-att-grp-001.html` returns 404 and must not be encoded in QR labels.
 
 ## Revision and approval register (references only)
@@ -42,6 +42,6 @@ Typography: Eurostile Extd Black (`EurostileExt-Bla`) and Eurostile Extd Medium 
 |---|---|---|
 | SP-ATT-GRP-001 canonical passport is `/equipment/attachments/sp-att-grp-001/`; decal templates corrected away from the 404 `.html` pattern | Fixed in template library | Claude |
 | Attachment passport `<link rel="canonical">` / `og:url` resolves to `/equipment/` instead of the attachment's own URL | Medium (SEO, QR landing) | Codex |
-| SP-ATT-GRP-001 still states "Mechanical Locking Hold"; the owner reported the grapple commissioned on 2026-12-02. Update only with evidence and owner confirmation | High (public accuracy) | Codex, after owner confirmation |
+| SP-ATT-GRP-001 still states "Mechanical Locking Hold". **Owner decision 2026-12-04:** change the status only from documented mechanical fitment and locking-pin verification, never inferred from field-use photographs | High (public accuracy) | Codex, issue #175 |
 | No graphics / decal fields existed in passport records | Fixed: `graphics` record + approval-gate test | Claude; Copilot review |
-| Passport ID vs asset tag (`SP-GRP-ARDHI-01`): decals use the permanent passport ID; the asset tag stays internal unless the owner decides otherwise | Decision noted | Owner |
+| Passport ID vs asset tag: **owner decision 2026-12-04**: `SP-ATT-GRP-001` (permanent identifier) appears on the physical decal; `SP-GRP-ARDHI-01` stays an internal fleet assignment tag | Decided | Owner |

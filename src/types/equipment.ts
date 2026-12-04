@@ -83,6 +83,8 @@ export interface Equipment {
   timeline: TimelineEvent[]; media: MediaRecord[]; scores: PassportScores; valuation: PublicValuation;
   shippingStatus?: EquipmentShippingStatus; shippingRoute?: EquipmentShippingRouteStep[]; lifecycleMilestones?: EquipmentLifecycleMilestone[]; fleetStats?: EquipmentFleetStat[]; logisticsGraphics?: EquipmentLogisticsGraphic[]; passportExplanation?: string; partners?: EquipmentPartner[];
   capabilities: string[]; capabilityIds?: string[]; attachmentIds?: string[]; attachmentPlateStandards?: string[]; idealUses: string[]; restrictions: string[]; gallery: GalleryImage[]; requirements: RentalRequirement[];
+  /** Equipment Identity graphics record (OVIS-01); references and approval state only. */
+  graphics?: EquipmentGraphicsRecord;
 }
 
 export type AttachmentPassportStatus = "documented" | "selected" | "ordered" | "in-transit" | "commissioning" | "active" | "retired" | "planned";
