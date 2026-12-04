@@ -5,6 +5,7 @@
 3. Add compatible records in `src/data/attachments.ts`.
 4. If a new indexed public path is required, add a physical HTML entry, a Vite Rollup input, and a React route. Do not rely on an unverified server fallback.
 5. Add the canonical URL to `public/sitemap.xml` and provide static title, description, Open Graph, and Twitter metadata in the entry HTML.
-6. Run `npm run validate`, preview the production build, check direct navigation, and review at 320, 375, 768, 1024, and 1440 px.
+6. If the equipment or attachment will carry graphics, add a `graphics` record (standard `OVIS-01`, artwork revision, approval state, material specification, placement-register path and placement IDs). Masters stay in the private Drive Equipment Identity archive. See [Equipment Identity](equipment-identity/README.md).
+7. Run `npm run validate`, preview the production build, check direct navigation, and review at 320, 375, 768, 1024, and 1440 px.
 
 Before publication, confirm rental language, safety restrictions, attachments, public contact destination, and any downloadable documentation with the fleet owner.

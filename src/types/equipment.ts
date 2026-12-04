@@ -238,4 +238,31 @@ export interface AttachmentPassport {
   acquiredAt?: string;
   imageMetadata?: { wordpressMediaId: number; width: number; height: number; srcSet: string; caption: string };
   commissionedAt?: string;
+  /** Equipment Identity graphics record (OVIS-01). Masters stay private; this records references and approval state only. */
+  graphics?: EquipmentGraphicsRecord;
+}
+
+/** OVIS-01 approval states. Only "production-approved" may carry productionReady: true. */
+export type EquipmentGraphicsApproval = "concept" | "proposed" | "owner-approved-design" | "production-approved";
+
+export interface EquipmentGraphicsRecord {
+  /** Governing standard, e.g. "OVIS-01". */
+  standard: string;
+  standardDoc: string;
+  /** Graphic treatment name; never a separate passport identity. */
+  treatment: string;
+  artworkRevision: string;
+  approval: EquipmentGraphicsApproval;
+  productionReady: boolean;
+  installed: boolean;
+  /** Repository path of the placement / measurement register. */
+  placementRegister: string;
+  /** Placement IDs from the register, e.g. RB-EYE-L. */
+  placementIds: string[];
+  material: { film: string; laminate: string; colours: string; substrate: string };
+  /** Private Drive / Creative Cloud location label. Master files are never committed. */
+  mastersLocation: string;
+  templateLibrary: string;
+  specialistPartner?: string;
+  openItems: string[];
 }
