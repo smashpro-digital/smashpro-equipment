@@ -26,8 +26,9 @@ Typography: Eurostile Extd Black (`EurostileExt-Bla`) and Eurostile Extd Medium 
 4. Record the revision in the register. Production starts only after validated dimensions and written owner approval.
 
 ## Canonical Equipment Passport URLs
-- Always encode `https://smashpro.app` + the record's `publicPath`: `src/data/equipment.ts` for machines, `src/data/attachments.ts` for attachments. **Never derive the path from the fleet ID.** For example, SP-MZIGO-26E's path is `/sp-mzigo-26.html`, not `sp-mzigo-26e.html`.
-- Attachments follow `/equipment/attachments/<passport-id>/`.
+Use the stored `publicPath` as the source of truth. **Never derive the path from the fleet ID.** The two record types need different prefixes:
+- **Machines** (`src/data/equipment.ts`): `https://smashpro.app/equipment` + `publicPath`. Machine paths are relative to the `/equipment` deployment base, which is how `WindowSticker.tsx` and `SeoSchema.tsx` build them. Example: SP-MZIGO-26E → `https://smashpro.app/equipment/sp-mzigo-26.html` (not `sp-mzigo-26e.html`).
+- **Attachments** (`src/data/attachments.ts`): `https://smashpro.app` + `publicPath`. Attachment paths already include `/equipment/attachments/<passport-id>/`.
 - **SP-ATT-GRP-001:** `https://smashpro.app/equipment/attachments/sp-att-grp-001/` — verified live 2026-12-04. `…/equipment/sp-att-grp-001.html` returns 404 and must not be encoded in QR labels.
 
 ## Revision and approval register (references only)
