@@ -109,3 +109,14 @@ SmashPro supplies the **exact existing approved SmashPro logo vector** (previous
 **Classification limitation:** Batch descriptions are provisional based on the user's Nov 17 conversation photo sequence, not a file-by-file visual validation of these exact Drive IDs. Do not interpret the table as a final one-to-one image-to-dimension mapping. Before vendor proofing, inspect each original, annotate the precise steel datum and endpoints, confirm readings and units, and record the maximum safe vinyl footprint by location. No cut-ready dimensions approved.
 
 **Cross-system placement IDs for follow-up:** `RB-EYE-L`, `RB-EYE-R`, `RB-MOUTH-RIB-01..`, `RB-SIDE-L`, `RB-SIDE-R`, `RB-LOGO`, `RB-ASSET-ID`. Associate each with verified Drive photo IDs and physical measurement only after inspection.
+
+## December 4, 2026 — R2 direction under OVIS-01
+
+**Governing standard:** [OVIS-01](../equipment-identity/OVIS-01.md). **Typed record:** `graphics` on SP-ATT-GRP-001 in `src/data/attachments.ts`.
+
+- Creative concept: **ARDHI is the creature, RHINO BITE is its mouth.** The material being handled completes the feeding illusion. The loaded carry view is the primary marketing test.
+- Owner approved the R2 *direction*: the eye and armoured brow on the broad upper-hook shoulder (`RB-EYE-L/R`) lead the design and must identify the rhino when logs, fencing or debris fill the mouth. The white horn stays inset from the working tip. Durability comes before coverage, and no graphics are added just to fill space.
+- An operational study against field photographs covered six states: side, open, loaded, bite, raised/dump and operator POV. It found that the rear mouth (`RB-MOUTH-RIB-01..05`) is fully hidden under load and reappears on release.
+- Provisional no-decal zones: teeth, tines, working tips, inner bite edges, bottom wear rails, hydraulics and pivots, plus the scuffed outer hook face pending a site check.
+- Rear operator ID: optional, and only on a verified protected surface (none verified).
+- Status: **R2 revision requested from the vendor on 2026-12-04**, after the owner approved page 5 of the R1a study as the R2 direction. The brief and concept references went to the vendor's dedicated viewer-only folder. The request covers the SP-ATT-GRP-001 permanent ID decal in the established equipment ID style; open-mouth, bite-down and loaded-carry continuity; exact vinyl and laminate product IDs; physical swatches; edge-sealing dimensions; and cleaning guidance compatible with the Kobalt 24V 700 PSI power cleaner. This is a design revision only: no cutting, production or balance payment, and no change to existing ARDHI graphics.
