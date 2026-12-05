@@ -2,9 +2,9 @@
 
 **Study reference:** `SP-MED-S7P-EVAL-26` (editorial evaluation reference, **not** a canonical equipment asset ID or passport ID).
 
-**State as of 2026-12-02:** One evaluation unit **purchased and dispatched, awaiting delivery**. The supplier reports factory testing and packing complete and handed the parcel to the carrier on December 2 (FedEx international leg, USPS final delivery). Not received, inspected, registered, commissioned or field tested.
+**State as of 2026-12-05:** One evaluation unit **purchased; dispatch reported; awaiting delivery**. The supplier reported factory testing, packing and handoff on December 2. Independent carrier possession, international movement and customs clearance remain unverified. Not received, inspected, registered, commissioned or field tested.
 
-**History:** 2026-11-10 research and supplier dialogue (pre-purchase) → 2026-11-24 to 11-30 payment settled → 2026-11-30 supplier-reported factory test and packing → 2026-12-02 handed to carrier.
+**History:** 2026-11-10 research and supplier dialogue (pre-purchase) → 2026-11-24 to 11-30 payment settled → 2026-11-30 supplier-reported factory test and packing → 2026-12-02 supplier-reported carrier handoff → 2026-12-05 carrier possession still unverified.
 
 ## Public pages
 
@@ -12,7 +12,7 @@
 - Independent technology case study (WordPress, managed by `smashpro-web`): `https://smashpro.app/smashpro-live-view-contractor-camera-case-study/`
 - Legacy field study: `/equipment/shelleyes-s7p-field-study.html` (automatic handoff to the WordPress article; preserve inbound links)
 
-The equipment path is the evaluation **passport**, while the separate WordPress article follows the established editorial case-study pattern. Both document an evaluation that is **purchased and in transit, not yet tested**. The term “Evaluation Passport” is a public editorial format, not the approval-controlled Digital HQ equipment passport projection. They must not be fed into the canonical equipment index or presented as owned fleet inventory.
+The equipment path is the evaluation **passport**, while the separate WordPress article follows the established editorial case-study pattern. Both document an evaluation that is **purchased with dispatch reported, not yet received or tested**. The term “Evaluation Passport” is a public editorial format, not the approval-controlled Digital HQ equipment passport projection. They must not be fed into the canonical equipment index or presented as owned fleet inventory.
 
 ## Permanent ID decision
 
@@ -25,7 +25,7 @@ Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP
 | Manufacturer capabilities | Clearly attributed as manufacturer-reported, not validated |
 | US LTE and carrier support | Unverified; specific carrier and device certification pending |
 | API and self-hosted live view | Preliminary supplier discussion; security, documentation and terms unverified |
-| Purchase and shipment | Purchased; dispatched; awaiting delivery. Not received or in the fleet |
+| Purchase and shipment | Purchased; supplier-reported dispatch; carrier possession unverified; awaiting delivery. Not received or in the fleet |
 | Shipment tracking, delivery address, recipient phone | **Private only** (Digital HQ / Gmail). Never on a public page or in source control |
 | Included accessories | Supplier-confirmed in the packed kit (360-degree metal clip, USB cable, charger, manual); not inspected |
 | API documentation | Received privately; current media path RTMP, RTMPS and return audio reserved |
@@ -48,4 +48,4 @@ Do not automatically convert the public study into an offer of Live View, video 
 
 ## Lifecycle wording (do not overstate)
 
-Allowed public stage: **Purchased · Dispatched · Awaiting delivery**. Do not say received, delivered, commissioned, operational, field-ready, field-tested or proven until the matching Digital HQ evidence exists. On delivery, the next stage is "Received · Intake pending", then registration under the normal process; the evaluation reference and URL stay the same, and no second evaluation passport is created.
+Allowed public stage: **Purchased · Dispatch reported · Awaiting delivery**. Do not say received, delivered, commissioned, operational, field-ready, field-tested or proven until the matching Digital HQ evidence exists. On delivery, the next stage is "Received · Intake pending", then registration under the normal process; the evaluation reference and URL stay the same, and no second evaluation passport is created.
