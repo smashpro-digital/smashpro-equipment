@@ -58,8 +58,8 @@ test('pending manufacturer files are not committed to this public repository', (
 
 test('library holds no private contacts, message identifiers, prices or shipment details', () => {
   for (const text of [library, missing, domains]) {
-    assert.doesNotMatch(text, /Leon|leon@|@shelleyes\.com|SEL26K098|Payoneer|\$\d|1a2[0-9a-f]{14}|ANGjdJ/);
-    assert.doesNotMatch(text, /\d{4}\s?\d{4}\s?\d{4}|9261\s?2904|Willow Grove|Hopkins|29061|803-215/);
+    assert.doesNotMatch(text, /[\w.+-]+@shelleyes\.com|\bSEL\d+[A-Z]\d+\b|Payoneer|\$\s?\d|\b1[a-f0-9]{15}\b|ANGjdJ/i);
+    assert.doesNotMatch(text, /\b(?:\d[ -]?){11,21}\d\b|\b\d{3}[- ]\d{3}[- ]\d{4}\b|\b\d+\s+(?:[A-Za-z]+\s+){1,4}(?:Ln|Lane|Street|St|Rd|Road|Ave|Avenue)\b/i);
     assert.doesNotMatch(text, /drive\.google\.com\/(file|drive)/);
   }
 });
@@ -93,4 +93,11 @@ test('missing official assets and external domains are documented separately', (
   assert.match(missing, /SVG/);
   assert.match(missing, /written permission/i);
   for (const host of ['shelleyes.com', 'www.hologram.io', 'cdn.sanity.io', 'smashpro.app']) assert.ok(domains.includes(host), host);
+});
+
+test('manufacturer presentation retains supplier-reported dispatch and no readiness claim', () => {
+  assert.match(page, /Purchased · Dispatch reported · Awaiting delivery/);
+  assert.match(page, /carrier possession remains unverified/i);
+  assert.doesNotMatch(page, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
+  assert.match(page, /not been received, commissioned, deployed or field-tested/i);
 });
