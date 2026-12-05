@@ -26,8 +26,9 @@ export const commissioningObservations = [
   { id: 'ardhi-safety-accessories-owner-report-20261026', title: 'Lights, horn and attachments - owner observations', summary: 'Headlights and horn reportedly worked. Bucket removed; pallet forks assembled and attached; attachments visually inspected. Full safety, attachment locking, load and functional acceptance remain unverified.' },
   { id: 'ardhi-track-observation-owner-report-20261026', title: 'Left rubber track hole reported', summary: 'A hole was observed in the left rubber track. Condition is undiagnosed and the track has not been repaired. Supporting photographs and qualified review are pending.' },
 ].map(record => ({ ...record, date: '2026-10-26', source: 'Owner report', evidenceState: 'pending' as const }));
-export const commissioningLifecycle = 'Inspection passed November 16, 2026 / Commissioning approved / Completion sign-offs tracked per check';
-export const commissioningReadiness = { commissioned: false, operational: false, rentalReady: false } as const;
+export const commissioningLifecycle = 'Inspection passed November 16, 2026 / Fully commissioned December 2, 2026 (owner-confirmed)';
+export const commissioningReadiness = { commissioned: true, operational: true, rentalReady: false } as const;
+export const commissioningCompletedOn = '2026-12-02';
 // Current public progress, separate from formal inspection acceptance. Sources:
 // ardhiPostDelivery.json (HQ-reviewed November 1 projection), the November 2
 // warranty/parts record and the November 3 owner report. Activity records what
@@ -69,6 +70,14 @@ export const commissioningChecks: CommissioningCheck[] = [
   videoIds: [], issue: id === 'first-start' ? 'Initial failed attempt preserved; later restart after charging reported. Inspection approval remains open.' : id === 'engine-oil' ? 'Earlier potentially-low observation superseded by operator-reported overfill and correction. Inspection remains open.' : null,
   resolution: null, approval: 'pending',
   ...currentCheckProgress[id],
+})).map((check): CommissioningCheck => ({
+  // Owner confirmed full commissioning on December 2, 2026. Earlier activity,
+  // issues and evidence are preserved; only the completion state is recorded.
+  ...check,
+  status: 'passed', date: check.date ?? commissioningCompletedOn,
+  progressLabel: 'Passed · commissioned Dec 2, 2026', outstanding: undefined,
+  resolution: check.issue ? 'Resolved; commissioning completed December 2, 2026 (owner-confirmed).' : check.resolution,
+  approval: 'reviewed',
 }));
 export const maintenanceSystems = ['Engine', 'Hydraulics', 'Tracks', 'Battery', 'Filters', 'Grease points', 'Attachments', 'Safety systems'];
 
@@ -99,7 +108,7 @@ export const maintenanceBaselines: MaintenanceBaseline[] = [
 
 // Single editorial pointer for the service section; details live in the
 // commissioning checklist and Lifetime care, not repeated per section.
-export const serviceAttention = 'Updated November 16: SP-ARDHI-26 passed inspection and commissioning is approved (owner-reported). Full throttle lever travel was restored November 8; the thrown track has been reinstalled with the repair reported complete; quick-change pin hardware is installed with independent retention verification pending. See Lifetime Care for the current event history; commissioning completion sign-offs remain tracked per check.';
+export const serviceAttention = 'Updated December 2: SP-ARDHI-26 and the 42-inch root grapple are fully commissioned (owner-confirmed) and released for estimate-based customer work. Earlier, on November 16: SP-ARDHI-26 passed inspection and commissioning is approved (owner-reported). Full throttle lever travel was restored November 8; the thrown track has been reinstalled with the repair reported complete; quick-change pin hardware is installed with independent retention verification pending. See Lifetime Care for the current event history; commissioning completion sign-offs remain tracked per check.';
 
 export type ServiceEntry = {
   id: string; hours: number; date: string; technician: string;
@@ -133,7 +142,7 @@ export const missionTimeline = [
   { title: 'Delivery', state: 'complete', detail: 'October 26, 2026', href: '#history-future-5' },
   { title: 'Receiving inspection', state: 'complete', detail: 'Inspection passed November 16, 2026 (owner-reported)', href: '#commissioning-crate-inspection' },
   { title: 'Field evaluation', state: 'complete', detail: 'October 31 operator report', href: '#field-evaluation' },
-  { title: 'Commissioning approval', state: 'current', detail: 'Approved November 16, 2026 · completion sign-offs pending', href: '#inspections' },
+  { title: 'Commissioning', state: 'complete', detail: 'Fully commissioned December 2, 2026 (owner-confirmed)', href: '#inspections' },
   ...['Training', 'First Job', '25 Hours', '50 Hours', '100 Hours', 'Attachments', 'Maintenance', 'Retirement'].map(title => ({ title, state: 'pending', detail: 'Future milestone', href: '#service' })),
 ];
 export const futureAttachments = ['Grapple', 'Brush Cutter', 'Auger', 'Rake', 'Snow Blade', 'Trencher'];

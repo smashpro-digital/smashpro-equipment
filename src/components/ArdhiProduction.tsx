@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines } from '../data/ardhiFlagship';
+import { factoryStartupReference, commissioningChecks, commissioningReadiness, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines } from '../data/ardhiFlagship';
 import { isFleetLifecycleEvent, mergePublicLifecycleEvents, publicLifecycleForAsset } from '../data/fleetLifecycle';
 import type { FleetLifecycleEvent } from '../data/fleetLifecycle';
 import '../styles/ardhi-production.css';
@@ -7,7 +7,7 @@ const labels = { not_started: 'Not started', in_progress: 'In progress', passed:
 
 export function ArdhiInspections() {
   return <section className="section shell ardhi-production" id="inspections" aria-labelledby="inspections-title">
-    <header><p className="eyebrow">Receiving / commissioning</p><h2 id="inspections-title">Evidence before operation.</h2><p>{commissioningLifecycle}. Not commissioned, operational or rental-ready.</p></header>
+    <header><p className="eyebrow">Receiving / commissioning</p><h2 id="inspections-title">Evidence before operation.</h2><p>{commissioningLifecycle}. {commissioningReadiness.commissioned ? 'Commissioned and operational for customer work; rental not announced.' : 'Not commissioned, operational or rental-ready.'}</p></header>
     <article className="ardhi-startup-reference" id="factory-startup-reference" aria-labelledby="factory-startup-title">
       <p className="eyebrow">Factory guidance / testing and inspection</p>
       <h3 id="factory-startup-title">{factoryStartupReference.title}</h3>

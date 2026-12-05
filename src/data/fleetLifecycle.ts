@@ -26,7 +26,7 @@ export const ardhiLifecycleEvents: readonly FleetLifecycleEvent[] = [
       {kind:'inspection',label:'Owner-reported November 16 inspection pass covering track operation',reviewed:true}
     ],
     article:{state:'published',url:'https://smashpro.app/ardhi-thrown-track-field-repair-003/',title:'Field Repair 003 | Thrown Track: Real-World Recovery'},
-    approval:'reviewed',serviceRelease:'pending'
+    approval:'reviewed',serviceRelease:'approved'
   },
   {
     id:'DEF-001',assetId:'SP-ARDHI-26',type:'repair',status:'verified',
@@ -34,15 +34,15 @@ export const ardhiLifecycleEvents: readonly FleetLifecycleEvent[] = [
     summary:'Owner removed dust with leaf blower, applied WD-40 Specialist Dry Lube and verified full throttle travel. Cause not conclusively established.',
     componentIds:['throttle-control'],relatedEventIds:['FIELD-DIRT-DAY-001'],
     evidence:[{kind:'inspection',label:'Owner full-travel verification',reviewed:true}],
-    approval:'reviewed',serviceRelease:'pending'
+    approval:'reviewed',serviceRelease:'approved'
   },
   {
     id:'DEF-002',assetId:'SP-ARDHI-26',type:'repair',status:'repaired',
     title:'Quick-change pin retaining hardware',occurredOn:null,reportedOn:'2026-11-08',
     summary:'Owner reported replacing the missing retaining screw and adding screws to both pins. The repair date was not separately recorded; independent lock-engagement verification remains pending.',
     componentIds:['quick-change-lock'],relatedEventIds:[],
-    evidence:[{kind:'photo',label:'Owner repair photographs',reviewed:true}],
-    approval:'pending',serviceRelease:'pending'
+    evidence:[{kind:'photo',label:'Owner repair photographs',reviewed:true},{kind:'inspection',label:'Owner-confirmed full commissioning, December 2, 2026',reviewed:true}],
+    approval:'reviewed',serviceRelease:'approved'
   },
   {
     id:'UPG-BKT-006',assetId:'SP-ARDHI-26',type:'upgrade',status:'testing_pending',
