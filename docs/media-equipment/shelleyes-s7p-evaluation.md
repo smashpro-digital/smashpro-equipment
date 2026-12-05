@@ -1,8 +1,10 @@
-# Shelleyes S7+ pre-acquisition evaluation (public editorial architecture)
+# Shelleyes S7+ evaluation, "Snake Eyes" (public editorial architecture)
 
 **Study reference:** `SP-MED-S7P-EVAL-26` (editorial evaluation reference, **not** a canonical equipment asset ID or passport ID).
 
-**State as of 2026-11-10:** Research and supplier dialogue; sample not purchased, received, commissioned or field tested.
+**State as of 2026-12-05:** One evaluation unit **purchased; dispatch reported; awaiting delivery**. The supplier reported factory testing, packing and handoff on December 2. Independent carrier possession, international movement and customs clearance remain unverified. Not received, inspected, registered, commissioned or field tested.
+
+**History:** 2026-11-10 research and supplier dialogue (pre-purchase) → 2026-11-24 to 11-30 payment settled → 2026-11-30 supplier-reported factory test and packing → 2026-12-02 supplier-reported carrier handoff → 2026-12-05 carrier possession still unverified.
 
 ## Public pages
 
@@ -10,11 +12,11 @@
 - Independent technology case study (WordPress, managed by `smashpro-web`): `https://smashpro.app/smashpro-live-view-contractor-camera-case-study/`
 - Legacy field study: `/equipment/shelleyes-s7p-field-study.html` (automatic handoff to the WordPress article; preserve inbound links)
 
-The equipment path is the evaluation **passport**, while the separate WordPress article follows the established editorial case-study pattern. Both document **pre-acquisition research**. The term “Evaluation Passport” is a public editorial format, not the approval-controlled Digital HQ equipment passport projection. They must not be fed into the canonical equipment index or presented as owned fleet inventory.
+The equipment path is the evaluation **passport**, while the separate WordPress article follows the established editorial case-study pattern. Both document an evaluation that is **purchased with dispatch reported, not yet received or tested**. The term “Evaluation Passport” is a public editorial format, not the approval-controlled Digital HQ equipment passport projection. They must not be fed into the canonical equipment index or presented as owned fleet inventory.
 
 ## Permanent ID decision
 
-Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP-YYYY-NNNN` passport ID. The evaluation ref may contain `EVAL` because it identifies a temporary research record. If SmashPro acquires the camera, register it in Digital HQ, allocate the next available proper `SP-MED-CAM-*` asset ID and separate global passport ID through the normal process, and cross-link this study. `SP-MED-CAM-001` is already allocated to the owned AKASO 360 and must not be reused. Publication approval and evidence review are separate steps.
+Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP-YYYY-NNNN` passport ID. The evaluation ref may contain `EVAL` because it identifies a temporary research record. The unit is purchased but not yet received, so no fleet or passport ID is allocated yet. **After delivery and intake inspection**, register it in Digital HQ, allocate the next available proper `SP-MED-CAM-*` asset ID and separate global passport ID through the normal process, and cross-link this study. `SP-MED-CAM-001` is already allocated to the owned AKASO 360 and must not be reused. Publication approval and evidence review are separate steps.
 
 ## Evidence and publication gates
 
@@ -23,10 +25,13 @@ Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP
 | Manufacturer capabilities | Clearly attributed as manufacturer-reported, not validated |
 | US LTE and carrier support | Unverified; specific carrier and device certification pending |
 | API and self-hosted live view | Preliminary supplier discussion; security, documentation and terms unverified |
-| Sample shipment or ownership | Not purchased, received or in the fleet |
+| Purchase and shipment | Purchased; supplier-reported dispatch; carrier possession unverified; awaiting delivery. Not received or in the fleet |
+| Shipment tracking, delivery address, recipient phone | **Private only** (Digital HQ / Gmail). Never on a public page or in source control |
+| Included accessories | Supplier-confirmed in the packed kit (360-degree metal clip, USB cable, charger, manual); not inspected |
+| API documentation | Received privately; current media path RTMP, RTMPS and return audio reserved |
 | Bench / field tests | Not started; planned tests are hypotheses |
-| Vendor relationship | Supplier in dialogue; no confirmed sponsorship, reseller or dealer status |
-| Commercial terms | Internal Digital HQ record only; no quote, discount or negotiation details |
+| Vendor relationship | Paid supplier of one evaluation unit; no sponsorship, reseller or dealer status |
+| Commercial terms | Internal Digital HQ record only; no invoice, price, payment or negotiation details |
 | Images | No supplier imagery/logo until usage rights are documented |
 
 ## Field test evidence to collect (after acquisition)
@@ -40,3 +45,7 @@ Do **not** append `EVAL` to a future permanent fleet ID or to the immutable `SPP
 7. Observed outcome and acceptance criteria; no aspirational claims stated as proven.
 
 Do not automatically convert the public study into an offer of Live View, video recording, health monitoring or a white-label service. Those require separate launch, privacy, security and commercial reviews.
+
+## Lifecycle wording (do not overstate)
+
+Allowed public stage: **Purchased · Dispatch reported · Awaiting delivery**. Do not say received, delivered, commissioned, operational, field-ready, field-tested or proven until the matching Digital HQ evidence exists. On delivery, the next stage is "Received · Intake pending", then registration under the normal process; the evaluation reference and URL stay the same, and no second evaluation passport is created.
