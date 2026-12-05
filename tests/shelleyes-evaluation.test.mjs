@@ -17,32 +17,35 @@ test('research reference is visibly distinct from assigned fleet and passport ID
   assert.match(editorialRules, /SP-MED-CAM-001.*AKASO/);
 });
 
-test('in-transit unit keeps its existing identity and is not given a fleet or passport ID early', () => {
+test('unit awaiting delivery keeps its existing identity and is not given a fleet or passport ID early', () => {
   assert.doesNotMatch(source, /SP-MED-CAM-0\d\d|SPP-\d{4}-\d{4}/);
   assert.match(source, /allocated at intake/);
   const entries = readdirSync(new URL('..', import.meta.url)).filter((name) => /shelleyes|s7p/i.test(name) && name.endsWith('.html'));
   assert.deepEqual(entries.sort(), ['shelleyes-s7p-evaluation.html', 'shelleyes-s7p-field-study.html']);
 });
 
-test('public lifecycle reads purchased, dispatched and awaiting delivery', () => {
-  assert.match(source, /Purchased · Dispatched · Awaiting delivery/);
-  assert.match(source, /Purchased \/ In transit/);
+test('public lifecycle attributes dispatch to the supplier and awaits delivery', () => {
+  assert.match(source, /Purchased · Dispatch reported · Awaiting delivery/);
+  assert.match(source, /Purchased \/ Dispatch reported/);
   assert.match(source, /Awaiting delivery/);
   assert.match(source, /FedEx/);
   assert.match(source, /USPS/);
   assert.match(source, /360-degree metal clip/);
   assert.doesNotMatch(source, /Pre-purchase|pre-acquisition|Questions before acquisition|has not purchased/i);
   assert.doesNotMatch(passportHtml, /pre-purchase|No camera has been acquired/i);
-  assert.match(passportHtml, /purchased and dispatched/i);
+  assert.match(passportHtml, /supplier reports dispatch/i);
+  assert.match(source, /Carrier possession remains unverified/i);
+  assert.doesNotMatch(source, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
+  assert.doesNotMatch(passportHtml, /in transit|purchased and dispatched/i);
 });
 
 test('public text does not disclose private commercial or shipment details', () => {
-  assert.doesNotMatch(source, /\$148|\$232\.50|\$84\.50|\$239|SEL26K098|Payoneer|Leon|leon@shelleyes\.com/);
-  // Tracking numbers, recipient address, phone and ZIP stay in private operations views.
-  const privateShipment = /\d{4}\s?\d{4}\s?\d{4}|9261\s?2904|Willow Grove|Hopkins|29061|803-215/;
-  assert.doesNotMatch(source, privateShipment);
-  assert.doesNotMatch(passportHtml, privateShipment);
-  assert.doesNotMatch(editorialRules, privateShipment);
+  const privateCommercial = /\$\s?\d+(?:\.\d{2})?|\bSEL\d+[A-Z]\d+\b|Payoneer|[\w.+-]+@shelleyes\.com/i;
+  const privateShipment = /\b(?:\d[ -]?){11,21}\d\b|\b\d{3}[- ]\d{3}[- ]\d{4}\b|\b\d+\s+(?:[A-Za-z]+\s+){1,4}(?:Ln|Lane|Street|St|Rd|Road|Ave|Avenue)\b/i;
+  for (const publicContent of [source, passportHtml, editorialRules]) {
+    assert.doesNotMatch(publicContent, privateCommercial);
+    assert.doesNotMatch(publicContent, privateShipment);
+  }
 });
 
 test('no field testing, commissioning or operational readiness is claimed', () => {
