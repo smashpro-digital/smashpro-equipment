@@ -44,6 +44,25 @@ test("checkout needs AVAILABLE, every readiness gate and the checkout flag", () 
   assert.match(components, /const checkoutEnabled = false/);
 });
 
+test("checkout rejects malformed runtime approval evidence and flags", () => {
+  const ready = { pricingApproved: true, inventoryConfirmed: true, fulfillmentDefined: true, partnerTermsSigned: true, productApproved: true };
+  const product = { ...liveViewProducts[0], availability: "AVAILABLE", readiness: ready };
+  const invalid = [undefined, null, false, 0, 1, "false", "true", {}, []];
+  for (const gate of Object.keys(ready)) {
+    for (const value of invalid) {
+      assert.equal(lv.callToActionFor({ ...product, readiness: { ...ready, [gate]: value } }, true).kind, "interest", gate);
+    }
+  }
+  for (const readiness of [undefined, null]) {
+    assert.equal(lv.callToActionFor({ ...product, readiness }, true).kind, "interest");
+  }
+  for (const flag of invalid) {
+    assert.equal(lv.callToActionFor(product, flag).kind, "interest");
+  }
+  assert.equal(lv.callToActionFor(product, true).kind, "checkout");
+  assert.equal(lv.callToActionFor({ ...product, readiness: { ...ready, partnerTermsSigned: "not-applicable" } }, true).kind, "checkout");
+});
+
 test("partners never imply sponsorship, endorsement or unapproved logos", () => {
   for (const p of liveViewPartners) {
     assert.notEqual(p.status, "confirmed", p.id);
