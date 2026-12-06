@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import ts from 'typescript';
 
 const root = new URL('..', import.meta.url).pathname;
 const library = readFileSync(new URL('../src/data/manufacturerMedia.ts', import.meta.url), 'utf8');
@@ -43,8 +44,8 @@ test('no asset is approved or published without a written approval reference', (
       assert.doesNotMatch(body, /publicPath:/, `${id} is not approved and must not have a public path`);
     }
   }
-  assert.match(library, /asset\.usage\.status === "approved" && Boolean\(asset\.publicPath\)/);
-  assert.match(library, /Boolean\(asset\.usage\.approvalReference\)/);
+  assert.match(library, /asset\.usage\.status !== "approved"/);
+  assert.match(library, /asset\.usage\.approvalReference\.trim\(\)/);
 });
 
 test('pending manufacturer files are not committed to this public repository', () => {
@@ -100,4 +101,38 @@ test('manufacturer presentation retains supplier-reported dispatch and no readin
   assert.match(page, /carrier possession remains unverified/i);
   assert.doesNotMatch(page, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
   assert.match(page, /not been received, commissioned, deployed or field-tested/i);
+});
+
+test('public media gate rejects malformed approvals and unsafe image paths', async () => {
+  const { outputText } = ts.transpileModule(library, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const { isPubliclyDisplayable } = await import('data:text/javascript;base64,' + Buffer.from(outputText).toString('base64'));
+  const base = {
+    kind: 'product',
+    usage: { status: 'approved', approvalReference: 'written approval', scope: 'web' },
+    publicPath: '/equipment/images/manufacturers/example',
+    variants: [{ width: 480, height: 320, webp: 'camera-480.webp', fallback: 'camera-480.jpg' }],
+  };
+  const cases = [
+    [{}, true],
+    [{ kind: 'document' }, false],
+    [{ usage: { ...base.usage, status: 'pending-written-approval' } }, false],
+    [{ usage: { ...base.usage, approvalReference: ' ' } }, false],
+    [{ usage: { ...base.usage, scope: ' ' } }, false],
+    [{ publicPath: 'https://example.com' }, false],
+    [{ publicPath: '//example.com' }, false],
+    [{ publicPath: '/equipment/images/manufacturers/../private' }, false],
+    [{ publicPath: '/equipment/images/manufacturers/example?x=1' }, false],
+    [{ variants: [] }, false],
+    [{ variants: [{ ...base.variants[0], width: 0 }] }, false],
+    [{ variants: [{ ...base.variants[0], height: NaN }] }, false],
+    [{ variants: [{ ...base.variants[0], webp: '../private.webp' }] }, false],
+    [{ variants: [{ ...base.variants[0], fallback: 'x.svg' }] }, false],
+    [{ variants: [base.variants[0], base.variants[0]] }, false],
+    [{ variants: [...base.variants, { width: 960, height: 640, webp: 'camera-960.webp', fallback: 'camera-960.png' }] }, true],
+  ];
+  for (const [patch, expected] of cases) {
+    assert.equal(isPubliclyDisplayable({ ...base, ...patch }), expected, JSON.stringify(patch));
+  }
 });
