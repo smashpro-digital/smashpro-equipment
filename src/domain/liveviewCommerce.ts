@@ -113,9 +113,14 @@ export type CallToAction = { kind: "checkout" } | { kind: "interest"; reason: st
 export function callToActionFor(product: LiveViewProduct, checkoutFlag: boolean): CallToAction {
   if (product.availability !== "AVAILABLE") return { kind: "interest", reason: `${availabilityLabels[product.availability]} — not for sale` };
   const r = product.readiness;
-  const gates = [r.pricingApproved, r.inventoryConfirmed, r.fulfillmentDefined, r.partnerTermsSigned !== false, r.productApproved];
-  if (!gates.every(Boolean)) return { kind: "interest", reason: "Commercial approval pending" };
-  if (!checkoutFlag) return { kind: "interest", reason: "Checkout not enabled" };
+  // Runtime records may be incomplete or malformed despite their TypeScript type.
+  // Require affirmative evidence, never truthiness or absence of a denial.
+  if (!r || r.pricingApproved !== true || r.inventoryConfirmed !== true ||
+      r.fulfillmentDefined !== true || r.productApproved !== true ||
+      (r.partnerTermsSigned !== true && r.partnerTermsSigned !== "not-applicable")) {
+    return { kind: "interest", reason: "Commercial approval pending" };
+  }
+  if (checkoutFlag !== true) return { kind: "interest", reason: "Checkout not enabled" };
   return { kind: "checkout" };
 }
 
