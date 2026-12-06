@@ -146,7 +146,21 @@ export const manufacturerMedia: readonly ManufacturerMediaAsset[] = [
 
 /** Assets that may appear on a public page. */
 export function isPubliclyDisplayable(asset: ManufacturerMediaAsset): boolean {
-  return asset.usage.status === "approved" && Boolean(asset.publicPath) && Boolean(asset.variants?.length) && Boolean(asset.usage.approvalReference);
+  if (asset.kind === "document" || asset.usage.status !== "approved"
+    || typeof asset.usage.approvalReference !== "string" || !asset.usage.approvalReference.trim()
+    || typeof asset.usage.scope !== "string" || !asset.usage.scope.trim()
+    || typeof asset.publicPath !== "string"
+    || !/^\/equipment\/images\/manufacturers\/[a-z0-9_-]+(?:\/[a-z0-9_-]+)*$/.test(asset.publicPath)
+    || !Array.isArray(asset.variants) || !asset.variants.length) return false;
+  const widths = new Set<number>();
+  return asset.variants.every((variant) => {
+    if (!variant || !Number.isSafeInteger(variant.width) || variant.width <= 0
+      || !Number.isSafeInteger(variant.height) || variant.height <= 0 || widths.has(variant.width)
+      || typeof variant.webp !== "string" || !/^[a-z0-9_-]+\.webp$/i.test(variant.webp)
+      || typeof variant.fallback !== "string" || !/^[a-z0-9_-]+\.(?:jpe?g|png)$/i.test(variant.fallback)) return false;
+    widths.add(variant.width);
+    return true;
+  });
 }
 
 export function mediaFor(manufacturer: string, options: { product?: string; kinds?: ManufacturerMediaKind[] } = {}) {
