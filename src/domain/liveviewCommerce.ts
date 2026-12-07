@@ -205,11 +205,17 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
   return errors;
 }
 
+function hasRecordedAssetApproval(asset: ApprovedAsset): boolean {
+  const nonblank = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+  return nonblank(asset.src) && nonblank(asset.alt) && nonblank(asset.approvalRef) &&
+    nonblank(asset.approvedBy) && typeof asset.approvedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asset.approvedAt);
+}
+
 export function partnerRecordErrors(p: PartnerRecord): string[] {
   const errors: string[] = [];
   if (p.status === "confirmed" && !p.agreementRef?.trim()) errors.push(`${p.id}: confirmed partner without agreement reference`);
   if (p.sponsorship && (p.status !== "confirmed" || !p.sponsorship.approvalRef.trim())) errors.push(`${p.id}: sponsorship requires a confirmed partner and approval`);
-  if (p.approvedLogo && (p.approvedLogo.kind !== "logo" || !p.approvedLogo.approvalRef.trim())) errors.push(`${p.id}: logo without brand approval`);
+  if (p.approvedLogo && (p.approvedLogo.kind !== "logo" || !hasRecordedAssetApproval(p.approvedLogo))) errors.push(`${p.id}: logo without brand approval`);
   return errors;
 }
 
