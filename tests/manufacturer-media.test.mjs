@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -48,12 +49,25 @@ test('no asset is approved or published without a written approval reference', (
   assert.match(library, /asset\.usage\.approvalReference\.trim\(\)/);
 });
 
+const hasPendingHash = (contents, pendingHashes) => pendingHashes.has(createHash('sha256').update(contents).digest('hex'));
+
+test('pending original bytes are recognized regardless of filename', () => {
+  const fixture = Buffer.from('synthetic pending manufacturer asset');
+  const pendingHashes = new Set([createHash('sha256').update(fixture).digest('hex')]);
+  assert.equal(hasPendingHash(fixture, pendingHashes), true);
+  assert.equal(hasPendingHash(Buffer.from(fixture), pendingHashes), true);
+  assert.equal(hasPendingHash(Buffer.from('unrelated public asset'), pendingHashes), false);
+});
+
 test('pending manufacturer files are not committed to this public repository', () => {
-  const pendingHashes = entries.filter(({ body }) => !/status: "approved"/.test(body)).map(({ body }) => body.match(/sha256: "([0-9a-f]{64})"/)[1]);
+  const pendingHashes = new Set(entries.filter(({ body }) => !/status: "approved"/.test(body)).map(({ body }) => body.match(/sha256: "([0-9a-f]{64})"/)[1]));
   const files = walk(root).filter((p) => /\.(png|jpe?g|webp|svg|gif|pdf)$/i.test(p));
   const offenders = files.filter((p) => /shelleyes|s7p|s7-plus|s7plus/i.test(p.split('/').pop()));
   assert.deepEqual(offenders, [], 'manufacturer media must stay in private storage until approved');
-  assert.ok(pendingHashes.length > 0);
+  assert.ok(pendingHashes.size > 0);
+  // The name rule alone misses a byte-identical original copied under an unrelated filename.
+  const pendingOriginals = files.filter((p) => hasPendingHash(readFileSync(p), pendingHashes));
+  assert.deepEqual(pendingOriginals, [], 'pending manufacturer original bytes must stay private even when renamed');
   assert.ok(!existsSync(join(root, 'images/manufacturers/shelleyes')));
 });
 
