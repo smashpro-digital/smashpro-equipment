@@ -153,10 +153,23 @@ export interface PartnerRecord {
   caseStudyHref?: string;
 }
 
+function nonblank(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
+}
+
+function hasConfirmedAgreement(p: PartnerRecord): boolean {
+  return p.status === "confirmed" && nonblank(p.agreementRef);
+}
+
+function hasApprovedSponsorship(p: PartnerRecord): boolean {
+  return hasConfirmedAgreement(p) && !!p.sponsorship &&
+    nonblank(p.sponsorship.approvalRef) && nonblank(p.sponsorship.description);
+}
+
 /** Wording guard: a partner can be described as a partner only when confirmed. */
 export function partnerDisclosure(p: PartnerRecord): string {
-  if (p.status === "confirmed" && p.agreementRef) {
-    return p.sponsorship ? `${p.name} is a confirmed SmashPro partner and sponsor: ${p.sponsorship.description}` : `${p.name} is a confirmed SmashPro partner. Not a sponsorship.`;
+  if (hasConfirmedAgreement(p)) {
+    return p.sponsorship && hasApprovedSponsorship(p) ? `${p.name} is a confirmed SmashPro partner and sponsor: ${p.sponsorship.description}` : `${p.name} is a confirmed SmashPro partner. Not a sponsorship.`;
   }
   return `${p.name} is not a sponsor, endorser or confirmed partner of SmashPro. ${partnerStatusLabels[p.status === "confirmed" ? "prospective" : p.status]}.`;
 }
@@ -166,7 +179,7 @@ export function manufacturerAttribution(info: ManufacturerInfo | undefined, part
   if (!info) return null;
   const partner = partners.find((p) => p.id === info.partnerId);
   if (!partner) return null;
-  const confirmed = partner.status === "confirmed" && !!partner.agreementRef;
+  const confirmed = hasConfirmedAgreement(partner);
   return confirmed ? `Manufactured by ${partner.name}` : `Candidate supplier: ${partner.name} (under evaluation)`;
 }
 
@@ -179,7 +192,7 @@ const DISCOUNT_PATTERN = /(coupon|promo|discount|code)=/i;
 export function commercialRecordErrors(product: LiveViewProduct, partners: PartnerRecord[]): string[] {
   const errors: string[] = [];
   const byId = new Map(partners.map((p) => [p.id, p]));
-  const confirmed = (id: string) => { const p = byId.get(id); return !!p && p.status === "confirmed" && !!p.agreementRef; };
+  const confirmed = (id: string) => { const p = byId.get(id); return !!p && hasConfirmedAgreement(p); };
   for (const img of product.images ?? []) {
     if (!hasRecordedAssetApproval(img)) errors.push(`${product.sku}: image lacks complete approval metadata`);
   }
@@ -198,22 +211,21 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
     if (!/affiliate|commission/i.test(a.disclosure)) errors.push(`${product.sku}: affiliate disclosure must say SmashPro may earn a commission`);
   }
   if (product.pricing) {
-    if (!product.readiness.pricingApproved || !product.pricing.approvalRef.trim()) errors.push(`${product.sku}: pricing shown without recorded approval`);
+    if (product.readiness?.pricingApproved !== true || !nonblank(product.pricing.approvalRef) || !nonblank(product.pricing.display)) errors.push(`${product.sku}: pricing shown without recorded approval`);
   }
   if (product.availability === "AVAILABLE" && !product.affiliate && callToActionFor(product, true).kind !== "checkout") errors.push(`${product.sku}: AVAILABLE without completed commercial gates`);
   return errors;
 }
 
 function hasRecordedAssetApproval(asset: ApprovedAsset): boolean {
-  const nonblank = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
   return !!asset && nonblank(asset.src) && nonblank(asset.alt) && nonblank(asset.approvalRef) &&
     nonblank(asset.approvedBy) && typeof asset.approvedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asset.approvedAt);
 }
 
 export function partnerRecordErrors(p: PartnerRecord): string[] {
   const errors: string[] = [];
-  if (p.status === "confirmed" && !p.agreementRef?.trim()) errors.push(`${p.id}: confirmed partner without agreement reference`);
-  if (p.sponsorship && (p.status !== "confirmed" || !p.sponsorship.approvalRef.trim())) errors.push(`${p.id}: sponsorship requires a confirmed partner and approval`);
+  if (p.status === "confirmed" && !hasConfirmedAgreement(p)) errors.push(`${p.id}: confirmed partner without agreement reference`);
+  if (p.sponsorship && !hasApprovedSponsorship(p)) errors.push(`${p.id}: sponsorship requires a confirmed partner and approval`);
   if (p.approvedLogo && (p.approvedLogo.kind !== "logo" || !hasRecordedAssetApproval(p.approvedLogo))) errors.push(`${p.id}: logo without brand approval`);
   return errors;
 }
