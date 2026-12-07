@@ -269,3 +269,47 @@ test("product image needs complete approval metadata before any image or claim r
   assert.deepEqual(lv.commercialRecordErrors(valid, partners), []);
   assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [valid], partners })), /<img/);
 });
+
+
+test("commercial disclosures share nonblank signed agreement and sponsorship evidence", () => {
+  const info = { partnerId: "maker", productName: "V", specs: [], verified: false };
+  const affiliate = { partnerId: "maker", url: "https://retailer.example/vest", programTermsRef: "TERMS", disclosure: "SmashPro may earn an affiliate commission." };
+  for (const agreementRef of [undefined, null, "", "  ", 42, true]) {
+    const partner = { ...confirmedPartner, agreementRef };
+    assert.ok(lv.partnerRecordErrors(partner).length);
+    assert.match(lv.partnerDisclosure(partner), /not a sponsor, endorser or confirmed partner/);
+    assert.match(lv.manufacturerAttribution(info, [partner]), /^Candidate supplier:/);
+    const product = { ...base(), affiliate };
+    assert.ok(lv.commercialRecordErrors(product, [partner]).length);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [product], partners: [partner] })), /View at retailer/);
+  }
+  for (const key of ["approvalRef", "description"]) {
+    for (const value of [undefined, null, "", "  ", 42, true]) {
+      const partner = { ...confirmedPartner, sponsorship: { approvalRef: "SPONSOR-1", description: "Example support", [key]: value } };
+      assert.ok(lv.partnerRecordErrors(partner).length);
+      assert.match(lv.partnerDisclosure(partner), /Not a sponsorship/);
+      assert.doesNotMatch(renderToStaticMarkup(createElement(PartnerCard, { partner })), /Example support|Confirmed partner/);
+    }
+  }
+  const approved = { ...confirmedPartner, sponsorship: { approvalRef: "SPONSOR-1", description: "Example support" } };
+  assert.deepEqual(lv.partnerRecordErrors(approved), []);
+  assert.match(lv.partnerDisclosure(approved), /partner and sponsor/);
+  assert.deepEqual(lv.commercialRecordErrors({ ...base(), affiliate }, [confirmedPartner]), []);
+});
+
+test("price display requires exact affirmative approval and nonblank evidence", () => {
+  const product = { ...base(), pricing: { display: "$149", approvalRef: "PRICE-1" } };
+  for (const pricingApproved of [undefined, null, false, "true", 1, "false"]) {
+    const invalid = { ...product, readiness: { ...product.readiness, pricingApproved } };
+    assert.ok(lv.commercialRecordErrors(invalid, liveViewPartners).length);
+    assert.doesNotMatch(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [invalid] })), /\$149/);
+  }
+  const approved = { ...product, readiness: { ...product.readiness, pricingApproved: true } };
+  for (const key of ["approvalRef", "display"]) {
+    for (const value of [undefined, null, "", "  ", 42, true]) {
+      assert.ok(lv.commercialRecordErrors({ ...approved, pricing: { ...approved.pricing, [key]: value } }, liveViewPartners).length);
+    }
+  }
+  assert.deepEqual(lv.commercialRecordErrors(approved, liveViewPartners), []);
+  assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [approved] })), /\$149/);
+});
