@@ -69,7 +69,15 @@ test("partners never imply sponsorship, endorsement or unapproved logos", () => 
     assert.equal(p.approvedLogo, undefined, p.id);
     assert.match(lv.partnerDisclosure(p), /not a sponsor, endorser or confirmed partner/);
   }
-  assert.match(liveViewPartners.find((p) => p.id === "hologram").relationship, /not signed/);
+  const hologram = liveViewPartners.find((p) => p.id === "hologram");
+  assert.equal(hologram.status, "poc-evaluation");
+  assert.equal(lv.partnerStatusLabels[hologram.status], "Proof of concept evaluation");
+  assert.match(hologram.relationship, /agreement has been completed/);
+  assert.match(hologram.relationship, /extension has not been executed/);
+  assert.match(hologram.relationship, /SIM provisioning and field readiness remain unverified/);
+  assert.doesNotMatch(hologram.relationship, /terms are not signed|confirmed partner|sponsor/i);
+  assert.match(lv.partnerDisclosure(hologram), /not a sponsor, endorser or confirmed partner/);
+  assert.equal(hologram.agreementRef, undefined);
   assert.doesNotMatch(page + components, /discount code|coupon|promo code|amzn\.to|\?tag=/i);
 });
 
