@@ -128,11 +128,12 @@ export function callToActionFor(product: LiveViewProduct, checkoutFlag: boolean)
 // Partners (presentation only)
 // ---------------------------------------------------------------------------
 
-export type PartnerStatus = "supplier-evaluation" | "proposed-poc" | "prospective" | "confirmed";
+export type PartnerStatus = "supplier-evaluation" | "proposed-poc" | "poc-evaluation" | "prospective" | "confirmed";
 
 export const partnerStatusLabels: Record<PartnerStatus, string> = {
   "supplier-evaluation": "Supplier under evaluation",
   "proposed-poc": "Proposed proof of concept",
+  "poc-evaluation": "Proof of concept evaluation",
   prospective: "Seeking partners",
   confirmed: "Confirmed partner",
 };
