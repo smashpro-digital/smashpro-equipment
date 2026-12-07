@@ -249,3 +249,23 @@ test("partner logo needs complete approval metadata, including renderable source
   assert.deepEqual(lv.partnerRecordErrors(partner), []);
   assert.match(renderToStaticMarkup(createElement(PartnerCard, { partner })), /<img/);
 });
+
+
+test("product image needs complete approval metadata before any image or claim renders", () => {
+  const partners = [...liveViewPartners, confirmedPartner];
+  for (const key of ["src", "alt", "approvalRef", "approvedBy", "approvedAt"]) {
+    for (const value of [undefined, null, "", "  ", 42]) {
+      const invalid = { ...base(), images: [{ ...approvedImage, [key]: value }] };
+      assert.ok(lv.commercialRecordErrors(invalid, partners).length, key);
+      const html = renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [invalid], partners }));
+      assert.match(html, /Unverified concept/);
+      assert.doesNotMatch(html, /<img|Register interest|Fleet inquiry/);
+    }
+  }
+  for (const image of [null, undefined, { ...approvedImage, approvedAt: "2026/12/07" }]) {
+    assert.ok(lv.commercialRecordErrors({ ...base(), images: [image] }, partners).length);
+  }
+  const valid = { ...base(), images: [approvedImage] };
+  assert.deepEqual(lv.commercialRecordErrors(valid, partners), []);
+  assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [valid], partners })), /<img/);
+});
