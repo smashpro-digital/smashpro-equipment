@@ -229,3 +229,23 @@ test("valid concept and confirmed partner retain their existing presentation", (
   assert.match(partnerHtml, /Confirmed partner/);
   assert.match(partnerHtml, /Not a sponsorship/);
 });
+
+
+test("partner logo needs complete approval metadata, including renderable source and alt", () => {
+  const logo = { ...approvedImage, kind: "logo" };
+  const partner = { ...confirmedPartner, approvedLogo: logo };
+  for (const key of ["src", "alt", "approvalRef", "approvedBy", "approvedAt"]) {
+    for (const value of [undefined, null, "", "  ", 42]) {
+      const invalid = { ...partner, approvedLogo: { ...logo, [key]: value } };
+      assert.ok(lv.partnerRecordErrors(invalid).length, key);
+      const html = renderToStaticMarkup(createElement(PartnerCard, { partner: invalid }));
+      assert.match(html, /Relationship unverified/);
+      assert.doesNotMatch(html, /<img|>Confirmed partner</);
+    }
+  }
+  for (const approvedAt of ["2026/12/07", "yesterday"]) {
+    assert.ok(lv.partnerRecordErrors({ ...partner, approvedLogo: { ...logo, approvedAt } }).length);
+  }
+  assert.deepEqual(lv.partnerRecordErrors(partner), []);
+  assert.match(renderToStaticMarkup(createElement(PartnerCard, { partner })), /<img/);
+});
