@@ -99,6 +99,9 @@ test('missing official assets and external domains are documented separately', (
 test('manufacturer presentation retains supplier-reported dispatch and no readiness claim', () => {
   assert.match(page, /Purchased · Dispatch reported · Awaiting delivery/);
   assert.match(page, /carrier possession remains unverified/i);
+  assert.match(page, /clarified on December 7.*consolidated international air freight/i);
+  assert.match(page, /FedEx handoff follows US customs clearance/i);
+  assert.match(page, /supplier-reported international shipment are recorded; carrier possession is unverified/i);
   assert.doesNotMatch(page, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
   assert.match(page, /not been received, commissioned, deployed or field-tested/i);
 });
