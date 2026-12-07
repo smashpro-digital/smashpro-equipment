@@ -84,8 +84,9 @@ test('logo badge falls back to a text badge until the logo is approved', () => {
 test('evaluation passport mounts the gallery and badge and keeps the disclaimer truthful', () => {
   assert.match(page, /<ManufacturerProductGallery manufacturer=\{manufacturer\} product=\{productName\}/);
   assert.match(page, /<ManufacturerLogoBadge manufacturer=\{manufacturer\}/);
-  assert.match(page, /No supplier logo, image or field-test result is represented here\./);
-  assert.match(page, /publicMediaFor\(manufacturer, \{ product: productName \}\)\.length/);
+  assert.match(page, /approvedLogoFor\(manufacturer\) \? 'The manufacturer logo is shown with written permission\.' : 'No supplier logo is displayed\.'/);
+  assert.match(page, /publicMediaFor\(manufacturer, \{ product: productName, kinds: \['product', 'packaging'\] \}\)\.length \? 'Manufacturer product imagery is shown with written permission\.' : 'No supplier product imagery is displayed\.'/);
+  assert.match(page, /Any displayed manufacturer media is attributed to Shenzhen Shelleyes Technology Co\., Ltd\. No field-test result is represented here\./);
   assert.doesNotMatch(page, /partner(ship)? with Shelleyes|sponsored by|authorized dealer/i);
 });
 
