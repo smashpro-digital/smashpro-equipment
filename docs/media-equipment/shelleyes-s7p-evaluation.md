@@ -2,9 +2,9 @@
 
 **Study reference:** `SP-MED-S7P-EVAL-26` (editorial evaluation reference, **not** a canonical equipment asset ID or passport ID).
 
-**State as of 2026-12-05:** One evaluation unit **purchased; dispatch reported; awaiting delivery**. The supplier reported factory testing, packing and handoff on December 2. Independent carrier possession, international movement and customs clearance remain unverified. Not received, inspected, registered, commissioned or field tested.
+**State as of 2026-12-07:** One evaluation unit **purchased; dispatch reported; awaiting delivery**. The supplier reported factory testing, packing and dispatch on December 2 and clarified on December 7 that the parcel is moving on consolidated international air freight, with domestic FedEx handoff after US customs clearance. Independent carrier possession, international movement and customs clearance remain unverified. Not received, inspected, registered, commissioned or field tested.
 
-**History:** 2026-11-10 research and supplier dialogue (pre-purchase) → 2026-11-24 to 11-30 payment settled → 2026-11-30 supplier-reported factory test and packing → 2026-12-02 supplier-reported carrier handoff → 2026-12-05 carrier possession still unverified.
+**History:** 2026-11-10 research and supplier dialogue (pre-purchase) → 2026-11-24 to 11-30 payment settled → 2026-11-30 supplier-reported factory test and packing → 2026-12-02 supplier-reported dispatch → 2026-12-05 carrier possession still unverified → 2026-12-07 supplier clarifies international freight sequence; first physical domestic carrier scan pending.
 
 ## Public pages
 
