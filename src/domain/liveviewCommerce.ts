@@ -181,8 +181,7 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
   const byId = new Map(partners.map((p) => [p.id, p]));
   const confirmed = (id: string) => { const p = byId.get(id); return !!p && p.status === "confirmed" && !!p.agreementRef; };
   for (const img of product.images ?? []) {
-    if (!img.approvalRef || !img.approvedBy || !/^\d{4}-\d{2}-\d{2}$/.test(img.approvedAt)) errors.push(`${product.sku}: image ${img.src} lacks approval record`);
-    if (!img.alt.trim()) errors.push(`${product.sku}: image ${img.src} lacks alt text`);
+    if (!hasRecordedAssetApproval(img)) errors.push(`${product.sku}: image lacks complete approval metadata`);
   }
   if (product.manufacturer) {
     const m = product.manufacturer;
@@ -207,7 +206,7 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
 
 function hasRecordedAssetApproval(asset: ApprovedAsset): boolean {
   const nonblank = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
-  return nonblank(asset.src) && nonblank(asset.alt) && nonblank(asset.approvalRef) &&
+  return !!asset && nonblank(asset.src) && nonblank(asset.alt) && nonblank(asset.approvalRef) &&
     nonblank(asset.approvedBy) && typeof asset.approvedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asset.approvedAt);
 }
 
