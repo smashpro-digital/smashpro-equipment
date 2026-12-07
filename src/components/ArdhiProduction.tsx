@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react';
 import { factoryStartupReference, commissioningChecks, commissioningObservations, commissioningLifecycle, fieldFindings, firstStartObservation, maintenanceBaselines } from '../data/ardhiFlagship';
 import { isFleetLifecycleEvent, mergePublicLifecycleEvents, publicLifecycleForAsset } from '../data/fleetLifecycle';
 import type { FleetLifecycleEvent } from '../data/fleetLifecycle';
+import { isServiceFeedStale, parsePublicServiceFeed, serviceTicketFeedUrl } from '../data/serviceTicketProjection';
+import type { PublicServiceFeed } from '../data/serviceTicketProjection';
 import '../styles/ardhi-production.css';
 const labels = { not_started: 'Not started', in_progress: 'In progress', passed: 'Passed', needs_attention: 'Needs attention', blocked: 'Blocked' };
 
@@ -57,6 +59,16 @@ export function ArdhiMaintenancePlan() {
       }).catch(() => { if (!controller.signal.aborted) setFeedState('unavailable'); });
     return () => controller.abort();
   }, []);
+  const [serviceFeed, setServiceFeed] = useState<PublicServiceFeed | null>(null);
+  const [serviceState, setServiceState] = useState<'loading' | 'live' | 'unavailable'>('loading');
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(serviceTicketFeedUrl('SP-ARDHI-26'), { signal: controller.signal, credentials: 'omit', cache: 'no-store' })
+      .then(async response => { if (!response.ok) throw new Error('Service feed unavailable'); return response.json(); })
+      .then(payload => { setServiceFeed(parsePublicServiceFeed(payload, 'SP-ARDHI-26')); setServiceState('live'); })
+      .catch(() => { if (!controller.signal.aborted) setServiceState('unavailable'); });
+    return () => controller.abort();
+  }, []);
   const events = mergePublicLifecycleEvents('SP-ARDHI-26', dbEvents);
   const trackArticle = events.find(event => event.id === 'DEF-003')?.article;
   const active = events.filter(event => event.status === 'repair_pending' || event.status === 'reported' || event.status === 'diagnosing');
@@ -72,6 +84,21 @@ export function ArdhiMaintenancePlan() {
       <h3 id="ardhi-active-service-title">Active service items</h3>
       <p>{feedState === 'live' ? 'Reviewed Digital HQ database feed, supplemented by pending editorial records.' : feedState === 'loading' ? 'Checking Digital HQ lifecycle feed; showing last reviewed editorial records.' : 'Digital HQ lifecycle feed unavailable; showing last reviewed editorial records, which may be stale.'} An open safety-critical repair does not grant operating clearance.</p>
       <ul className="ardhi-maintenance-systems">{active.map(event => <li key={event.id}><strong>{event.title}</strong><span>{event.id} · {dateLabel(event)} · {event.status.replaceAll('_', ' ')}</span><p>{event.summary}</p><p>Service release: {event.serviceRelease}. Lifecycle review: {event.approval}.</p></li>)}</ul>
+    </section>
+    <section aria-labelledby="ardhi-service-tickets-title">
+      <h3 id="ardhi-service-tickets-title">Reviewed service tickets</h3>
+      <p>{serviceState === 'loading' ? 'Checking SPGo service tickets…'
+        : serviceState === 'unavailable' || !serviceFeed ? 'SPGo service ticket records are unavailable right now. Nothing is inferred from their absence.'
+        : `Source: SPGo service tickets reviewed in Digital HQ · generated ${new Date(serviceFeed.generatedAt).toLocaleString()}${isServiceFeedStale(serviceFeed) ? ' · may be stale' : ''}. Only publisher-approved summaries and photos appear here; notes, people and costs stay private.`}</p>
+      {serviceState === 'live' && serviceFeed && (serviceFeed.records.length
+        ? <ul className="ardhi-maintenance-systems">{serviceFeed.records.map(record => <li key={record.reference}>
+            <strong>{record.reference} · {record.category}</strong>
+            <span>Reported {record.reportedOn} · {record.status === 'resolved' ? 'resolved' : 'in service review'} · summary approved {record.approvedAt.slice(0, 10)}</span>
+            <p>{record.summary}</p>
+            {record.photoUrls.map((src, index) => <img key={src} src={src} alt={`${record.reference} approved photo ${index + 1}`} loading="lazy" width="320" />)}
+          </li>)}</ul>
+        : <p>No reviewed service tickets have been published for this equipment.</p>)}
+      <p>A ticket summary is not an operating clearance; equipment release is a separate decision.</p>
     </section>
     <section aria-labelledby="ardhi-lifecycle-title">
       <h3 id="ardhi-lifecycle-title">Repair and upgrade history</h3>
