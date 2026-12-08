@@ -34,6 +34,15 @@ These fleet IDs are reserved and approved but not yet purchased, owned, or in se
 | SP-GARI-26E | Electric utility / promotional golf-cart rebuild (planned) | [SP-GARI-26E-PASSPORT.md](SP-GARI-26E-PASSPORT.md) | [SP-GARI-26E-PROCUREMENT.md](SP-GARI-26E-PROCUREMENT.md) |
 | SP-INAMA-26 | Low-profile hydraulic tilt/lowering equipment trailer (planned) | [SP-INAMA-26-PASSPORT.md](SP-INAMA-26-PASSPORT.md) | [SP-INAMA-26-PROCUREMENT.md](SP-INAMA-26-PROCUREMENT.md) |
 
+## Connected Workwear (Product Passports, draft)
+
+Custom-manufactured prototype samples. Not fleet machines and not owned inventory. They share one procurement, have noindex draft routes, and are not deployed.
+
+| Product ID | Product | Passport | Procurement Record |
+|------------|---------|----------|--------------------|
+| SP-FIELDVEST-27 | Founders Edition MOLLE operations vest · design review pending | [SP-FIELDVEST-27-PASSPORT.md](SP-FIELDVEST-27-PASSPORT.md) | [SP-PROC-WW-27-001](SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md) (shared) — Digital HQ canonical |
+| SP-SERVICEVEST-27 | Technician Standard service vest · design review pending | [SP-SERVICEVEST-27-PASSPORT.md](SP-SERVICEVEST-27-PASSPORT.md) | [SP-PROC-WW-27-001](SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md) (shared) — Digital HQ canonical |
+
 ## Supporting Field Gear Procurements
 
 These purchases support existing equipment or field studies; they are **not separate fleet assets or commissioned attachments**.

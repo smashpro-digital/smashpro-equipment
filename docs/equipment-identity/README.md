@@ -37,6 +37,7 @@ Use the stored `publicPath` as the source of truth. **Never derive the path from
 | SP-ATT-GRP-001 | RHINO BITE · NEO PROTOCOL character kit | R2 revision requested 2026-12-04 | Owner-approved revision direction (design only) | Not authorised (no cutting, production or balance payment) | [Placement register](../fleet/SP-ATT-GRP-001-RHINO-BITE-GRAPHICS-PLACEMENT.md) |
 | SP-ATT-GRP-001 | Nameplate / attachment ID / Passport QR (templates) | R0 | Proposed | Not authorised (QR blocked on canonical URL update) | same |
 | Fleet | Corporate wordmark placement (12 in horizontal, 10 in vertical) | R0 | Proposed | Not authorised | — |
+| SP-FIELDVEST-27 / SP-SERVICEVEST-27 | Connected Workwear apparel branding (apparel system, **not OVIS-01**) | Concept renders only, 2026-12-08 | Owner-selected direction; official artwork and colour approval pending (green conflict: OVIS `#81C342` vs render `#9BE300`; purple unapproved) | Not authorised | [SP-PROC-WW-27-001 §13](../fleet/SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md#13-brand-verification-findings-2026-12-08) |
 
 ## Passport readiness audit — 2026-12-04
 | Finding | Severity | Owner / agent |

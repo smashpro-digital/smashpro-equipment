@@ -1,6 +1,6 @@
 /** Transport-neutral contracts. These records are not a second equipment registry:
  * asset IDs refer to the existing fleet identity and may later come from HQ. */
-export type PassportBuildType = "factory_import" | "partner_build" | "dealer_stock";
+export type PassportBuildType = "factory_import" | "partner_build" | "dealer_stock" | "prototype_sample";
 export type EvidenceState =
   | "concept"
   | "requested"
@@ -61,6 +61,8 @@ export type DocumentKind =
   | "operator_manual"
   | "custom_build_spec"
   | "factory_proof"
+  | "artwork_approval"
+  | "size_material_spec"
   | "electrical_diagram"
   | "shipping_document"
   | "commissioning_checklist"

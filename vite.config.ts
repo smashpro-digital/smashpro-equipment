@@ -100,6 +100,8 @@ export default defineConfig(({ mode }) => {
         liftmate: resolve(projectDirectory, "sp-liftmate-27.html"),
         bebaDump: resolve(projectDirectory, "sp-beba-dp-hd-26.html"),
         nyasi: resolve(projectDirectory, "sp-nyasi-26.html"),
+        fieldVest: resolve(projectDirectory, "sp-fieldvest-27.html"),
+        serviceVest: resolve(projectDirectory, "sp-servicevest-27.html"),
         mediaCamera: resolve(projectDirectory, "sp-med-cam-001.html"),
         shelleyesEvaluation: resolve(projectDirectory, "shelleyes-s7p-evaluation.html"),
         shelleyesFieldStudy: resolve(projectDirectory, "shelleyes-s7p-field-study.html"),

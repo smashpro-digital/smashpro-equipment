@@ -1,0 +1,240 @@
+// Build/server entry only. React receives these through virtual:passport-public.
+//
+// Connected Workwear (issue #178): two draft Product Passports that share ONE
+// procurement. The shared procurement and its commercial terms are authoritative
+// in Digital HQ's private record. This public repository carries no vendor
+// identity, prices, sample credit, correspondence, order or payment details,
+// and no per-model cost allocation.
+import type {
+  CanonicalPassport,
+  PassportRecord,
+  PassportBuild,
+} from "../domain/passportAutomation";
+
+/** Proposed shared procurement reference. The ID is a cross-system join key only;
+ * Digital HQ allocates and owns the record. Never add amounts or vendor data here. */
+export const workwearProcurement = {
+  id: "SP-PROC-WW-27-001",
+  status: "Prototype development / design review pending",
+  authority: "Digital HQ (private procurement record)",
+  lines: [
+    { line: 1, fleetId: "SP-FIELDVEST-27", description: "Founders Edition sample", quantity: 1 },
+    { line: 2, fleetId: "SP-SERVICEVEST-27", description: "Technician Standard sample", quantity: 1 },
+  ],
+  /** Package cost is quoted as a combined package. Do not divide it evenly. */
+  costAllocation: "not_allocated",
+  bulkCommitment: false,
+} as const;
+
+export const workwearPublicState = "Prototype development / design review pending";
+
+const MOCKUP_SOURCE =
+  "Owner-selected AI conceptual render supplied 2026-12-08. Not a supplier photo, not a factory proof and not manufactured product. Logos, colour values and device depictions in the render are not approved production artwork.";
+
+type Model = {
+  id: "SP-FIELDVEST-27" | "SP-SERVICEVEST-27";
+  prefix: "fv" | "sv";
+  slug: string;
+  name: string;
+  edition: string;
+  render: { url: string; width: number; height: number; alt: string };
+  overview: string;
+  design: [string, string][];
+  specs: [string, string, string, PassportRecord["evidence_state"]][];
+  fitment: [string, string][];
+  sibling: { title: string; url: string };
+};
+
+const fieldVest: Model = {
+  id: "SP-FIELDVEST-27",
+  prefix: "fv",
+  slug: "sp-fieldvest-27",
+  name: "SP-FieldVest-27 · Founders Edition",
+  edition: "Founders Edition (proposed)",
+  render: {
+    url: "/equipment/images/sp-fieldvest-27-concept-render-owner-selected-2026-12-08.webp",
+    width: 1536,
+    height: 1024,
+    alt: "Conceptual render of a purple modular MOLLE vest with green trim, three front pouches, a rear zippered pouch, a body-camera mount and a radio shoulder microphone. Concept only.",
+  },
+  overview:
+    "Proposed Founders Edition operations vest adapted from a supplier MOLLE platform. This Passport records design direction and procurement gates for one prototype sample. Nothing has been manufactured, ordered, paid for, received or field evaluated.",
+  design: [
+    ["Supplier MOLLE platform, adapted", "Supplier's orange MOLLE vest is the reference platform. Primary fabric changes to purple; exact purple is pending a physical material sample."],
+    ["Machine-green accents", "Accent colour must match the approved SmashPro brand master. The render's colour values are not approved."],
+    ["Black front and rear MOLLE", "Full front and rear webbing for modular equipment."],
+    ["Three front utility pouches", "Secure-flap pouches for tools, devices and power."],
+    ["Rear zippered MOLLE pouch", "Preferably removable so the vest stays comfortable for seated machine operation. Supplier confirmation pending."],
+    ["Adjustable straps", "Side and shoulder adjustment; size range pending."],
+    ["Snake Eyes body-camera mount", "Owner-supplied device. Mount interface, retention and dimensions are unvalidated."],
+    ["Radio pouch and shoulder-mic routing", "Owner-supplied radio. Pouch size and cable routing are unvalidated."],
+    ["Reflective silver", "Reflective strips for visibility. No high-visibility standard compliance is claimed."],
+    ["Founders branding", "Front wordmark, rear SmashPro.app panel and FIELD TECHNICIAN designation. The official vector artwork is required."],
+  ],
+  specs: [
+    ["identity", "Model", "SP-FieldVest-27 · Founders Edition", "review_pending"],
+    ["construction", "Base platform", "Supplier MOLLE vest (orange reference); adaptation pending supplier reconfirmation", "partner_proposed"],
+    ["construction", "Primary fabric", "Purple · material, weight and colour standard pending", "requested"],
+    ["construction", "Sizes", "Pending", "requested"],
+    ["construction", "Weight", "Pending", "requested"],
+  ],
+  fitment: [
+    ["Snake Eyes camera mount fitment and retention", "Validate the actual device interface, mount reinforcement and stability while walking and operating."],
+    ["Radio pouch and shoulder-mic routing", "Validate the actual radio dimensions and cable routing without snag points."],
+    ["Snag and entanglement review", "Check MOLLE loops, pouches and cables around machine controls, rails and entry points."],
+    ["Removable rear pouch for seated work", "Confirm removal and seated comfort in an operator seat."],
+  ],
+  sibling: { title: "SP-ServiceVest-27 · Technician Standard Passport", url: "/equipment/sp-servicevest-27.html" },
+};
+
+const serviceVest: Model = {
+  id: "SP-SERVICEVEST-27",
+  prefix: "sv",
+  slug: "sp-servicevest-27",
+  name: "SP-ServiceVest-27 · Technician Standard",
+  edition: "Technician Standard (proposed)",
+  render: {
+    url: "/equipment/images/sp-servicevest-27-concept-render-owner-selected-2026-12-08.webp",
+    width: 1254,
+    height: 1254,
+    alt: "Conceptual render of a fluorescent yellow-green service vest with purple pocket accents, black edging, front zipper, ID window, rear MOLLE panel, body-camera mount and radio shoulder microphone. Concept only.",
+  },
+  overview:
+    "Proposed technician service vest for everyday field work. This Passport records design direction and procurement gates for one prototype sample. Nothing has been manufactured, ordered, paid for, received or field evaluated.",
+  design: [
+    ["Fluorescent yellow-green primary", "Exact fabric and colour standard pending a physical sample. No high-visibility compliance is claimed."],
+    ["Purple accents", "Exact purple pending physical material approval."],
+    ["Black edging and front zipper", "Black binding and zipper closure."],
+    ["Front and side utility pockets", "Multi-pocket storage for tools and devices."],
+    ["Rear MOLLE panel", "Expandable rear webbing."],
+    ["Reinforced camera mount", "For the owner-supplied Snake Eyes body camera. Interface and dimensions are unvalidated."],
+    ["Radio pouch and shoulder mic", "Owner-supplied radio. Fitment unvalidated."],
+    ["ID / credential window", "Clear window for technician credentials."],
+    ["Reflective silver", "Front and rear reflective strips. No standard compliance is claimed."],
+    ["Technician branding", "Front wordmark, TECHNICIAN patch and rear SmashPro.app panel. The official vector artwork is required."],
+  ],
+  specs: [
+    ["identity", "Model", "SP-ServiceVest-27 · Technician Standard", "review_pending"],
+    ["construction", "Base platform", "Supplier vest design, refined; revised configuration pending supplier reconfirmation", "partner_proposed"],
+    ["construction", "Primary fabric", "Fluorescent yellow-green · material and colour standard pending", "requested"],
+    ["construction", "Sizes", "Pending", "requested"],
+    ["construction", "Weight", "Pending", "requested"],
+  ],
+  fitment: [
+    ["Snake Eyes camera mount fitment and retention", "Validate the actual device interface and the reinforced mount."],
+    ["Radio pouch and shoulder-mic routing", "Validate the actual radio dimensions and cable routing."],
+    ["Snag and entanglement review", "Check pockets, MOLLE and cables around machine controls and entry points."],
+    ["ID window readability and durability", "Confirm credential visibility and window durability after washing."],
+  ],
+  sibling: { title: "SP-FieldVest-27 · Founders Edition Passport", url: "/equipment/sp-fieldvest-27.html" },
+};
+
+const sharedSpecs: [string, string, string, PassportRecord["evidence_state"]][] = [
+  ["identity", "Passport ID", "Pending allocation (Digital HQ)", "requested"],
+  ["identity", "Shared procurement", `${workwearProcurement.id} · one of two linked sample lines`, "review_pending"],
+  ["construction", "Materials", "Pending supplier specification", "requested"],
+  ["construction", "Country of origin", "Unknown · pending supplier documentation", "requested"],
+  ["branding", "Wordmark source", "Official SmashPro vector master required · AI-rendered logos are not approved", "requested"],
+  ["branding", "Colour values", "Pending physical material approval · render-stated hex values are not approved", "requested"],
+  ["branding", "Brand standard", "Apparel identity (separate from OVIS-01 equipment graphics) · apparel standard not yet published", "requested"],
+  ["devices", "Body camera", "Snake Eyes · owner-supplied · model, dimensions and mount interface pending", "requested"],
+  ["devices", "Radio and shoulder mic", "Owner-supplied · model and dimensions pending", "requested"],
+  ["compliance", "Safety certification", "None claimed · no ANSI/ISEA or other standard verified", "requested"],
+  ["compliance", "Operational readiness", "Not ready · prototype sample not manufactured", "requested"],
+];
+
+const sharedGates: PassportBuild["gates"] = [
+  { id: "owner-selection", label: "Owner selection", title: "Design direction selected, not factory approved", detail: "The owner selected this design direction on December 8, 2026. That is not a factory proof, a production approval or a manufacturing authorization." },
+  { id: "supplier-reconfirmation", label: "Supplier", title: "Revised configuration needs reconfirmation", detail: "The supplier confirmed two colours on December 8. The latest revised configuration still needs supplier reconfirmation before any proof or order." },
+  { id: "official-artwork", label: "Branding", title: "Official artwork required", detail: "Production uses only official SmashPro vector masters held privately. Renders are not production artwork and do not set colour values." },
+  { id: "payment", label: "Payment", title: "No order or payment", detail: "No order, deposit or payment is recorded. Payment requires separate written owner approval through Digital HQ." },
+];
+
+function build(m: Model): CanonicalPassport {
+  const a = m.id;
+  const p = m.prefix;
+  let order = 0;
+  const rec = (r: Omit<PassportRecord, "asset_id" | "visibility" | "sort_order"> & { visibility?: "public" | "private" }): PassportRecord => ({
+    asset_id: a,
+    visibility: "public",
+    sort_order: (order += 10),
+    ...r,
+  });
+  const hq = { source_ref: `digital-hq:equipment-procurement/${workwearProcurement.id}`, source_visibility: "private" as const };
+  const records: PassportRecord[] = [
+    rec({ id: `${p}-concept-render`, kind: "media", title: "Owner-selected conceptual render", detail: MOCKUP_SOURCE, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.render.url, alt: m.render.alt, width: m.render.width, height: m.render.height, occurred_at: "2026-12-08", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-supplier`, kind: "partner", title: "Prototype supplier", value: "Supplier vest platform · identity held in Digital HQ", detail: "Selected by the owner for prototype development. Legal identity, origin, certifications and duties are pending verification. No bulk commitment.", evidence_state: "partner_proposed", source_type: "supplier", ...hq }),
+    ...m.design.map(([title, detail], i) => rec({ id: `${p}-design-${i + 1}`, kind: "configuration", title, detail, evidence_state: "review_pending", source_type: "smashpro" })),
+    ...[...m.specs, ...sharedSpecs].map(([group, title, value, state], i) => rec({ id: `${p}-spec-${i + 1}`, kind: "specification", group_id: group, group_label: group[0].toUpperCase() + group.slice(1), title, value, detail: value, evidence_state: state, source_type: state === "partner_proposed" ? "supplier" : "smashpro" })),
+    // Dated evidence-aware events. Correspondence lives in Digital HQ, so these are
+    // "submitted" (recorded, not independently verified here) and no stage completes.
+    rec({ id: `${p}-ev-outreach`, kind: "evidence", title: "Initial concept and supplier outreach", detail: "Owner-recorded. Correspondence is held privately in Digital HQ.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-06", ...hq }),
+    rec({ id: `${p}-event-outreach`, kind: "lifecycle_event", stage_id: "concept", event_type: "planning", title: "Concept and supplier outreach", detail: "Connected Workwear concept defined and the supplier was contacted about two prototype samples.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-06", evidence_ids: [`${p}-ev-outreach`] }),
+    rec({ id: `${p}-ev-quote`, kind: "evidence", title: "Combined two-sample quotation and revised offer", detail: "A combined package quotation including shipping, then a revised commercial offer with a sample credit toward a possible future bulk order and an agreement to provide production and QC photos and videos. Terms are held privately in Digital HQ. A quotation is not an order.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", ...hq }),
+    rec({ id: `${p}-event-quote`, kind: "lifecycle_event", stage_id: "concept", event_type: "planning", title: "Quotation and media agreement received", detail: "Supplier quoted both samples as one package and offered production and QC media. No order was placed.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", evidence_ids: [`${p}-ev-quote`] }),
+    rec({ id: `${p}-ev-colours`, kind: "evidence", title: "Supplier colour confirmation", detail: "Supplier confirmed two colours at no extra colour charge. The latest revised configuration still needs reconfirmation.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", ...hq }),
+    rec({ id: `${p}-event-colours`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "Two-colour confirmation", detail: "Supplier confirmed two colours without extra colour charge.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", evidence_ids: [`${p}-ev-colours`] }),
+    rec({ id: `${p}-event-selection`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "Owner design selection", detail: "The owner selected this design direction. This is not factory approval, proof approval or manufacturing authorization.", decision: "Design direction selected by owner; factory approval pending", evidence_state: "review_pending", source_type: "smashpro", occurred_at: "2026-12-08", evidence_ids: [`${p}-concept-render`] }),
+    ...m.fitment.map(([title, detail], i) => rec({ id: `${p}-field-${i + 1}`, kind: "field_test", title, detail, value: "Not performed", evidence_state: "requested", source_type: "smashpro", test_state: "planned" })),
+    rec({ id: `${p}-field-visibility`, kind: "field_test", title: "Reflective visibility check", detail: "Observed check only. It is not a certification test.", value: "Not performed", evidence_state: "requested", source_type: "smashpro", test_state: "planned" }),
+    rec({ id: `${p}-doc-artwork`, kind: "document", document_kind: "artwork_approval", title: "Official artwork approval", detail: "Pending. Production files stay in the private brand archive.", evidence_state: "requested", source_type: "smashpro" }),
+    rec({ id: `${p}-doc-spec`, kind: "document", document_kind: "size_material_spec", title: "Size and material specification", detail: "Pending supplier specification.", evidence_state: "requested", source_type: "supplier" }),
+    rec({ id: `${p}-doc-proof`, kind: "document", document_kind: "factory_proof", title: "Factory design proof", detail: "Not yet received.", evidence_state: "requested", source_type: "factory" }),
+    rec({ id: `${p}-rel-sibling`, kind: "relationship", title: m.sibling.title, detail: `Linked sample line in shared procurement ${workwearProcurement.id}.`, url: m.sibling.url, evidence_state: "review_pending", source_type: "smashpro", target_id: m.sibling.url.includes("fieldvest") ? "SP-FIELDVEST-27" : "SP-SERVICEVEST-27" }),
+    rec({ id: `${p}-rel-liveview`, kind: "relationship", group_id: "fieldTests", title: "SP-LiveView relationship", detail: "Concept only. The camera mount is intended for the LiveView technician POV concept. No device pairing, streaming or LiveView availability is claimed.", evidence_state: "concept", source_type: "smashpro" }),
+    rec({ id: `${p}-rel-camera-study`, kind: "relationship", title: "Related field study: LiveView camera evaluation", detail: "Published pre-acquisition camera evaluation. It does not identify the Snake Eyes device.", url: "/equipment/shelleyes-s7p-evaluation.html", evidence_state: "submitted", source_type: "smashpro" }),
+  ];
+  return {
+    asset: {
+      id: a,
+      slug: m.slug,
+      fleet_id: a,
+      passport_id: "Pending allocation",
+      name: m.name,
+      manufacturer: "Connected Workwear ·",
+      oem_model: "Prototype sample (supplier identity held in Digital HQ)",
+      model_year: 2027,
+      asset_class: "Connected Workwear · Product Passport (draft)",
+      build_type: "prototype_sample",
+      hero_media_id: `${p}-concept-render`,
+      current_lifecycle_stage: "design_review",
+      status_label: workwearPublicState,
+      status_detail: "Owner design direction selected December 8, 2026. Supplier reconfirmation, official artwork, material and size approval, factory proofs, order and payment are pending. Not manufactured.",
+      public_path: `/${m.slug}.html`,
+      edition: m.edition,
+      overview: m.overview,
+    },
+    build: {
+      id: `${m.slug}-prototype-sample`,
+      asset_id: a,
+      build_type: "prototype_sample",
+      renderer: "generic",
+      sections: {
+        overview: { eyebrow: "Connected Workwear · Draft Passport", title: "A prototype in design review.", description: m.overview },
+        identity: { eyebrow: "Identity", title: m.name, description: "The permanent Passport ID is allocated by Digital HQ. Until then the fleet ID is the reference." },
+        configuration: { eyebrow: "Design direction", title: "Owner-selected direction, not factory approved", description: "Each item stays under review until supplier reconfirmation, official artwork and a factory proof exist." },
+        partners: { eyebrow: "Supplier", title: "Prototype supplier", description: "Supplier identity and commercial terms are held privately in Digital HQ." },
+        journey: { eyebrow: "Procurement journey", title: "Two samples, one shared procurement", description: `Both vests are linked sample lines in ${workwearProcurement.id}. Package costs are not divided between the models.` },
+        specifications: { eyebrow: "Specifications", title: "Known values and open questions", description: "Pending values are listed as pending rather than estimated." },
+        fieldTests: { eyebrow: "Fitment and field evaluation", title: "Planned after receipt", description: "Every check is planned. None has been performed." },
+        media: { eyebrow: "Media", title: "Concept render, then evidence", description: "Only a conceptual render exists. Proofs, production, QC and receiving media will be added when they exist." },
+        documents: { eyebrow: "Documents", title: "Pending records", description: "No document is published yet." },
+        history: { eyebrow: "History", title: "Dated events", description: "Events are recorded as reported. Private correspondence stays in Digital HQ." },
+      },
+      gates: sharedGates,
+      restrictions: [
+        "Not manufactured, ordered, paid for, received or field evaluated.",
+        "No safety certification or high-visibility standard compliance is claimed.",
+        "Not cleared for operational use.",
+        "Concept renders are not supplier photographs, factory proofs or manufactured product.",
+      ],
+      hero_caption: "Owner-selected conceptual render · not manufactured product",
+      hero_eyebrow: "Connected Workwear · Prototype development",
+    },
+    records,
+  };
+}
+
+export const fieldVestPassport = build(fieldVest);
+export const serviceVestPassport = build(serviceVest);
+export const connectedWorkwearPassports: CanonicalPassport[] = [fieldVestPassport, serviceVestPassport];
