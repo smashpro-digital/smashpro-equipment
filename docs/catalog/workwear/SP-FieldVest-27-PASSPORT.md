@@ -36,5 +36,14 @@ Known values and every unknown are in the Passport data. Materials, sizes, weigh
 ## Fitment and field evaluation (planned, not performed)
 Camera: **Snake Eyes**, the SP-LiveView working name for the Shelleyes S7+ 4G US LTE (owner confirmation pending). Manufacturer-reported size is 83 × 55 × 29 mm and 155 g, with a metal clip that rotates 360° and a magnetic connector. Purchased and in transit, not received. The radio and shoulder mic are **not identified**. Validate mount retention, cable routing, and snag and entanglement hazards around machine controls, plus the removable rear pouch for seated work. Reflective visibility is an observed check, not a certification.
 
+## Production package REV01 (2026-12-08)
+| Item | State |
+| --- | --- |
+| Package | SmashPro Connected Workwear OEM Production Package REV01 (private; master artwork and commercial terms are not stored in this repository) |
+| Production artwork | Equipment wordmark master, unaltered (SMASH `#81C342`, PRO white). A green-PRO variant has not been produced; it needs owner approval |
+| Owner design selection | Recorded 2026-12-08, separately from factory approval |
+| Factory design approval · payment · production | Pending · not authorized · not authorized |
+| Lifecycle | Prototype Development / Design Review Pending |
+
 ## Gates
 Lifecycle, brand-verification findings, cross-system coordination, evidence manifest, missing evidence and rollback are in the [shared procurement reference](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md).

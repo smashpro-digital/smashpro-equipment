@@ -63,7 +63,10 @@ test("public state is design review; no future gate is complete or claimed", () 
 test("dated events: Dec 6 outreach, Dec 7 quotation, Dec 8 colours and owner selection (not factory approval)", () => {
   for (const p of projected) {
     const events = p.records.filter(r => r.kind === "lifecycle_event").map(r => [r.occurred_at, r.stage_id]);
-    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"]]);
+    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"]]);
+    const pkg = p.records.find(r => r.id.endsWith("-event-package-rev01"));
+    assert.match(pkg.detail, /not factory approved/);
+    assert.equal(pkg.evidence_state, "review_pending");
     const selection = p.records.find(r => r.id.endsWith("-event-selection"));
     assert.equal(selection.source_type, "smashpro");
     assert.match(selection.detail, /not factory approval/);
@@ -138,8 +141,9 @@ test("branding gate: official vectors required, render colours not approved, no 
   for (const p of projected) {
     const value = title => p.records.find(r => r.kind === "specification" && r.title === title)?.value ?? "";
     assert.match(value("Wordmark source"), /Official SmashPro vector master required/);
-    assert.match(value('"Pro" wordmark green'), /#81C342/);
-    assert.match(value('"Pro" wordmark green'), /pending owner approval/);
+    assert.match(value('"Pro" wordmark colour'), /SMASH #81C342, PRO white/);
+    assert.match(value('"Pro" wordmark colour'), /unaltered/);
+    assert.match(value('"Pro" wordmark colour'), /needs owner approval/);
     assert.match(value("RAL 6018"), /physical colour reference only/);
     assert.match(value("RAL 6018"), /not a digital wordmark value or a garment fabric standard/);
     assert.match(value("Garment fabric colours"), /not approved/);
