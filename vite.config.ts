@@ -2,7 +2,7 @@ import { publicEquipmentIndexRow } from "./src/domain/publicEquipmentIndex";
 import { canonicalPassports } from "./src/data/passportRecords";
 import { projectPassportPublicRecord } from "./src/domain/passportAutomation";
 import { validatePassportIdentities } from "./src/domain/passportIdentity";
-import { cpSync, createReadStream, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { cpSync, createReadStream, existsSync, mkdirSync, readFileSync, readdirSync, statSync, writeFileSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -19,6 +19,19 @@ const projectDirectory = dirname(fileURLToPath(import.meta.url));
 // Owner review only: no opt-in production mode until a separate approved release.
 const heldWorkwear = /sp-(?:fieldvest|servicevest)-27/i;
 const buildPassports = canonicalPassports.filter(p => !heldWorkwear.test(p.asset.id));
+
+const textBuildArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
+
+function assertNoHeldWorkwearStaticOutput(outputDirectory: string): void {
+  for (const path of readdirSync(outputDirectory, { recursive: true, encoding: "utf8" })) {
+    if (heldWorkwear.test(path)) throw Error(`Unapproved workwear in static output: ${path}`);
+    const candidate = resolve(outputDirectory, path);
+    if (textBuildArtifact.test(path) && statSync(candidate).isFile() && heldWorkwear.test(readFileSync(candidate, "utf8"))) {
+      throw Error(`Unapproved workwear in static output contents: ${path}`);
+    }
+  }
+}
+
 
 function preserveEquipmentMedia(): Plugin {
   let isBuild = false;
@@ -88,10 +101,8 @@ function preserveEquipmentMedia(): Plugin {
         }),
       };
       writeFileSync(resolve(projectDirectory, "dist/equipment-index.json"), `${JSON.stringify(publicIndex, null, 2)}\n`, "utf8");
-      // Check copied public files too, not just Rollup-generated entries.
-      for (const path of readdirSync(resolve(projectDirectory, "dist"), { recursive: true, encoding: "utf8" })) {
-        if (heldWorkwear.test(path)) throw Error(`Unapproved workwear in static output: ${path}`);
-      }
+      // Check copied public files and their text contents, not just generated chunks and filenames.
+      assertNoHeldWorkwearStaticOutput(resolve(projectDirectory, "dist"));
       if (heldWorkwear.test(JSON.stringify(publicIndex))) throw Error("Unapproved workwear in public index");
     },
   };
