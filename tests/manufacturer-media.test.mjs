@@ -128,6 +128,7 @@ test('public media gate rejects malformed approvals and unsafe image paths', asy
   const { isPubliclyDisplayable } = await import('data:text/javascript;base64,' + Buffer.from(outputText).toString('base64'));
   const base = {
     kind: 'product',
+    alt: 'Example camera', caption: 'Manufacturer camera', attribution: 'Example manufacturer',
     usage: { status: 'approved', approvalReference: 'written approval', scope: 'web' },
     publicPath: '/equipment/images/manufacturers/example',
     variants: [{ width: 480, height: 320, webp: 'camera-480.webp', fallback: 'camera-480.jpg' }],
@@ -135,6 +136,13 @@ test('public media gate rejects malformed approvals and unsafe image paths', asy
   const cases = [
     [{}, true],
     [{ kind: 'document' }, false],
+    [{ kind: 'unknown' }, false],
+    [{ usage: null }, false],
+    [{ alt: ' ' }, false],
+    [{ caption: null }, false],
+    [{ attribution: '' }, false],
+    [{ variants: new Array(1) }, false],
+    [{ variants: [base.variants[0], ,] }, false],
     [{ usage: { ...base.usage, status: 'pending-written-approval' } }, false],
     [{ usage: { ...base.usage, approvalReference: ' ' } }, false],
     [{ usage: { ...base.usage, scope: ' ' } }, false],
