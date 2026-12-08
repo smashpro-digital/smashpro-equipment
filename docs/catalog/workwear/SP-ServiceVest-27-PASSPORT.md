@@ -1,13 +1,15 @@
 # SP-SERVICEVEST-27 Product Passport (draft)
 
 > **Connected Workwear · Prototype sample · draft.** Status: **Prototype development / design review pending.** Not manufactured, ordered, paid for, received, certified or field evaluated.
-> Shared procurement: [SP-PROC-WW-27-001](SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md) (line shared with [SP-FIELDVEST-27](SP-FIELDVEST-27-PASSPORT.md)) · Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178)
+> Shared procurement: [SP-PROC-WW-27-001](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md) (line shared with [SP-FIELDVEST-27](SP-FieldVest-27-PASSPORT.md)) · Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178)
 
 ## Identity
 | Field | Value |
 | --- | --- |
-| Fleet / product ID | SP-SERVICEVEST-27 |
+| Model | SP-SERVICEVEST-27 |
 | Name | SP-ServiceVest-27 · Technician Standard |
+| Proposed catalog ID | SP-WWR-002 (family `WWR` pending owner approval; first proposed in #177) |
+| Fleet ID | Not a fleet asset (Product Catalog Standard §1, §4.5) |
 | Passport ID | Pending allocation (Digital HQ) |
 | Template | `prototype_sample` (generic renderer) |
 | Data source | `src/data/connectedWorkwear.ts` |
@@ -29,7 +31,7 @@ This is the owner's design selection, **not** factory approval. The latest revis
 Known values and every unknown are in the Passport data. Materials, sizes, weight, origin, device dimensions and certifications are **pending**.
 
 ## Fitment and field evaluation (planned, not performed)
-Owner-supplied electronics. Validate the actual Snake Eyes camera and radio interfaces, mount retention, cable routing, snag and entanglement hazards around machine controls, and (FieldVest) the removable rear pouch for seated work. Reflective visibility is an observed check, not a certification.
+Camera: **Snake Eyes**, the SP-LiveView working name for the Shelleyes S7+ 4G US LTE (owner confirmation pending). Manufacturer-reported size is 83 × 55 × 29 mm and 155 g, with a metal clip that rotates 360° and a magnetic connector. Purchased and in transit, not received. The radio and shoulder mic are **not identified**. Validate mount retention, cable routing, and snag and entanglement hazards around machine controls, plus ID-window durability. Reflective visibility is an observed check, not a certification.
 
 ## Gates
-Lifecycle, brand-verification findings, cross-system coordination, evidence manifest, missing evidence and rollback are in the [shared procurement reference](SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md).
+Lifecycle, brand-verification findings, cross-system coordination, evidence manifest, missing evidence and rollback are in the [shared procurement reference](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md).

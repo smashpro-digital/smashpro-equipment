@@ -37,7 +37,7 @@ Use the stored `publicPath` as the source of truth. **Never derive the path from
 | SP-ATT-GRP-001 | RHINO BITE · NEO PROTOCOL character kit | R2 revision requested 2026-12-04 | Owner-approved revision direction (design only) | Not authorised (no cutting, production or balance payment) | [Placement register](../fleet/SP-ATT-GRP-001-RHINO-BITE-GRAPHICS-PLACEMENT.md) |
 | SP-ATT-GRP-001 | Nameplate / attachment ID / Passport QR (templates) | R0 | Proposed | Not authorised (QR blocked on canonical URL update) | same |
 | Fleet | Corporate wordmark placement (12 in horizontal, 10 in vertical) | R0 | Proposed | Not authorised | — |
-| SP-FIELDVEST-27 / SP-SERVICEVEST-27 | Connected Workwear apparel branding (apparel system, **not OVIS-01**) | Concept renders only, 2026-12-08 | Owner-selected direction; official artwork and colour approval pending (green conflict: OVIS `#81C342` vs render `#9BE300`; purple unapproved) | Not authorised | [SP-PROC-WW-27-001 §13](../fleet/SP-PROC-WW-27-001-CONNECTED-WORKWEAR-PROCUREMENT.md#13-brand-verification-findings-2026-12-08) |
+| SP-FieldVest-27 / SP-ServiceVest-27 (catalog, Connected Workwear) | Apparel branding: "Pro" green to match equipment green `#81C342` (owner direction 2026-12-08). Not OVIS-01; RAL 6018 is a paint reference only | Concept renders only | Owner direction recorded; no approved master has a green PRO in `#81C342` (equipment master: green SMASH / white PRO; 2027 apparel master: green PRO `#7CE11E`). Variant needs owner approval | Not authorised | [Owner review](../catalog/workwear/OWNER-REVIEW-2026-12-08.md#branding) |
 
 ## Passport readiness audit — 2026-12-04
 | Finding | Severity | Owner / agent |

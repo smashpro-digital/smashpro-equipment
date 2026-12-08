@@ -1,6 +1,7 @@
 // Build/server entry only. React receives these through virtual:passport-public.
 //
-// Connected Workwear (issue #178): two draft Product Passports that share ONE
+// Connected Workwear (issue #178): two distinct catalog products (not fleet assets,
+// per docs/catalog/SMASHPRO-PRODUCT-CATALOG-STANDARD.md §1/§4.5) that share ONE
 // procurement. The shared procurement and its commercial terms are authoritative
 // in Digital HQ's private record. This public repository carries no vendor
 // identity, prices, sample credit, correspondence, order or payment details,
@@ -18,8 +19,8 @@ export const workwearProcurement = {
   status: "Prototype development / design review pending",
   authority: "Digital HQ (private procurement record)",
   lines: [
-    { line: 1, fleetId: "SP-FIELDVEST-27", description: "Founders Edition sample", quantity: 1 },
-    { line: 2, fleetId: "SP-SERVICEVEST-27", description: "Technician Standard sample", quantity: 1 },
+    { line: 1, productId: "SP-FIELDVEST-27", proposedCatalogId: "SP-WWR-001", description: "Founders Edition sample", quantity: 1 },
+    { line: 2, productId: "SP-SERVICEVEST-27", proposedCatalogId: "SP-WWR-002", description: "Technician Standard sample", quantity: 1 },
   ],
   /** Package cost is quoted as a combined package. Do not divide it evenly. */
   costAllocation: "not_allocated",
@@ -33,6 +34,8 @@ const MOCKUP_SOURCE =
 
 type Model = {
   id: "SP-FIELDVEST-27" | "SP-SERVICEVEST-27";
+  display: string;
+  catalogId: string;
   prefix: "fv" | "sv";
   slug: string;
   name: string;
@@ -43,10 +46,13 @@ type Model = {
   specs: [string, string, string, PassportRecord["evidence_state"]][];
   fitment: [string, string][];
   sibling: { title: string; url: string };
+  supplierReference?: { title: string; detail: string };
 };
 
 const fieldVest: Model = {
   id: "SP-FIELDVEST-27",
+  display: "SP-FieldVest-27",
+  catalogId: "SP-WWR-001",
   prefix: "fv",
   slug: "sp-fieldvest-27",
   name: "SP-FieldVest-27 · Founders Edition",
@@ -60,20 +66,21 @@ const fieldVest: Model = {
   overview:
     "Proposed Founders Edition operations vest adapted from a supplier MOLLE platform. This Passport records design direction and procurement gates for one prototype sample. Nothing has been manufactured, ordered, paid for, received or field evaluated.",
   design: [
-    ["Supplier MOLLE platform, adapted", "Supplier's orange MOLLE vest is the reference platform. Primary fabric changes to purple; exact purple is pending a physical material sample."],
-    ["Machine-green accents", "Accent colour must match the approved SmashPro brand master. The render's colour values are not approved."],
+    ["Physical manufacturing reference: supplier's orange MOLLE vest", "The supplier's existing orange MOLLE vest is the construction reference for this model, including its center chest panel, three front utility pouches and rear zippered MOLLE storage. Only colourway, branding and device provisions change. Exact purple is pending a physical material sample."],
+    ["Center chest panel", "Retained from the supplier reference vest. Intended for the body-camera mount and admin/ID patches; mount interface pending."],
+    ["Equipment-green accents", "Accents follow SmashPro equipment green as a design intent. Fabric and trim are matched physically to an approved sample; render colours are not used."],
     ["Black front and rear MOLLE", "Full front and rear webbing for modular equipment."],
-    ["Three front utility pouches", "Secure-flap pouches for tools, devices and power."],
-    ["Rear zippered MOLLE pouch", "Preferably removable so the vest stays comfortable for seated machine operation. Supplier confirmation pending."],
+    ["Three front utility pouches", "Retained from the supplier reference vest. Secure-flap pouches for tools, devices and power."],
+    ["Rear zippered MOLLE pouch", "Retained from the supplier reference vest. Preferably removable so the vest stays comfortable for seated machine operation. Removability pending supplier confirmation."],
     ["Adjustable straps", "Side and shoulder adjustment; size range pending."],
-    ["Snake Eyes body-camera mount", "Owner-supplied device. Mount interface, retention and dimensions are unvalidated."],
+    ["Snake Eyes body-camera mount", "For the owner-supplied evaluation camera. Mount interface and retention are unvalidated until the camera is received."],
     ["Radio pouch and shoulder-mic routing", "Owner-supplied radio. Pouch size and cable routing are unvalidated."],
     ["Reflective silver", "Reflective strips for visibility. No high-visibility standard compliance is claimed."],
     ["Founders branding", "Front wordmark, rear SmashPro.app panel and FIELD TECHNICIAN designation. The official vector artwork is required."],
   ],
   specs: [
     ["identity", "Model", "SP-FieldVest-27 · Founders Edition", "review_pending"],
-    ["construction", "Base platform", "Supplier MOLLE vest (orange reference); adaptation pending supplier reconfirmation", "partner_proposed"],
+    ["construction", "Physical manufacturing reference", "Supplier's orange MOLLE vest (center chest panel, three front utility pouches, rear zippered MOLLE storage); reference photos pending attachment", "partner_proposed"],
     ["construction", "Primary fabric", "Purple · material, weight and colour standard pending", "requested"],
     ["construction", "Sizes", "Pending", "requested"],
     ["construction", "Weight", "Pending", "requested"],
@@ -85,10 +92,13 @@ const fieldVest: Model = {
     ["Removable rear pouch for seated work", "Confirm removal and seated comfort in an operator seat."],
   ],
   sibling: { title: "SP-ServiceVest-27 · Technician Standard Passport", url: "/equipment/sp-servicevest-27.html" },
+  supplierReference: { title: "Supplier reference photos · orange MOLLE vest", detail: "Physical manufacturing reference for the Founders Edition. The owner holds supplier screenshots; usage rights and attachment pending. Not product photography of this model." },
 };
 
 const serviceVest: Model = {
   id: "SP-SERVICEVEST-27",
+  display: "SP-ServiceVest-27",
+  catalogId: "SP-WWR-002",
   prefix: "sv",
   slug: "sp-servicevest-27",
   name: "SP-ServiceVest-27 · Technician Standard",
@@ -107,7 +117,7 @@ const serviceVest: Model = {
     ["Black edging and front zipper", "Black binding and zipper closure."],
     ["Front and side utility pockets", "Multi-pocket storage for tools and devices."],
     ["Rear MOLLE panel", "Expandable rear webbing."],
-    ["Reinforced camera mount", "For the owner-supplied Snake Eyes body camera. Interface and dimensions are unvalidated."],
+    ["Reinforced camera mount", "For the owner-supplied Snake Eyes evaluation camera. Interface and retention are unvalidated until the camera is received."],
     ["Radio pouch and shoulder mic", "Owner-supplied radio. Fitment unvalidated."],
     ["ID / credential window", "Clear window for technician credentials."],
     ["Reflective silver", "Front and rear reflective strips. No standard compliance is claimed."],
@@ -130,15 +140,19 @@ const serviceVest: Model = {
 };
 
 const sharedSpecs: [string, string, string, PassportRecord["evidence_state"]][] = [
+  ["identity", "Fleet ID", "Not a fleet asset · catalog product (Product Catalog Standard §1)", "review_pending"],
+  ["identity", "Product family", "Connected Workwear · proposed family code WWR pending owner approval (Catalog Standard §5)", "requested"],
   ["identity", "Passport ID", "Pending allocation (Digital HQ)", "requested"],
   ["identity", "Shared procurement", `${workwearProcurement.id} · one of two linked sample lines`, "review_pending"],
   ["construction", "Materials", "Pending supplier specification", "requested"],
   ["construction", "Country of origin", "Unknown · pending supplier documentation", "requested"],
   ["branding", "Wordmark source", "Official SmashPro vector master required · AI-rendered logos are not approved", "requested"],
-  ["branding", "Colour values", "Pending physical material approval · render-stated hex values are not approved", "requested"],
-  ["branding", "Brand standard", "Apparel identity (separate from OVIS-01 equipment graphics) · apparel standard not yet published", "requested"],
-  ["devices", "Body camera", "Snake Eyes · owner-supplied · model, dimensions and mount interface pending", "requested"],
-  ["devices", "Radio and shoulder mic", "Owner-supplied · model and dimensions pending", "requested"],
+  ["branding", "\"Pro\" wordmark green", "Must match SmashPro equipment green #81C342 (verified vector value, Equipment Identity Master Register) · artwork variant pending owner approval", "requested"],
+  ["branding", "RAL 6018", "ARDHI machine paint finish · physical colour reference only · not a digital wordmark value or a garment fabric standard", "review_pending"],
+  ["branding", "Garment fabric colours", "Matched physically to supplier samples · fluorescent fabric is not a brand colour · render-stated values not approved", "requested"],
+  ["devices", "Body camera", "Snake Eyes = working name for the Shelleyes S7+ 4G US LTE (SP-LiveView record) · owner confirmation pending · purchased, shipped 2026-12-02, not yet received", "submitted"],
+  ["devices", "Camera size and mount (manufacturer-reported)", "83 × 55 × 29 mm · 155 g · metal clip with 360° rotation · magnetic connector supported · not measured", "submitted"],
+  ["devices", "Radio and shoulder mic", "Not identified · no radio procurement found · camera has built-in PTT, speaker and 3.5 mm audio · owner to confirm whether a separate radio is used", "requested"],
   ["compliance", "Safety certification", "None claimed · no ANSI/ISEA or other standard verified", "requested"],
   ["compliance", "Operational readiness", "Not ready · prototype sample not manufactured", "requested"],
 ];
@@ -163,6 +177,8 @@ function build(m: Model): CanonicalPassport {
   const hq = { source_ref: `digital-hq:equipment-procurement/${workwearProcurement.id}`, source_visibility: "private" as const };
   const records: PassportRecord[] = [
     rec({ id: `${p}-concept-render`, kind: "media", title: "Owner-selected conceptual render", detail: MOCKUP_SOURCE, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.render.url, alt: m.render.alt, width: m.render.width, height: m.render.height, occurred_at: "2026-12-08", evidence_classification: "conceptual_render" }),
+    ...(m.supplierReference ? [rec({ id: `${p}-supplier-reference`, kind: "document", document_kind: "supplier_reference", title: m.supplierReference.title, detail: m.supplierReference.detail, evidence_state: "requested", source_type: "supplier", ...hq })] : []),
+    rec({ id: `${p}-spec-catalog`, kind: "specification", group_id: "identity", group_label: "Identity", title: "Proposed catalog ID", value: `${m.catalogId} · proposed in PR #177 · family code pending owner approval`, detail: "Catalog IDs identify the product design; serials are reserved on receipt only.", evidence_state: "requested", source_type: "smashpro" }),
     rec({ id: `${p}-supplier`, kind: "partner", title: "Prototype supplier", value: "Supplier vest platform · identity held in Digital HQ", detail: "Selected by the owner for prototype development. Legal identity, origin, certifications and duties are pending verification. No bulk commitment.", evidence_state: "partner_proposed", source_type: "supplier", ...hq }),
     ...m.design.map(([title, detail], i) => rec({ id: `${p}-design-${i + 1}`, kind: "configuration", title, detail, evidence_state: "review_pending", source_type: "smashpro" })),
     ...[...m.specs, ...sharedSpecs].map(([group, title, value, state], i) => rec({ id: `${p}-spec-${i + 1}`, kind: "specification", group_id: group, group_label: group[0].toUpperCase() + group.slice(1), title, value, detail: value, evidence_state: state, source_type: state === "partner_proposed" ? "supplier" : "smashpro" })),
@@ -182,19 +198,19 @@ function build(m: Model): CanonicalPassport {
     rec({ id: `${p}-doc-proof`, kind: "document", document_kind: "factory_proof", title: "Factory design proof", detail: "Not yet received.", evidence_state: "requested", source_type: "factory" }),
     rec({ id: `${p}-rel-sibling`, kind: "relationship", title: m.sibling.title, detail: `Linked sample line in shared procurement ${workwearProcurement.id}.`, url: m.sibling.url, evidence_state: "review_pending", source_type: "smashpro", target_id: m.sibling.url.includes("fieldvest") ? "SP-FIELDVEST-27" : "SP-SERVICEVEST-27" }),
     rec({ id: `${p}-rel-liveview`, kind: "relationship", group_id: "fieldTests", title: "SP-LiveView relationship", detail: "Concept only. The camera mount is intended for the LiveView technician POV concept. No device pairing, streaming or LiveView availability is claimed.", evidence_state: "concept", source_type: "smashpro" }),
-    rec({ id: `${p}-rel-camera-study`, kind: "relationship", title: "Related field study: LiveView camera evaluation", detail: "Published pre-acquisition camera evaluation. It does not identify the Snake Eyes device.", url: "/equipment/shelleyes-s7p-evaluation.html", evidence_state: "submitted", source_type: "smashpro" }),
+    rec({ id: `${p}-rel-camera-study`, kind: "relationship", title: "Related field study: Shelleyes S7+ camera evaluation", detail: "Published pre-acquisition evaluation of the camera that SP-LiveView calls Snake Eyes. Owner confirmation of the name mapping is pending.", url: "/equipment/shelleyes-s7p-evaluation.html", evidence_state: "submitted", source_type: "smashpro" }),
   ];
   return {
     asset: {
       id: a,
       slug: m.slug,
-      fleet_id: a,
+      fleet_id: m.display,
       passport_id: "Pending allocation",
       name: m.name,
       manufacturer: "Connected Workwear ·",
       oem_model: "Prototype sample (supplier identity held in Digital HQ)",
       model_year: 2027,
-      asset_class: "Connected Workwear · Product Passport (draft)",
+      asset_class: "Connected Workwear · catalog product · Product Passport (draft)",
       build_type: "prototype_sample",
       hero_media_id: `${p}-concept-render`,
       current_lifecycle_stage: "design_review",
@@ -211,7 +227,7 @@ function build(m: Model): CanonicalPassport {
       renderer: "generic",
       sections: {
         overview: { eyebrow: "Connected Workwear · Draft Passport", title: "A prototype in design review.", description: m.overview },
-        identity: { eyebrow: "Identity", title: m.name, description: "The permanent Passport ID is allocated by Digital HQ. Until then the fleet ID is the reference." },
+        identity: { eyebrow: "Identity", title: m.name, description: "A catalog product in the Connected Workwear family, not a fleet asset. Digital HQ allocates the permanent Passport ID; the catalog ID needs owner approval of the family code." },
         configuration: { eyebrow: "Design direction", title: "Owner-selected direction, not factory approved", description: "Each item stays under review until supplier reconfirmation, official artwork and a factory proof exist." },
         partners: { eyebrow: "Supplier", title: "Prototype supplier", description: "Supplier identity and commercial terms are held privately in Digital HQ." },
         journey: { eyebrow: "Procurement journey", title: "Two samples, one shared procurement", description: `Both vests are linked sample lines in ${workwearProcurement.id}. Package costs are not divided between the models.` },

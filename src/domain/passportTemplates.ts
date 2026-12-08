@@ -179,6 +179,7 @@ export const passportTemplates: Record<
       { id: "field", label: "Fitment and field evaluation" },
     ],
     documentDestinations: [
+      { id: "supplier_reference", label: "Supplier reference photos (manufacturing reference)" },
       { id: "artwork_approval", label: "Official artwork approval" },
       { id: "size_material_spec", label: "Size and material specification" },
       { id: "factory_proof", label: "Factory proof" },

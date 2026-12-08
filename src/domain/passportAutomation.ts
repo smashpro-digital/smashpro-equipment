@@ -63,6 +63,7 @@ export type DocumentKind =
   | "factory_proof"
   | "artwork_approval"
   | "size_material_spec"
+  | "supplier_reference"
   | "electrical_diagram"
   | "shipping_document"
   | "commissioning_checklist"

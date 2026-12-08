@@ -10,4 +10,4 @@
 
 Before publication, confirm rental language, safety restrictions, attachments, public contact destination, and any downloadable documentation with the fleet owner.
 
-Custom-manufactured samples, such as Connected Workwear, use the `prototype_sample` template through the generic canonical Passport pipeline (`src/data/passportRecords.ts`). They are not `Equipment` showroom records. Keep the HTML entry `noindex` and out of `public/sitemap.xml` until the owner approves publication.
+Catalog products made as supplier prototype samples (for example Connected Workwear, `docs/catalog/workwear/`) use the `prototype_sample` template through the generic canonical Passport pipeline (`src/data/passportRecords.ts`). They are not `Equipment` showroom records. Keep the HTML entry `noindex` and out of `public/sitemap.xml` until the owner approves publication.

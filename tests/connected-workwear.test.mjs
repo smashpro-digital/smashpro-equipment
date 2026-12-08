@@ -111,7 +111,8 @@ test("privacy: no vendor identity, money, credit amounts, contacts or private so
 test("shared procurement: one ID, two linked lines, no cost split, no bulk commitment", () => {
   const proc = ww.workwearProcurement;
   assert.equal(proc.lines.length, 2);
-  assert.deepEqual(proc.lines.map(l => l.fleetId), ids);
+  assert.deepEqual(proc.lines.map(l => l.productId), ids);
+  assert.deepEqual(proc.lines.map(l => l.proposedCatalogId), ["SP-WWR-001", "SP-WWR-002"]);
   assert.ok(proc.lines.every(l => l.quantity === 1 && !("unitPrice" in l) && !("lineTotal" in l)));
   assert.equal(proc.costAllocation, "not_allocated");
   assert.equal(proc.bulkCommitment, false);
@@ -129,7 +130,7 @@ test("relationships: sibling passports link both ways; LiveView is concept-only;
     const live = p.records.find(r => r.id.endsWith("-rel-liveview"));
     assert.equal(live.evidence_state, "concept");
     assert.match(live.detail, /No device pairing, streaming or LiveView availability is claimed/);
-    assert.match(p.records.find(r => r.id.endsWith("-rel-camera-study")).detail, /does not identify the Snake Eyes device/);
+    assert.match(p.records.find(r => r.id.endsWith("-rel-camera-study")).detail, /Owner confirmation of the name mapping is pending/);
   }
 });
 
@@ -137,13 +138,17 @@ test("branding gate: official vectors required, render colours not approved, no 
   for (const p of projected) {
     const value = title => p.records.find(r => r.kind === "specification" && r.title === title)?.value ?? "";
     assert.match(value("Wordmark source"), /Official SmashPro vector master required/);
-    assert.match(value("Colour values"), /not approved/);
+    assert.match(value('"Pro" wordmark green'), /#81C342/);
+    assert.match(value('"Pro" wordmark green'), /pending owner approval/);
+    assert.match(value("RAL 6018"), /physical colour reference only/);
+    assert.match(value("RAL 6018"), /not a digital wordmark value or a garment fabric standard/);
+    assert.match(value("Garment fabric colours"), /not approved/);
     assert.match(value("Safety certification"), /None claimed/);
     assert.match(value("Operational readiness"), /Not ready/);
     assert.ok(p.build.gates.some(g => g.id === "official-artwork"));
     assert.ok(p.build.gates.some(g => g.id === "payment" && /No order, deposit or payment/.test(g.detail)));
     const html = render(p);
-    assert.doesNotMatch(html, /#9BE300|#7A00CC/i, "render-stated hex values are not published as brand colours");
+    assert.doesNotMatch(html, /#9BE300|#7A00CC|#20B96A|#7CE11E/i, "no UI, 2027-apparel or AI-render green substitutes the equipment green");
     assert.doesNotMatch(html, /\b(certified|ANSI 107 compliant|ready for (field|operational) use)\b/i);
   }
 });
@@ -154,4 +159,39 @@ test("design specifics from the owner direction are present per model", () => {
   for (const t of ["Three front utility pouches", "Rear zippered MOLLE pouch", "Snake Eyes body-camera mount", "Founders branding"]) assert.match(titles(fv), new RegExp(t));
   for (const t of ["Fluorescent yellow-green primary", "ID / credential window", "Reinforced camera mount", "Technician branding"]) assert.match(titles(sv), new RegExp(t));
   assert.ok(fv.records.some(r => r.kind === "field_test" && /seated work/.test(r.title)));
+});
+
+test("catalog taxonomy: products are not fleet assets and carry proposed catalog IDs pending family approval", () => {
+  const [fv, sv] = projected;
+  assert.equal(fv.asset.fleet_id, "SP-FieldVest-27");
+  assert.equal(sv.asset.fleet_id, "SP-ServiceVest-27");
+  for (const [p, cat] of [[fv, "SP-WWR-001"], [sv, "SP-WWR-002"]]) {
+    const spec = t => p.records.find(r => r.kind === "specification" && r.title === t)?.value ?? "";
+    assert.match(spec("Fleet ID"), /Not a fleet asset/);
+    assert.match(spec("Proposed catalog ID"), new RegExp(`${cat} .*family code pending owner approval`));
+  }
+  assert.doesNotMatch(readFileSync("docs/catalog/SMASHPRO-PRODUCT-CATALOG-STANDARD.md", "utf8"), /\| WWR \|/, "WWR is not added to the catalog standard without owner approval");
+});
+
+test("body camera: Snake Eyes mapping is attributed and pending confirmation; dimensions are manufacturer-reported; radio unidentified", () => {
+  for (const p of projected) {
+    const spec = t => p.records.find(r => r.kind === "specification" && r.title === t);
+    assert.match(spec("Body camera").value, /working name for the Shelleyes S7\+.*owner confirmation pending.*not yet received/);
+    assert.equal(spec("Body camera").evidence_state, "submitted");
+    assert.match(spec("Camera size and mount (manufacturer-reported)").value, /83 × 55 × 29 mm · 155 g · metal clip with 360° rotation.*not measured/);
+    assert.match(spec("Radio and shoulder mic").value, /^Not identified/);
+    assert.equal(spec("Radio and shoulder mic").evidence_state, "requested");
+  }
+});
+
+test("Founders Edition uses the supplier orange MOLLE vest as its physical manufacturing reference; reference photos stay pending and distinct from renders", () => {
+  const [fv, sv] = projected;
+  const config = fv.records.filter(r => r.kind === "configuration").map(r => `${r.title} ${r.detail}`).join("|");
+  for (const t of ["Physical manufacturing reference: supplier's orange MOLLE vest", "center chest panel", "three front utility pouches", "rear zippered MOLLE storage"]) assert.match(config, new RegExp(t));
+  const ref = fv.records.find(r => r.id === "fv-supplier-reference");
+  assert.equal(ref.document_kind, "supplier_reference");
+  assert.equal(ref.evidence_state, "requested");
+  assert.equal(ref.url, undefined, "no supplier photo is published before rights are documented");
+  assert.ok(!sv.records.some(r => r.document_kind === "supplier_reference"), "Technician Standard has no orange-vest reference");
+  assert.ok(fv.records.filter(r => r.kind === "media").every(r => r.media_kind === "concept"), "only concept renders exist; no manufacturing photographs are claimed");
 });
