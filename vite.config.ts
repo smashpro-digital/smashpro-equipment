@@ -2,7 +2,7 @@ import { publicEquipmentIndexRow } from "./src/domain/publicEquipmentIndex";
 import { canonicalPassports } from "./src/data/passportRecords";
 import { projectPassportPublicRecord } from "./src/domain/passportAutomation";
 import { validatePassportIdentities } from "./src/domain/passportIdentity";
-import { cpSync, createReadStream, existsSync, mkdirSync, writeFileSync } from "node:fs";
+import { cpSync, createReadStream, existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, extname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { defineConfig, loadEnv, type Plugin } from "vite";
@@ -15,6 +15,10 @@ import { passportPublicPlugin } from "./scripts/passport-public-plugin";
 validatePassportIdentities(equipment);
 
 const projectDirectory = dirname(fileURLToPath(import.meta.url));
+
+// Owner review only: no opt-in production mode until a separate approved release.
+const heldWorkwear = /sp-(?:fieldvest|servicevest)-27/i;
+const buildPassports = canonicalPassports.filter(p => !heldWorkwear.test(p.asset.id));
 
 function preserveEquipmentMedia(): Plugin {
   let isBuild = false;
@@ -37,11 +41,22 @@ function preserveEquipmentMedia(): Plugin {
         createReadStream(candidate).pipe(response);
       });
     },
+    generateBundle(_options, bundle) {
+      if (!isBuild) return;
+      for (const [name, artifact] of Object.entries(bundle)) {
+        if (heldWorkwear.test(name) || (artifact.type === "chunk" && heldWorkwear.test(artifact.code))) {
+          throw Error(`Unapproved workwear in build artifact: ${name}`);
+        }
+      }
+    },
     closeBundle() {
       if (!isBuild) return;
       const output = resolve(projectDirectory, "dist/images");
       mkdirSync(output, { recursive: true });
-      cpSync(resolve(projectDirectory, "images"), output, { recursive: true });
+      cpSync(resolve(projectDirectory, "images"), output, {
+        recursive: true,
+        filter: (source) => !heldWorkwear.test(source.slice(projectDirectory.length)),
+      });
       cpSync(
         resolve(projectDirectory, "public/equipment/images/sp-pcm-001"),
         resolve(output, "sp-pcm-001"),
@@ -73,11 +88,16 @@ function preserveEquipmentMedia(): Plugin {
         }),
       };
       writeFileSync(resolve(projectDirectory, "dist/equipment-index.json"), `${JSON.stringify(publicIndex, null, 2)}\n`, "utf8");
+      // Check copied public files too, not just Rollup-generated entries.
+      for (const path of readdirSync(resolve(projectDirectory, "dist"), { recursive: true, encoding: "utf8" })) {
+        if (heldWorkwear.test(path)) throw Error(`Unapproved workwear in static output: ${path}`);
+      }
+      if (heldWorkwear.test(JSON.stringify(publicIndex))) throw Error("Unapproved workwear in public index");
     },
   };
 }
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ mode, command }) => {
   // Opt-in local preview: only the public shipment route is proxied.
   const env = loadEnv(mode, projectDirectory, "");
   const upstream = mode === "shipment-preview" ? env.SHIPMENT_PREVIEW_UPSTREAM : undefined;
@@ -87,7 +107,7 @@ export default defineConfig(({ mode }) => {
   server: { proxy },
   preview: { proxy },
   base: "/equipment/",
-  plugins: [react(), passportPublicPlugin(), preserveEquipmentMedia()],
+  plugins: [react(), passportPublicPlugin(command === "build" ? buildPassports : canonicalPassports), preserveEquipmentMedia()],
   build: {
     outDir: "dist",
     emptyOutDir: true,
@@ -100,8 +120,12 @@ export default defineConfig(({ mode }) => {
         liftmate: resolve(projectDirectory, "sp-liftmate-27.html"),
         bebaDump: resolve(projectDirectory, "sp-beba-dp-hd-26.html"),
         nyasi: resolve(projectDirectory, "sp-nyasi-26.html"),
-        fieldVest: resolve(projectDirectory, "sp-fieldvest-27.html"),
-        serviceVest: resolve(projectDirectory, "sp-servicevest-27.html"),
+        // Keep the physical source pages available to the local Vite dev server,
+        // but never emit them in a deployable build while owner review is pending.
+        ...(command !== "build" ? {
+          fieldVest: resolve(projectDirectory, "sp-fieldvest-27.html"),
+          serviceVest: resolve(projectDirectory, "sp-servicevest-27.html"),
+        } : {}),
         mediaCamera: resolve(projectDirectory, "sp-med-cam-001.html"),
         shelleyesEvaluation: resolve(projectDirectory, "shelleyes-s7p-evaluation.html"),
         shelleyesFieldStudy: resolve(projectDirectory, "shelleyes-s7p-field-study.html"),
