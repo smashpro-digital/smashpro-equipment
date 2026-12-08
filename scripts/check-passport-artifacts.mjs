@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, readdirSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { createServer } from 'vite';
 const server=await createServer({configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,hmr:false},appType:'custom'});
 try {
@@ -22,6 +22,19 @@ try {
   for(const value of ['SP-TEST-PARTNER-27','private-canary@example.invalid','private-phone-canary','partner_price','deposit_amount','refund_amount','PRIVATE SECTION CANARY']) {
     assert.ok(!bundle.includes(value),`Client bundle contains ${value}`);
     assert.ok(!JSON.stringify(index).includes(value),`Public index contains ${value}`);
+  }
+  // Independently verify the finished production artifact, not only the Vite
+  // build hook. Proposed catalog and shared procurement aliases must also stay
+  // absent while the prototypes are held, even if a generated file lacks the
+  // canonical product slug.
+  const heldWorkwearIdentifiers = /sp-(?:fieldvest-27|servicevest-27|wwr-00[12]|proc-ww-27-001)/i;
+  const inspectTextArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
+  for (const artifact of readdirSync('dist', {recursive:true, encoding:'utf8'})) {
+    assert.ok(!heldWorkwearIdentifiers.test(artifact), 'Held workwear filename in production output');
+    const file = `dist/${artifact}`;
+    if (inspectTextArtifact.test(artifact) && statSync(file).isFile()) {
+      assert.ok(!heldWorkwearIdentifiers.test(readFileSync(file,'utf8')), 'Held workwear identifier in production artifact: ' + artifact);
+    }
   }
   assert.match(bundle,/data-passport-renderer/);
   console.log('Passport artifacts passed: shared projection/index consistency; test fixture and procurement fields absent from public bundle/index.');
