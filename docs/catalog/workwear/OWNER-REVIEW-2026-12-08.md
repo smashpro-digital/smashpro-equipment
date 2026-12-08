@@ -1,6 +1,6 @@
 # Connected Workwear · owner review package (2026-12-08)
 
-Issue #178 · PR #179 (equipment, draft) · digital-hq#416 (private, draft) · SPGo proposal (separate draft PR).
+Issue #178 · PR #179 (equipment, draft) · digital-hq#416 (private, draft) · SPGo #84 (proposal, draft).
 **Nothing here merges, deploys, publishes, pays a supplier or authorizes manufacturing.** Each of those needs separate owner approval.
 
 ## 1. Screenshots (draft routes, local preview build)

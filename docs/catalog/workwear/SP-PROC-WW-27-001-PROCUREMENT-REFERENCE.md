@@ -70,7 +70,7 @@ See [Owner review §Branding](OWNER-REVIEW-2026-12-08.md#branding). In summary: 
 | --- | --- | --- |
 | Digital HQ | Authoritative procurement record | Draft private record, digital-hq#416. Owner-reported commercial terms recorded there; screenshots pending attachment |
 | Equipment repo (catalog) | Product records and noindex draft Passports | This PR (#179). Supersedes the earlier docs-only draft #177 (see the owner review) |
-| SPGo | Gear assignment, checkout, return, inspection, maintenance, device associations | Architecture proposal only (separate SPGo draft PR); nothing built; garments kept out of heavy-equipment inspections |
+| SPGo | Gear assignment, checkout, return, inspection, maintenance, device associations | Architecture proposal only (SPGo #84, draft); nothing built; garments kept out of heavy-equipment inspections |
 | SP-LiveView | Camera relationship | Concept relationship. SP-LiveVest 01 (#163) is the earlier camera-ready vest concept; the relationship to these models is an owner decision |
 | Website / WordPress | Articles | None published; nothing linked |
 
