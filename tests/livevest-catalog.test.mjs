@@ -94,6 +94,26 @@ test("interest payload follows the Digital HQ equipment_preorder contract with c
   for (const label of ["Home-service customer", "Contractor", "Equipment operator", "Safety workwear manufacturer", "Fleet manager", "Technology partner", "Product early access"]) assert.ok(Object.values(lv.interestCategoryLabels).includes(label), label);
 });
 
+test("interest categories reject inherited keys and normalize both preselection and payload", () => {
+  const input = { sku: "SP-LIVEVIEW", productInterest: "Camera", fullName: "", email: "a@b.co", phone: "", postalCode: "", quantity: 1, notes: "", consentTerms: true, consentMarketing: false, website: "", search: "", defaultCampaign: "test" };
+  for (const category of ["constructor", "toString", "hasOwnProperty", "__proto__", "valueOf", "bogus", "", null, undefined, 42, {}]) {
+    assert.equal(lv.normalizeInterestCategory(category), "early-access");
+    assert.match(lv.buildInterestPayload({ ...input, category }).intended_use, /^\[early-access\]/);
+  }
+  for (const category of Object.keys(lv.interestCategoryLabels)) {
+    assert.equal(lv.normalizeInterestCategory(category), category);
+    assert.ok(lv.buildInterestPayload({ ...input, category }).intended_use.startsWith("[" + category + "]"));
+  }
+  assert.match(components, /category: normalizeInterestCategory\(category\)/);
+});
+
+test("interest success acknowledges receipt without asserting marketing enrollment or a new order", () => {
+  assert.match(components, /Your interest request was received\. This is not an order\./);
+  assert.doesNotMatch(components, /registered for SmashPro development updates/i);
+  assert.match(components, /consentMarketing: v\.get\("consent_marketing"\) === "1"/);
+  assert.doesNotMatch(components, /name="consent_marketing"[^>]*\b(?:checked|defaultChecked)\b/);
+});
+
 test("interest form is feature-flagged and falls back to the existing contact pattern", () => {
   assert.match(components, /import\.meta\.env\.VITE_LIVEVIEW_PRODUCT_INTEREST === "1"/);
   assert.match(components, /if \(!liveViewInterestEnabled\)/);
