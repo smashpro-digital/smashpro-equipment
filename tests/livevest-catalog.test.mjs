@@ -333,3 +333,34 @@ test("price display requires exact affirmative approval and nonblank evidence", 
   assert.deepEqual(lv.commercialRecordErrors(approved, liveViewPartners), []);
   assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [approved] })), /\$149/);
 });
+
+
+test("malformed partner response evidence renders the fallback without throwing", () => {
+  const maker = confirmedPartner;
+  const manufacturer = { partnerId: maker.id, productName: "Synthetic vest", verified: true, specs: [{ label: "Size", value: "Example", source: "Written document" }] };
+  const affiliate = { partnerId: maker.id, url: "https://example.invalid/vest", programTermsRef: "TERMS", disclosure: "SmashPro may earn an affiliate commission." };
+  const invalid = [
+    { images: {} }, { images: null }, { manufacturer: null },
+    { manufacturer: { ...manufacturer, specs: null } },
+    { manufacturer: { ...manufacturer, specs: [null] } },
+    { manufacturer: { ...manufacturer, specs: [{ label: "Size", value: "Example", source: 42 }] } },
+    { manufacturer: { ...manufacturer, specs: [{ label: " ", value: "Example", source: "Written document" }] } },
+    { manufacturer: { ...manufacturer, verified: "true" } },
+    { manufacturer: { ...manufacturer, specSheetHref: 42 } },
+    { affiliate: null }, { affiliate: { ...affiliate, programTermsRef: null } },
+    { affiliate: { ...affiliate, programTermsRef: 42 } },
+    { affiliate: { ...affiliate, url: ["https://example.invalid/vest"] } },
+    { affiliate: { ...affiliate, disclosure: ["affiliate"] } },
+    { pricing: null }, { availability: "constructor" }, { availability: 42 },
+  ];
+  for (const patch of invalid) {
+    const product = { ...base(), ...patch, summary: "UNVERIFIED_PRODUCT_CLAIM" };
+    assert.ok(lv.commercialRecordErrors(product, [maker]).length, JSON.stringify(patch));
+    const html = renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [product], partners: [maker] }));
+    assert.match(html, /Unverified concept/);
+    assert.doesNotMatch(html, /UNVERIFIED_PRODUCT_CLAIM|View at retailer|Register interest|Fleet inquiry|<img/);
+  }
+  for (const patch of [{}, { manufacturer }, { affiliate }, { manufacturer: { ...manufacturer, verified: false, specs: [] } }, { pricing: { display: "$149", approvalRef: "PRICE-1" }, readiness: { ...base().readiness, pricingApproved: true } }]) {
+    assert.deepEqual(lv.commercialRecordErrors({ ...base(), ...patch }, [maker]), []);
+  }
+});
