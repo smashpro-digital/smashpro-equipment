@@ -2,7 +2,7 @@ import { useState, type FormEvent } from "react";
 import { liveViewPartners, liveViewProducts } from "../data/liveviewProducts";
 import {
   availabilityLabels, buildInterestPayload, callToActionFor, commercialRecordErrors, fleetInquiryHref, interestCategoryLabels,
-  interestMailto, manufacturerAttribution, partnerDisclosure, partnerRecordErrors, partnerStatusLabels,
+  interestMailto, manufacturerAttribution, normalizeInterestCategory, partnerDisclosure, partnerRecordErrors, partnerStatusLabels,
   type InterestCategory, type LiveViewProduct, type PartnerRecord,
 } from "../domain/liveviewCommerce";
 
@@ -97,7 +97,7 @@ function preselected(productOptions: string[]): { category: InterestCategory; pr
   const category = q.get("interest") as InterestCategory | null;
   const product = q.get("product");
   return {
-    category: category && category in interestCategoryLabels ? category : "early-access",
+    category: normalizeInterestCategory(category),
     product: product && productOptions.includes(product) ? product : productOptions[0],
   };
 }
@@ -134,7 +134,7 @@ export function LiveViewInterestForm({ sku, productOptions, campaign }: { sku: "
       const result: { ok?: boolean } = await response.json();
       if (!response.ok || result.ok !== true) throw new Error("registration_unavailable");
       form.reset();
-      setStatus({ kind: "success", message: "Thanks. You're registered for SmashPro development updates. This is not an order." });
+      setStatus({ kind: "success", message: "Thanks. Your interest request was received. This is not an order." });
     } catch {
       setStatus({ kind: "error", message: "We couldn't save your interest right now. Please try again, or email smashprohq@gmail.com." });
     } finally { setSubmitting(false); }
