@@ -16,7 +16,7 @@ import type {
  * Digital HQ allocates and owns the record. Never add amounts or vendor data here. */
 export const workwearProcurement = {
   id: "SP-PROC-WW-27-001",
-  status: "Prototype development / design review pending",
+  status: "Prototype ordered / design review pending",
   authority: "Digital HQ (private procurement record)",
   lines: [
     { line: 1, productId: "SP-FIELDVEST-27", proposedCatalogId: "SP-WWR-001", description: "Founders Edition sample", quantity: 1 },
@@ -27,7 +27,7 @@ export const workwearProcurement = {
   bulkCommitment: false,
 } as const;
 
-export const workwearPublicState = "Prototype development / design review pending";
+export const workwearPublicState = "Prototype ordered / design review pending";
 
 const MOCKUP_SOURCE =
   "Owner-selected AI conceptual render supplied 2026-12-08. Not a supplier photo, not a factory proof and not manufactured product. Logos, colour values and device depictions in the render are not approved production artwork.";
@@ -64,7 +64,7 @@ const fieldVest: Model = {
     alt: "Conceptual render of a purple modular MOLLE vest with green trim, three front pouches, a rear zippered pouch, a body-camera mount and a radio shoulder microphone. Concept only.",
   },
   overview:
-    "Proposed Founders Edition operations vest adapted from a supplier MOLLE platform. This Passport records design direction and procurement gates for one prototype sample. Nothing has been manufactured, ordered, paid for, received or field evaluated.",
+    "Proposed Founders Edition operations vest adapted from a supplier MOLLE platform. This Passport records design direction and procurement gates for one prototype sample. A prototype order has been placed; nothing has been factory approved, manufactured, received or field evaluated.",
   design: [
     ["Physical manufacturing reference: supplier's orange MOLLE vest", "The supplier's existing orange MOLLE vest is the construction reference for this model, including its center chest panel, three front utility pouches and rear zippered MOLLE storage. Only colourway, branding and device provisions change. Exact purple is pending a physical material sample."],
     ["Center chest panel", "Retained from the supplier reference vest. Intended for the body-camera mount and admin/ID patches; mount interface pending."],
@@ -110,7 +110,7 @@ const serviceVest: Model = {
     alt: "Conceptual render of a fluorescent yellow-green service vest with purple pocket accents, black edging, front zipper, ID window, rear MOLLE panel, body-camera mount and radio shoulder microphone. Concept only.",
   },
   overview:
-    "Proposed technician service vest for everyday field work. This Passport records design direction and procurement gates for one prototype sample. Nothing has been manufactured, ordered, paid for, received or field evaluated.",
+    "Proposed technician service vest for everyday field work. This Passport records design direction and procurement gates for one prototype sample. A prototype order has been placed; nothing has been factory approved, manufactured, received or field evaluated.",
   design: [
     ["Fluorescent yellow-green primary", "Exact fabric and colour standard pending a physical sample. No high-visibility compliance is claimed."],
     ["Purple accents", "Exact purple pending physical material approval."],
@@ -161,7 +161,8 @@ const sharedGates: PassportBuild["gates"] = [
   { id: "owner-selection", label: "Owner selection", title: "Design direction selected, not factory approved", detail: "The owner selected this design direction on December 8, 2026. That is not a factory proof, a production approval or a manufacturing authorization." },
   { id: "supplier-reconfirmation", label: "Supplier", title: "Revised configuration needs reconfirmation", detail: "The supplier confirmed two colours on December 8. The latest revised configuration still needs supplier reconfirmation before any proof or order." },
   { id: "official-artwork", label: "Branding", title: "Official artwork required", detail: "Production uses only official SmashPro vector masters held privately. Renders are not production artwork and do not set colour values." },
-  { id: "payment", label: "Payment", title: "No order or payment", detail: "No order, deposit or payment is recorded. Payment requires separate written owner approval through Digital HQ." },
+  { id: "model-confirmation", label: "Order", title: "One sample per model pending confirmation", detail: "Both concept references are attached to the prototype order. Written supplier confirmation of one Founders Edition and one Technician Standard sample is pending." },
+  { id: "payment", label: "Payment", title: "Order placed; final payment held", detail: "A prototype order was created and an initial payment was submitted on December 9, 2026 (owner-recorded; settlement confirmation pending). Final payment is held until completed-prototype photo and video evidence for both models has been reviewed and the owner approves it through Digital HQ." },
 ];
 
 function build(m: Model): CanonicalPassport {
@@ -194,6 +195,11 @@ function build(m: Model): CanonicalPassport {
     ...m.fitment.map(([title, detail], i) => rec({ id: `${p}-field-${i + 1}`, kind: "field_test", title, detail, value: "Not performed", evidence_state: "requested", source_type: "smashpro", test_state: "planned" })),
     rec({ id: `${p}-field-visibility`, kind: "field_test", title: "Reflective visibility check", detail: "Observed check only. It is not a certification test.", value: "Not performed", evidence_state: "requested", source_type: "smashpro", test_state: "planned" }),
     rec({ id: `${p}-event-package-rev01`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "OEM production package REV01 prepared", detail: "Technical pack, production patch artwork (from the unaltered equipment master), device mounting, QC and manufacturing documentation specifications prepared for owner review. Not sent to the supplier; not factory approved.", evidence_state: "review_pending", source_type: "smashpro", occurred_at: "2026-12-08", ...hq }),
+    // Dec 9: owner-recorded order milestone. Sanitized: no amounts, seller, order
+    // number, payment method or dispatch location (all held privately in Digital HQ).
+    // "planning" + "submitted": it records the event without completing any stage.
+    rec({ id: `${p}-ev-order`, kind: "evidence", title: "Prototype order and initial payment record", detail: "Owner-recorded. The prototype order was created on the supplier platform and an initial payment was submitted. Settlement confirmation is pending. Order and payment records are held privately in Digital HQ.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", ...hq }),
+    rec({ id: `${p}-event-order`, kind: "lifecycle_event", stage_id: "order_placed", event_type: "planning", title: "Prototype order created; initial payment submitted", detail: "Both concept references are attached to the order. Written confirmation of one sample per model, settlement of the initial payment, factory design approval, manufacturing, quality control, final payment, shipment and commissioning remain pending. Placing the order does not complete artwork, material, size or factory-proof approval.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", evidence_ids: [`${p}-ev-order`] }),
     rec({ id: `${p}-doc-artwork`, kind: "document", document_kind: "artwork_approval", title: "Official artwork approval", detail: "REV01 production artwork prepared from the equipment master; owner approval pending. Production files stay in the private brand archive.", evidence_state: "requested", source_type: "smashpro" }),
     rec({ id: `${p}-doc-spec`, kind: "document", document_kind: "size_material_spec", title: "Size and material specification", detail: "Pending supplier specification.", evidence_state: "requested", source_type: "supplier" }),
     rec({ id: `${p}-doc-proof`, kind: "document", document_kind: "factory_proof", title: "Factory design proof", detail: "Not yet received.", evidence_state: "requested", source_type: "factory" }),
@@ -216,7 +222,7 @@ function build(m: Model): CanonicalPassport {
       hero_media_id: `${p}-concept-render`,
       current_lifecycle_stage: "design_review",
       status_label: workwearPublicState,
-      status_detail: "Owner design direction selected December 8, 2026. Supplier reconfirmation, official artwork, material and size approval, factory proofs, order and payment are pending. Not manufactured.",
+      status_detail: "Owner design direction selected December 8, 2026. Prototype order created and initial payment submitted December 9, 2026; settlement confirmation pending. Factory design approval, official artwork, material and size approval, factory proofs, manufacturing, quality control, final payment, shipment and commissioning are pending. Not manufactured.",
       public_path: `/${m.slug}.html`,
       edition: m.edition,
       overview: m.overview,
@@ -240,7 +246,7 @@ function build(m: Model): CanonicalPassport {
       },
       gates: sharedGates,
       restrictions: [
-        "Not manufactured, ordered, paid for, received or field evaluated.",
+        "Not factory approved, manufactured, received or field evaluated. Final payment has not been made.",
         "No safety certification or high-visibility standard compliance is claimed.",
         "Not cleared for operational use.",
         "Concept renders are not supplier photographs, factory proofs or manufactured product.",

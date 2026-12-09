@@ -1,7 +1,7 @@
 # SP-PROC-WW-27-001 · Connected Workwear prototype procurement (public-safe reference)
 
 > **Canonical status:** Digital HQ owns this procurement. This public reference carries **no** prices, sample-credit terms, supplier contact, correspondence, quotation, order or payment details.
-> Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178) · Last updated 2026-12-08 · Private counterpart: Digital HQ `docs/equipment-procurement/SP-PROC-WW-27-001-connected-workwear.md` (digital-hq#416, draft).
+> Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178) · Last updated 2026-12-09 · Private counterpart: Digital HQ `docs/equipment-procurement/SP-PROC-WW-27-001-connected-workwear.md` (digital-hq#416, draft).
 
 ## 1. Summary
 
@@ -12,7 +12,7 @@
 | Line 2 | SP-ServiceVest-27 · Technician Standard · 1 prototype sample · proposed catalog ID SP-WWR-002 |
 | Taxonomy | Catalog products in the Connected Workwear family. **Not fleet assets** (Product Catalog Standard §1, §4.5). Family code `WWR` is proposed and pending owner approval (§5). |
 | Supplier | Owner-selected supplier on an online B2B marketplace. Identity and contact are held in Digital HQ only. |
-| Public state | **Prototype development / design review pending** |
+| Public state | **Prototype ordered / design review pending** |
 | Bulk commitment | None |
 
 **Cost boundary:** the revised quotation is a combined package that includes shipping. It is recorded once, privately, and is not divided between the two models.
@@ -25,8 +25,9 @@
 | 2026-12-07 | Combined two-sample quotation, then revised combined quotation including shipping; sample credit toward a later bulk order; manufacturing and QC photo/video agreement | Supplier | Owner-reported | Screenshots (not yet attached) |
 | 2026-12-08 | Supplier confirmed both colour schemes with no extra colour charge | Supplier | Owner-reported | Screenshots (not yet attached) |
 | 2026-12-08 | Owner design selection (latest mockups supersede earlier concepts, including the Rev A package in #177) | SmashPro | Recorded | Owner-selected renders (concept) |
+| 2026-12-09 | Prototype order created; initial payment submitted. Both concept references attached to the order. Settlement confirmation and written confirmation of one sample per model are pending | Owner | Owner-recorded | Order and payment records held privately in Digital HQ |
 
-No gate after design review is complete. Owner selection is **not** factory approval or manufacturing authorization. Future gates: official artwork → material and size approval → factory proofs → owner proof approval → protected order → payment → cutting, sewing and branding → QC → packing → shipment → delivery → receiving inspection → device fitment and field evaluation → commissioning.
+No gate after design review is complete. Owner selection is **not** factory approval or manufacturing authorization. The Dec 9 order came before factory design approval; placing it does **not** complete official artwork, material and size approval or factory proofs. Payment follows a deposit → completed-prototype photo and video proof → final payment sequence; the final payment is held until that proof is reviewed and the owner approves it in Digital HQ. Future gates: official artwork → material and size approval → factory proofs → owner proof approval → protected order → payment → cutting, sewing and branding → QC → packing → shipment → delivery → receiving inspection → device fitment and field evaluation → commissioning.
 
 ## 3. Founders Edition physical manufacturing reference
 

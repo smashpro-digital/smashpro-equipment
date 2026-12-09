@@ -45,10 +45,10 @@ test("routes are physical noindex entries, built by Vite, and kept out of the si
   for (const id of ids) assert.ok(!equipment.some(e => e.fleetId === id), `${id} must not enter the fleet showroom index`);
 });
 
-test("public state is design review; no future gate is complete or claimed", () => {
+test("public state is ordered / design review; no future gate is complete or claimed", () => {
   for (const p of projected) {
     assert.equal(p.asset.current_lifecycle_stage, "design_review");
-    assert.equal(p.asset.status_label, "Prototype development / design review pending");
+    assert.equal(p.asset.status_label, "Prototype ordered / design review pending");
     for (const stage of passportTemplates.prototype_sample.lifecycleStages) {
       assert.notEqual(domain.lifecycleStageStatus(p, stage.id), "complete", `${p.asset.id}: ${stage.id}`);
     }
@@ -60,10 +60,10 @@ test("public state is design review; no future gate is complete or claimed", () 
   }
 });
 
-test("dated events: Dec 6 outreach, Dec 7 quotation, Dec 8 colours and owner selection (not factory approval)", () => {
+test("dated events: Dec 6 outreach, Dec 7 quotation, Dec 8 colours and owner selection (not factory approval), Dec 9 order", () => {
   for (const p of projected) {
     const events = p.records.filter(r => r.kind === "lifecycle_event").map(r => [r.occurred_at, r.stage_id]);
-    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"]]);
+    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-09", "order_placed"]]);
     const pkg = p.records.find(r => r.id.endsWith("-event-package-rev01"));
     assert.match(pkg.detail, /not factory approved/);
     assert.equal(pkg.evidence_state, "review_pending");
@@ -150,7 +150,7 @@ test("branding gate: official vectors required, render colours not approved, no 
     assert.match(value("Safety certification"), /None claimed/);
     assert.match(value("Operational readiness"), /Not ready/);
     assert.ok(p.build.gates.some(g => g.id === "official-artwork"));
-    assert.ok(p.build.gates.some(g => g.id === "payment" && /No order, deposit or payment/.test(g.detail)));
+    assert.ok(p.build.gates.some(g => g.id === "payment" && /settlement confirmation pending/.test(g.detail) && /Final payment is held/.test(g.detail)));
     const html = render(p);
     assert.doesNotMatch(html, /#9BE300|#7A00CC|#20B96A|#7CE11E/i, "no UI, 2027-apparel or AI-render green substitutes the equipment green");
     assert.doesNotMatch(html, /\b(certified|ANSI 107 compliant|ready for (field|operational) use)\b/i);
@@ -198,4 +198,33 @@ test("Founders Edition uses the supplier orange MOLLE vest as its physical manuf
   assert.equal(ref.url, undefined, "no supplier photo is published before rights are documented");
   assert.ok(!sv.records.some(r => r.document_kind === "supplier_reference"), "Technician Standard has no orange-vest reference");
   assert.ok(fv.records.filter(r => r.kind === "media").every(r => r.media_kind === "concept"), "only concept renders exist; no manufacturing photographs are claimed");
+});
+
+test("Dec 9 order milestone: recorded as submitted, completes no stage, and carries no commercial or vendor detail", () => {
+  for (const p of projected) {
+    const ev = p.records.find(r => r.id.endsWith("-event-order"));
+    assert.equal(ev.stage_id, "order_placed");
+    assert.equal(ev.event_type, "planning", "an order is not a deposit_paid, authorization or completion event");
+    assert.equal(ev.evidence_state, "submitted");
+    assert.equal(ev.occurred_at, "2026-12-09");
+    assert.match(ev.detail, /one sample per model/);
+    assert.match(ev.detail, /factory design approval, manufacturing, quality control, final payment, shipment and commissioning remain pending/);
+    for (const stage of ["order_placed", "payment", "partner_proof", "owner_approval", "official_artwork", "materials_sizing", "production", "factory_qc", "shipping", "commissioning"]) {
+      assert.notEqual(domain.lifecycleStageStatus(p, stage), "complete", `${p.asset.id}: ${stage}`);
+    }
+    assert.equal(p.asset.current_lifecycle_stage, "design_review", "the order does not advance past factory design approval");
+    assert.match(p.asset.status_detail, /settlement confirmation pending/);
+    assert.ok(p.build.gates.some(g => g.id === "model-confirmation"));
+    assert.ok(p.build.restrictions.some(r => /Final payment has not been made/.test(r)));
+    assert.ok(!p.build.restrictions.some(r => /\bordered\b/.test(r)), "restrictions no longer claim the sample is unordered");
+  }
+  // Sanitization: no order or transaction numbers, card networks, trade terms or ship-from in any public output.
+  const blobs = [readFileSync("src/data/connectedWorkwear.ts", "utf8"), ...projected.map(p => JSON.stringify(p)), ...projected.map(render)];
+  for (const blob of blobs) {
+    assert.doesNotMatch(blob, /\b\d{9,}\b/, "no order or transaction numbers");
+    assert.doesNotMatch(blob, /\b(Discover|Visa|Mastercard|Amex|PayPal|Payoneer)\b/i, "no payment method");
+    assert.doesNotMatch(blob, /\b(DDP|DAP|FOB|EXW|CIF)\b/, "no trade terms");
+    assert.doesNotMatch(blob, /ship(s|ped)?[- ]from|shipping origin/i, "ship-from stays private");
+    assert.doesNotMatch(blob, /\bsales tax\b|\bsubtotal\b|\bbalance due\b/i, "no order arithmetic");
+  }
 });

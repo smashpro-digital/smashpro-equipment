@@ -11,4 +11,4 @@ Two distinct models in one product family. They are **catalog products, not flee
 - Owner review package: [OWNER-REVIEW-2026-12-08.md](OWNER-REVIEW-2026-12-08.md)
 - Data: `src/data/connectedWorkwear.ts` · Tests: `tests/connected-workwear.test.mjs`
 
-Status: **Prototype development / design review pending.** Nothing is ordered, paid for, manufactured, certified or published. Master artwork stays in private Drive and Creative Cloud.
+Status: **Prototype ordered / design review pending.** A prototype order was created and an initial payment submitted on 2026-12-09 (owner-recorded; settlement confirmation pending). Nothing is factory approved, manufactured, certified or published, and the final payment is held. Master artwork stays in private Drive and Creative Cloud.

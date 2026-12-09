@@ -1,6 +1,6 @@
 # SP-FIELDVEST-27 Product Passport (draft)
 
-> **Connected Workwear · Prototype sample · draft.** Status: **Prototype development / design review pending.** Not manufactured, ordered, paid for, received, certified or field evaluated.
+> **Connected Workwear · Prototype sample · draft.** Status: **Prototype ordered / design review pending.** A prototype order was created and an initial payment submitted on 2026-12-09 (owner-recorded; settlement confirmation pending). Not factory approved, manufactured, received, certified or field evaluated. Final payment not made.
 > Shared procurement: [SP-PROC-WW-27-001](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md) (line shared with [SP-SERVICEVEST-27](SP-ServiceVest-27-PASSPORT.md)) · Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178)
 
 ## Identity
@@ -42,7 +42,8 @@ Camera: **Snake Eyes**, the SP-LiveView working name for the Shelleyes S7+ 4G US
 | Package | SmashPro Connected Workwear OEM Production Package REV01 (private; master artwork and commercial terms are not stored in this repository) |
 | Production artwork | Equipment wordmark master, unaltered (SMASH `#81C342`, PRO white). A green-PRO variant has not been produced; it needs owner approval |
 | Owner design selection | Recorded 2026-12-08, separately from factory approval |
-| Factory design approval · payment · production | Pending · not authorized · not authorized |
+| Factory design approval · payment · production | Pending · initial payment submitted, final payment held for completed-prototype photo and video evidence · not authorized |
+| Prototype order · Dec 9 | Order created and initial payment submitted (owner-recorded); settlement confirmation pending. Written confirmation of one sample per model pending. Details held privately in Digital HQ |
 | Lifecycle | Prototype Development / Design Review Pending |
 
 ## Gates
