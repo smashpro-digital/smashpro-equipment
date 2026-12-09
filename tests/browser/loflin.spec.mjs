@@ -3,14 +3,19 @@ import { test, expect } from "@playwright/test";
 const passport = "/equipment/attachments/sp-att-grp-001/";
 const ownerPhoto = "https://smashpro.app/wp-content/uploads/2026/11/20261113_152010.jpg";
 for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844 }]) {
-  test(`received grapple passport and showroom at ${viewport.width}px`, async ({ page }, testInfo) => {
+  test(`commissioned grapple passport and showroom at ${viewport.width}px`, async ({ page }, testInfo) => {
     await page.setViewportSize(viewport);
     const errors = [];
     page.on("pageerror", error => errors.push(error.message));
     const response = await page.goto(passport);
     expect(response.status()).toBe(200);
     await expect(page.getByRole("heading", { name: 'LOFLIN 42" MINI ROOT GRAPPLE', exact: true })).toBeVisible();
-    await expect(page.locator(".attachment-passport-hero")).toContainText("Hydraulic Function Verified · Mechanical Locking Hold");
+    const heroBlock = page.locator(".attachment-passport-hero");
+    await expect(heroBlock).toContainText("Fully Commissioned · Fitment Verified");
+    await expect(heroBlock.locator(".attachment-status").first()).toHaveClass(/attachment-status--active/);
+    await expect(page.locator("#attachment-current-state")).toContainText("Owner confirmation recorded December 9, 2026");
+    await expect(page.locator("#attachment-current-state")).toContainText("Apply Rust-Oleum to the reworked steel.");
+    await expect(page.getByText(/Mechanical Locking Hold|Received does not mean ready|Commissioning is blocked|No test performed/)).toHaveCount(0);
     const hero = page.locator(".attachment-passport-hero__visual img");
     await expect(hero).toHaveAttribute("src", ownerPhoto);
     await expect.poll(() => hero.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
@@ -21,11 +26,19 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await page.screenshot({ path: testInfo.outputPath(`passport-${viewport.width}.png`) });
     await expect(page.locator(".spec-grid").first()).toContainText("2459685");
     await expect(page.locator("#grapple-freight")).toContainText("390 lbs freight shipment weight");
-    await expect(page.locator("#attachment-commissioning .attachment-status")).toHaveCount(9);
-    await expect(page.locator("#attachment-field-test-001")).toContainText("No test performed and no results recorded");
+    await expect(page.locator(".spec-grid").first()).toContainText("Verified host · fitment verified");
+    const commissioning = page.locator("#attachment-commissioning");
+    await expect(commissioning.locator(".attachment-status--active")).toHaveCount(5);
+    await expect(commissioning.locator(".attachment-status--commissioning")).toHaveCount(1);
+    await expect(commissioning.locator("li.is-pending")).toContainText("Apply Rust-Oleum to the reworked steel.");
+    const fieldUse = page.locator("#attachment-field-use");
+    await expect(fieldUse).toContainText("Field Study 001");
+    await expect(fieldUse.getByRole("link", { name: /Read the field study/ })).toHaveAttribute("href", "https://smashpro.app/ardhi-grapple-fence-removal-field-study/");
     const timeline = page.locator("#attachment-procurement-timeline");
-    await expect(timeline.locator(".is-completed")).toHaveCount(7);
-    await expect(timeline.locator(".is-pending")).toHaveCount(2);
+    await expect(timeline.locator(".is-completed")).toHaveCount(12);
+    await expect(timeline.locator(".is-pending")).toHaveCount(1);
+    await expect(timeline).toContainText("Mechanical locking hold recorded");
+    await expect(timeline).toContainText("Fully commissioned · fitment verified on SP-ARDHI-26");
     await expect(timeline).toContainText("November 9, 2026");
     await expect(timeline).toContainText("Received by ACME Logistics");
     const videos = page.locator("#attachment-videos");
@@ -33,7 +46,6 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await expect(videos.getByRole("heading", { name: "Can ARDHI Handle This Brush Pile?", exact: true })).toBeVisible();
     await expect(videos.locator("iframe, video, img")).toHaveCount(0);
     await expect(videos).toContainText("Video production pending");
-    await expect(videos).toContainText("Field test pending");
     await expect(page.getByText(/Awaiting Shipment|In transit · Estes|shipment pending/i)).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
@@ -77,7 +89,8 @@ for (const viewport of [{ width: 1440, height: 1000 }, { width: 390, height: 844
     await page.reload();
     const showroom = page.locator("#attachments");
     await expect(showroom.locator(`a[href="${passport}"]`)).toHaveCount(1);
-    await expect(showroom).toContainText("Hydraulic Function Verified · Mechanical Locking Hold");
+    await expect(showroom).toContainText("Fully Commissioned · Fitment Verified");
+    await expect(showroom).not.toContainText("Mechanical Locking Hold");
     const product = showroom.locator(".attachment-feature__visual img");
     await expect(product).toHaveAttribute("src", ownerPhoto);
     await expect.poll(() => product.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);

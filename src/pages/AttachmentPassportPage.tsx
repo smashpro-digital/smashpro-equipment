@@ -10,6 +10,10 @@ import { getAttachmentPassport } from "../data/attachments";
 export function AttachmentPassportPage({ slug }: { slug: string }) {
   const item = getAttachmentPassport(slug);
   if (!item) return <Redirect to="/" />;
+  const current = item.receiving?.currentState;
+  const hostId = item.receiving?.hostFleetId;
+  const hostVerified = Boolean(hostId && item.verifiedFleetIds?.includes(hostId));
+  const longDate = (date: string) => new Intl.DateTimeFormat("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 
   return (
     <PageFrame>
@@ -19,9 +23,13 @@ export function AttachmentPassportPage({ slug }: { slug: string }) {
           <div>
             <p className="eyebrow">Attachment passport · {item.passportId}</p>
             <h1>{item.name}</h1>
-            {item.receiving && <><p className="attachment-status attachment-status--commissioning">{item.receiving.statusLabel}</p><p>{item.manufacturer} · {item.model} · Serial {item.receiving.serialNumber}</p></>}
+            {item.receiving && <><p className={`attachment-status attachment-status--${item.status}`}>{item.receiving.statusLabel}</p><p>{item.manufacturer} · {item.model} · Serial {item.receiving.serialNumber}</p></>}
             {item.passportId === "SP-ATT-BKT-001" && <><p className="bucket-upgrade-state">Six-tooth upgrade / Ordered</p><p className="bucket-hero-facts">42.91-inch factory width / SP-BKT-ARDHI-01<br />Toro Dingo / Mini Universal / SP-ARDHI-26</p></>}
             <p className="attachment-passport-hero__lede">{item.description}</p>
+            {current && <div className="attachment-current-state" id="attachment-current-state">
+              <p><strong>Current state · confirmed <time dateTime={current.confirmedAt}>{longDate(current.confirmedAt)}</time></strong><br />{current.note}</p>
+              {current.pendingTasks.length > 0 && <ul aria-label="Remaining finish tasks">{current.pendingTasks.map(task => <li key={task.id}><span className="attachment-status attachment-status--commissioning">Pending</span> {task.task} <small>({task.category})</small></li>)}</ul>}
+            </div>}
             <div className="button-row"><ButtonLink href="/equipment/#attachments" variant="outline">Back to attachment library</ButtonLink>{item.serviceUrl && <ButtonLink href={item.serviceUrl}>Explore supported work</ButtonLink>}</div>
           </div>
           <div className={`attachment-passport-hero__visual${item.passportId === "SP-ATT-GRP-001" ? " attachment-visual--loflin" : ""}${item.receiving && item.image ? " attachment-visual--receiving" : ""}`}>
@@ -49,7 +57,10 @@ export function AttachmentPassportPage({ slug }: { slug: string }) {
           { label: "Weight", value: item.weight },
           { label: "Physical nameplate weight", value: item.receiving?.nameplateWeight },
           { label: "Nameplate mounting interface", value: item.receiving?.nameplateMount },
-          { label: "Planned host · fitment pending", value: item.receiving?.hostFleetId },
+          { label: hostVerified ? "Verified host · fitment verified" : "Planned host · fitment pending", value: hostId },
+          { label: "Commissioning confirmed", value: current ? `${longDate(current.confirmedAt)} · ${current.confirmationSource.toLowerCase()}` : undefined },
+          { label: "Physical completion date", value: current ? (current.completedAt ? longDate(current.completedAt) : "Not independently established") : undefined },
+          { label: "Remaining finish task", value: current?.pendingTasks.map(task => task.task).join(" ") || undefined },
           { label: "Attachment plate", value: item.plateRequirement?.label },
         ]} />
       </section>
