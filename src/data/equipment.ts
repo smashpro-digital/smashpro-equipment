@@ -103,7 +103,7 @@ export const equipment: Equipment[] = [
       { id: "ardhi-bucket", name: "General-purpose bucket", category: "Earthmoving", status: "installed", description: "Factory-supplied bucket; tested in reported field work and included in the November 16, 2026 inspection pass." },
       { id: "ardhi-forks", name: "Pallet forks", category: "Material handling", status: "installed", description: "Factory-supplied pallet forks; tested in reported field work and included in the November 16, 2026 inspection pass." },
       { id: "ardhi-brush-cutter", name: "Brush cutter", category: "Land management", status: "planned" },
-      { id: "ardhi-grapple", name: "Grapple", category: "Material handling", status: "available", description: "42-inch Loflin grapple delivered November 11, 2026. Hydraulic connection and jaw operation verified; quick-attach mechanical locking remains on hold pending obstruction resolution. Not released for work." },
+      { id: "ardhi-grapple", name: "Grapple", category: "Material handling", status: "installed", description: "42-inch Loflin grapple (SP-ATT-GRP-001) delivered November 11, 2026. Fully commissioned and fitment verified on SP-ARDHI-26 per owner confirmation recorded December 9, 2026, after final grinding and cutting of the fitment correction. Remaining finish task: apply Rust-Oleum to the reworked steel." },
       { id: "ardhi-rake", name: "Landscape rake", category: "Site finishing", status: "planned" },
     ],
     includedItems: [

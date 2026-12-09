@@ -10,7 +10,8 @@ Canonical attachment passport spec record for the selected SmashPro grapple.
 - Product family: Mini Skid Steer & Compact Tractor Root Grapple
 - Selected configuration: 42 in Mini Root Grapple with Toro Dingo mount
 - Loflin part number: `0012006042`
-- Current SmashPro status: ordered / building; $297 deposit paid 2026-09-09; not active
+- Current SmashPro status (2026-12-09): **Fully Commissioned · Fitment Verified** on SP-ARDHI-26 per owner confirmation recorded December 9, 2026; remaining finish task: Apply Rust-Oleum to the reworked steel. See [commissioning record](SP-ATT-GRP-001-COMMISSIONING-20261209.md).
+- Historical status (2026-09-09): ordered / building; $297 deposit paid; not active
 
 ## Manufacturer-published specifications
 
@@ -34,10 +35,10 @@ Source: current Loflin product page reviewed 2026-09-08.
 
 - SP-ARDHI-26 attachment interface was identified by Loflin as Toro-Dingo / Mini Universal from supplied documentation/photos.
 - Grapple requires a reversing auxiliary hydraulic circuit with two lines.
-- Loflin stated systems up to approximately 3,500 psi are acceptable.
+- Loflin stated systems up to approximately 3,500 psi are acceptable. *(Preliminary guidance, superseded: the actual serial-numbered unit's nameplate and factory sticker set the limit at **3,200 PSI**.)*
 - SP-ARDHI-26 documented hydraulic pressure: approximately 2,466 psi.
 - Loflin stated auxiliary flow is not a deciding fitment factor for this grapple.
-- Physical mount, hose routing, coupler connection, jaw cycling, and operating-envelope clearance remain commissioning checks after delivery.
+- Physical mount, hose routing, coupler connection, jaw cycling, and operating-envelope clearance were commissioning checks after delivery. Hydraulic connection and jaw operation were owner-verified November 16, 2026; fitment was verified and commissioning confirmed by the owner December 9, 2026 after the final grinding and cutting correction.
 
 ## Reference drawing geometry
 
@@ -71,7 +72,9 @@ These drawing values are preserved as **reference geometry** only. Do not presen
 - Card-processing fee / any additional tax: confirm before final payment
 - Warranty / replacement-parts process: not yet documented
 
-## Open items before commissioning
+## Open items before commissioning (historical)
+
+> Commissioning was owner-confirmed December 9, 2026. Items 6–7 are covered by that confirmation. Items 1, 2 and 4 (exact coupler size/spec, included hose/coupler package, warranty terms) are still documentation gaps and do not block commissioning.
 
 1. Confirm exact hydraulic coupler size/spec supplied on the finished unit.
 2. Confirm hoses and couplers included with the shipped attachment.

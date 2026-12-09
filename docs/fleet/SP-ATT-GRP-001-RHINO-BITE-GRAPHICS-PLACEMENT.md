@@ -76,7 +76,7 @@ SmashPro supplies the **exact existing approved SmashPro logo vector** (previous
 | Pending | Install and photograph decals | Not completed |
 | Pending | Field durability inspections | Not completed |
 
-**Commissioning separation:** Hydraulic operation was owner-verified, but grapple quick-attach mechanical locking remains on hold. This graphics project does not change attachment readiness, safe-to-operate status, or commissioning sign-off.
+**Commissioning separation:** Updated December 9, 2026. The grapple is fully commissioned with fitment verified on SP-ARDHI-26 (owner confirmation; the earlier quick-attach mechanical locking hold is superseded). Rust-Oleum on the reworked steel is still pending and should be cured before any decal is applied to those surfaces. This graphics project is separate from mechanical commissioning: artwork stays at **R2 revision requested**, and no decal has been produced or installed.
 
 ## November 17, 2026 — Verified Google Drive measurement-photo inventory
 

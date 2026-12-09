@@ -150,8 +150,31 @@ export interface AttachmentFieldEvidence {
   evidenceDate?: string;
   wordpressMediaId?: number;
   category?: "Delivery" | "Equipment Overview" | "Manufacturer Identification" | "Mounting and Fitment";
+  /** Lifecycle context at capture time, e.g. "Receiving · historical". Never the current status label. */
+  lifecycleContext?: string;
   width?: number;
   height?: number;
+}
+export interface AttachmentReadinessItem {
+  id: string;
+  label: string;
+  status: "completed" | "pending";
+  /** Date the item was completed or confirmed; omit when no reliable date exists. */
+  date?: string;
+  /** Evidence basis, e.g. owner-reported or owner confirmation. */
+  basis?: string;
+}
+export interface AttachmentCurrentState {
+  /** Date the current status was confirmed (not necessarily the physical completion date). */
+  confirmedAt: string;
+  confirmationSource: string;
+  note: string;
+  /** Physical completion date when reliable evidence supports it; otherwise explained in completionDateNote. */
+  completedAt?: string;
+  completionDateNote?: string;
+  evidenceBoundary: string;
+  /** Remaining finish or maintenance tasks that do not reopen commissioning. */
+  pendingTasks: { id: string; task: string; category: string }[];
 }
 export interface AttachmentUpgradeRecord {
   id: string;
@@ -193,9 +216,18 @@ export interface AttachmentPassport {
       service: string;
       shipment: string;
     };
-    timeline: { id: string; label: string; date?: string; detail: string; status: "completed" | "pending" }[];
-    commissioningChecklist: string[];
-    fieldTestPlan: string;
+    currentState?: AttachmentCurrentState;
+    timeline: { id: string; label: string; date?: string; detail: string; status: "completed" | "pending"; historical?: boolean }[];
+    commissioningChecklist: AttachmentReadinessItem[];
+    fieldUse: {
+      eyebrow: string;
+      title: string;
+      date?: string;
+      summary: string;
+      boundary: string;
+      articleUrl?: string;
+      articleTitle?: string;
+    };
     videoSlots: {
       id: string;
       title: string;

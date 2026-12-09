@@ -35,3 +35,8 @@
 .attachment-visual--loflin.attachment-visual--receiving img{position:static;height:auto;max-height:740px;z-index:auto}
 .attachment-visual--loflin.attachment-visual--receiving::after{display:none}
 .attachment-passport-hero__visual.attachment-visual--receiving{display:flex;flex-direction:column;min-height:0}
+.attachment-current-state{margin:1rem 0 1.25rem;padding:1rem;border:1px solid var(--green);border-left-width:4px;background:var(--surface)}
+.attachment-current-state p{margin:0}
+.attachment-current-state ul{list-style:none;margin:.75rem 0 0;padding:0}
+.attachment-current-state li{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.attachment-commissioning-list__basis{color:var(--muted)}
