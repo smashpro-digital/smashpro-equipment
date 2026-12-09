@@ -193,25 +193,45 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
   const errors: string[] = [];
   const byId = new Map(partners.map((p) => [p.id, p]));
   const confirmed = (id: string) => { const p = byId.get(id); return !!p && hasConfirmedAgreement(p); };
-  for (const img of product.images ?? []) {
-    if (!hasRecordedAssetApproval(img)) errors.push(`${product.sku}: image lacks complete approval metadata`);
+  if (!Object.prototype.hasOwnProperty.call(availabilityLabels, product.availability)) {
+    errors.push(`${product.sku}: unknown availability`);
   }
-  if (product.manufacturer) {
+  if (product.images !== undefined && !Array.isArray(product.images)) {
+    errors.push(`${product.sku}: malformed image list`);
+  } else {
+    for (const img of product.images ?? []) {
+      if (!hasRecordedAssetApproval(img)) errors.push(`${product.sku}: image lacks complete approval metadata`);
+    }
+  }
+  if (product.manufacturer !== undefined) {
     const m = product.manufacturer;
-    if (!byId.has(m.partnerId)) errors.push(`${product.sku}: unknown manufacturer partner ${m.partnerId}`);
-    if (m.verified && m.specs.some((s) => !s.source.trim())) errors.push(`${product.sku}: verified spec without a source`);
-    if (m.specSheetHref && !/^https:\/\//.test(m.specSheetHref) && !m.specSheetHref.startsWith("/")) errors.push(`${product.sku}: spec sheet must be https or site-relative`);
+    if (!m || typeof m !== "object" || typeof m.verified !== "boolean" || !Array.isArray(m.specs)) {
+      errors.push(`${product.sku}: malformed manufacturer evidence`);
+    } else {
+      if (!byId.has(m.partnerId)) errors.push(`${product.sku}: unknown manufacturer partner ${m.partnerId}`);
+      if (m.verified && m.specs.some((s) => !s || !nonblank(s.label) || !nonblank(s.value) || !nonblank(s.source))) {
+        errors.push(`${product.sku}: verified spec without complete evidence`);
+      }
+      if (m.specSheetHref !== undefined && (!nonblank(m.specSheetHref) ||
+          (!/^https:\/\//.test(m.specSheetHref) && !m.specSheetHref.startsWith("/")))) {
+        errors.push(`${product.sku}: spec sheet must be https or site-relative`);
+      }
+    }
   }
-  if (product.affiliate) {
+  if (product.affiliate !== undefined) {
     const a = product.affiliate;
-    if (!confirmed(a.partnerId)) errors.push(`${product.sku}: affiliate link requires a confirmed partner with an agreement`);
-    if (!a.programTermsRef.trim()) errors.push(`${product.sku}: affiliate link requires programme terms`);
-    if (!/^https:\/\//.test(a.url)) errors.push(`${product.sku}: affiliate link must be https`);
-    if (DISCOUNT_PATTERN.test(a.url)) errors.push(`${product.sku}: affiliate link must not carry a discount code`);
-    if (!/affiliate|commission/i.test(a.disclosure)) errors.push(`${product.sku}: affiliate disclosure must say SmashPro may earn a commission`);
+    if (!a || typeof a !== "object") {
+      errors.push(`${product.sku}: malformed affiliate evidence`);
+    } else {
+      if (!confirmed(a.partnerId)) errors.push(`${product.sku}: affiliate link requires a confirmed partner with an agreement`);
+      if (!nonblank(a.programTermsRef)) errors.push(`${product.sku}: affiliate link requires programme terms`);
+      if (!nonblank(a.url) || !/^https:\/\//.test(a.url)) errors.push(`${product.sku}: affiliate link must be https`);
+      if (typeof a.url === "string" && DISCOUNT_PATTERN.test(a.url)) errors.push(`${product.sku}: affiliate link must not carry a discount code`);
+      if (!nonblank(a.disclosure) || !/affiliate|commission/i.test(a.disclosure)) errors.push(`${product.sku}: affiliate disclosure must say SmashPro may earn a commission`);
+    }
   }
-  if (product.pricing) {
-    if (product.readiness?.pricingApproved !== true || !nonblank(product.pricing.approvalRef) || !nonblank(product.pricing.display)) errors.push(`${product.sku}: pricing shown without recorded approval`);
+  if (product.pricing !== undefined) {
+    if (!product.pricing || product.readiness?.pricingApproved !== true || !nonblank(product.pricing.approvalRef) || !nonblank(product.pricing.display)) errors.push(`${product.sku}: pricing shown without recorded approval`);
   }
   if (product.availability === "AVAILABLE" && !product.affiliate && callToActionFor(product, true).kind !== "checkout") errors.push(`${product.sku}: AVAILABLE without completed commercial gates`);
   return errors;
