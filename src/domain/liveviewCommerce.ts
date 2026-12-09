@@ -253,6 +253,13 @@ export const interestCategoryLabels: Record<InterestCategory, string> = {
   "early-access": "Product early access",
 };
 
+/** Only explicit category keys are accepted, never inherited object properties. */
+export function normalizeInterestCategory(value: unknown): InterestCategory {
+  return typeof value === "string" && Object.prototype.hasOwnProperty.call(interestCategoryLabels, value)
+    ? value as InterestCategory
+    : "early-access";
+}
+
 export interface InterestInput {
   sku: "SP-LIVEVEST-01" | "SP-LIVEVIEW";
   category: InterestCategory;
@@ -277,7 +284,7 @@ export interface InterestInput {
  */
 export function buildInterestPayload(input: InterestInput) {
   const q = new URLSearchParams(input.search);
-  const cat = input.category in interestCategoryLabels ? input.category : "early-access";
+  const cat = normalizeInterestCategory(input.category);
   const intended = `[${cat}] [${input.productInterest}] ${input.notes}`.trim().slice(0, 255);
   return {
     product_sku: input.sku,
