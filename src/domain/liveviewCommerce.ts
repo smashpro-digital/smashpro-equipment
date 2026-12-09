@@ -305,7 +305,7 @@ export interface InterestInput {
 export function buildInterestPayload(input: InterestInput) {
   const q = new URLSearchParams(input.search);
   const cat = normalizeInterestCategory(input.category);
-  const intended = `[${cat}] [${input.productInterest}] ${input.notes}`.trim().slice(0, 255);
+  const intended = Array.from(`[${cat}] [${input.productInterest}] ${input.notes}`.trim()).slice(0, 255).join("");
   return {
     product_sku: input.sku,
     full_name: input.fullName.trim(),
