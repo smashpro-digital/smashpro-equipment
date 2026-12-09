@@ -94,6 +94,18 @@ test("interest payload follows the Digital HQ equipment_preorder contract with c
   for (const label of ["Home-service customer", "Contractor", "Equipment operator", "Safety workwear manufacturer", "Fleet manager", "Technology partner", "Product early access"]) assert.ok(Object.values(lv.interestCategoryLabels).includes(label), label);
 });
 
+test("interest notes preserve Unicode code points at the 255-character boundary", () => {
+  const input = { sku: "SP-LIVEVIEW", category: "early-access", productInterest: "Camera", fullName: "", email: "test@example.invalid", phone: "", postalCode: "", quantity: 1, consentTerms: true, consentMarketing: false, website: "", search: "", defaultCampaign: "test" };
+  const prefix = "[early-access] [Camera] ";
+  for (const notes of ["x".repeat(254 - prefix.length) + "😀tail", "x".repeat(255 - prefix.length) + "😀", "😀".repeat(300), "normal notes", "é".repeat(300)]) {
+    const payload = lv.buildInterestPayload({ ...input, notes });
+    assert.equal(payload.intended_use, Array.from(prefix + notes).slice(0, 255).join(""));
+    assert.doesNotMatch(payload.intended_use, /[\uD800-\uDFFF]/u);
+    assert.equal(payload.deposit_interest, false);
+    assert.equal(payload.consent_marketing, false);
+  }
+});
+
 test("interest categories reject inherited keys and normalize both preselection and payload", () => {
   const input = { sku: "SP-LIVEVIEW", productInterest: "Camera", fullName: "", email: "a@b.co", phone: "", postalCode: "", quantity: 1, notes: "", consentTerms: true, consentMarketing: false, website: "", search: "", defaultCampaign: "test" };
   for (const category of ["constructor", "toString", "hasOwnProperty", "__proto__", "valueOf", "bogus", "", null, undefined, 42, {}]) {
