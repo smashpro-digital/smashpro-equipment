@@ -238,8 +238,15 @@ export function commercialRecordErrors(product: LiveViewProduct, partners: Partn
 }
 
 function hasRecordedAssetApproval(asset: ApprovedAsset): boolean {
-  return !!asset && nonblank(asset.src) && nonblank(asset.alt) && nonblank(asset.approvalRef) &&
-    nonblank(asset.approvedBy) && typeof asset.approvedAt === "string" && /^\d{4}-\d{2}-\d{2}$/.test(asset.approvedAt);
+  if (!asset || !nonblank(asset.src) || !nonblank(asset.alt) || !nonblank(asset.approvalRef) ||
+      !nonblank(asset.approvedBy) || typeof asset.approvedAt !== "string" ||
+      !/^\d{4}-\d{2}-\d{2}$/.test(asset.approvedAt)) return false;
+  // Imported supplier records must not rely on TypeScript's erased union types.
+  // An unknown stage would otherwise be rendered as "Prototype".
+  if (asset.kind !== "render" && asset.kind !== "photo" && asset.kind !== "logo") return false;
+  if (asset.stage !== "concept" && asset.stage !== "prototype" && asset.stage !== "production") return false;
+  const approvedTime = Date.parse(asset.approvedAt + "T00:00:00Z");
+  return Number.isFinite(approvedTime) && new Date(approvedTime).toISOString().slice(0, 10) === asset.approvedAt;
 }
 
 export function partnerRecordErrors(p: PartnerRecord): string[] {

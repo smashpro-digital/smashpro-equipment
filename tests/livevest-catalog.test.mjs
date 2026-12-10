@@ -376,3 +376,35 @@ test("malformed partner response evidence renders the fallback without throwing"
     assert.deepEqual(lv.commercialRecordErrors({ ...base(), ...patch }, [maker]), []);
   }
 });
+
+test("asset kind, stage and real calendar approval date are required before publication", () => {
+  const invalid = [
+    { kind: undefined }, { kind: null }, { kind: "video" }, { kind: 42 },
+    { stage: undefined }, { stage: null }, { stage: "field-testing" }, { stage: 42 },
+    { approvedAt: "2026-02-29" }, { approvedAt: "2026-02-30" },
+    { approvedAt: "2026-13-01" }, { approvedAt: "2026-04-31" },
+  ];
+  for (const patch of invalid) {
+    const product = { ...base(), images: [{ ...approvedImage, ...patch }] };
+    assert.ok(lv.commercialRecordErrors(product, liveViewPartners).length);
+    const html = renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [product] }));
+    assert.match(html, /Unverified concept/);
+    assert.doesNotMatch(html, /<img|Register interest|Fleet inquiry/);
+  }
+  for (const patch of [{ stage: undefined }, { stage: "field-testing" }, { approvedAt: "2026-02-30" }]) {
+    const partner = { ...confirmedPartner, approvedLogo: { ...approvedImage, kind: "logo", ...patch } };
+    assert.ok(lv.partnerRecordErrors(partner).length);
+    const html = renderToStaticMarkup(createElement(PartnerCard, { partner }));
+    assert.match(html, /Relationship unverified/);
+    assert.doesNotMatch(html, /<img|>Confirmed partner</);
+  }
+  for (const patch of [
+    { kind: "render", stage: "concept" },
+    { kind: "photo", stage: "prototype" },
+    { kind: "logo", stage: "production", approvedAt: "2024-02-29" },
+  ]) {
+    const product = { ...base(), images: [{ ...approvedImage, ...patch }] };
+    assert.deepEqual(lv.commercialRecordErrors(product, liveViewPartners), []);
+    assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [product] })), /<img/);
+  }
+});

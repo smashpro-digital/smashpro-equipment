@@ -19,3 +19,5 @@ shipped data contains an unbacked claim.
 Never add: invented prices, discount or coupon codes, "official partner" wording without an
 agreement, or manufacturer claims (certification, waterproofing, battery life) that aren't in the
 manufacturer's written documentation.
+
+Every approved asset must use a recognized kind (`render`, `photo`, `logo`), a recognized stage (`concept`, `prototype`, `production`), and a real ISO calendar date (`YYYY-MM-DD`). Missing or malformed values keep the product or partner card in its unverified fallback. A valid date and metadata shape do not themselves establish permission.
