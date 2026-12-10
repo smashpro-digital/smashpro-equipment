@@ -27,7 +27,7 @@ try {
   // build hook. Proposed catalog and shared procurement aliases must also stay
   // absent while the prototypes are held, even if a generated file lacks the
   // canonical product slug.
-  const heldWorkwearIdentifiers = /sp-(?:fieldvest-27|servicevest-27|wwr-00[12]|proc-ww-27-001)/i;
+  const heldWorkwearIdentifiers = /sp-(?:fieldvest-27|servicevest-27|wrk-vst-\d{3}|wwr-00[12]|proc-ww-27-001)|\/equipment\/workwear\/|"\/workwear\/?"/i;
   const inspectTextArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
   for (const artifact of readdirSync('dist', {recursive:true, encoding:'utf8'})) {
     assert.ok(!heldWorkwearIdentifiers.test(artifact), 'Held workwear filename in production output');

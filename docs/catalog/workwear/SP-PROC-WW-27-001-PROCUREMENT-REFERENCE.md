@@ -1,16 +1,17 @@
 # SP-PROC-WW-27-001 · Connected Workwear prototype procurement (public-safe reference)
 
 > **Canonical status:** Digital HQ owns this procurement. This public reference carries **no** prices, sample-credit terms, supplier contact, correspondence, quotation, order or payment details.
-> Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178) · Last updated 2026-12-09 · Private counterpart: Digital HQ `docs/equipment-procurement/SP-PROC-WW-27-001-connected-workwear.md` (digital-hq#416, draft).
+> Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178) · Last updated 2026-12-10 · Private counterpart: Digital HQ `docs/equipment-procurement/SP-PROC-WW-27-001-connected-workwear.md` (digital-hq#416, draft).
 
 ## 1. Summary
 
 | Field | Value |
 | --- | --- |
 | Procurement ID | `SP-PROC-WW-27-001`. Owner-approved as the proposed shared reference (2026-12-08). Digital HQ has no procurement-ID allocator or format rule, and the ID is unused in every SmashPro repository checked (uniqueness check, 2026-12-08). |
-| Line 1 | SP-FieldVest-27 · Founders Edition · 1 prototype sample · proposed catalog ID SP-WWR-001 |
-| Line 2 | SP-ServiceVest-27 · Technician Standard · 1 prototype sample · proposed catalog ID SP-WWR-002 |
-| Taxonomy | Catalog products in the Connected Workwear family. **Not fleet assets** (Product Catalog Standard §1, §4.5). Family code `WWR` is proposed and pending owner approval (§5). |
+| Line 1 | **SP-WRK-VST-001** · Founders Edition (founder-exclusive) · 1 prototype sample · historical development reference SP-FieldVest-27 |
+| Line 2 | **SP-WRK-VST-002** · Technician Standard (company-issued) · 1 prototype sample · historical development reference SP-ServiceVest-27 |
+| Taxonomy | Workwear category `WRK`, vest product type `VST`, Connected Workwear collection (owner-approved 2026-12-10; Product Catalog Standard §5.1). **Not fleet assets** (§1, §4.5). The proposed `WWR` code is retired. |
+| Aliases | `SP-FieldVest-27` / `SP-ServiceVest-27` remain on the prototype order and in dated history; they map 1:1 to the canonical IDs for order reconciliation. See [identifier migration](WORKWEAR-IDENTIFIER-MIGRATION-2026-12-10.md) |
 | Supplier | Owner-selected supplier on an online B2B marketplace. Identity and contact are held in Digital HQ only. |
 | Public state | **Prototype ordered / design review pending** |
 | Bulk commitment | None |
@@ -25,6 +26,7 @@
 | 2026-12-07 | Combined two-sample quotation, then revised combined quotation including shipping; sample credit toward a later bulk order; manufacturing and QC photo/video agreement | Supplier | Owner-reported | Screenshots (not yet attached) |
 | 2026-12-08 | Supplier confirmed both colour schemes with no extra colour charge | Supplier | Owner-reported | Screenshots (not yet attached) |
 | 2026-12-08 | Owner design selection (latest mockups supersede earlier concepts, including the Rev A package in #177) | SmashPro | Recorded | Owner-selected renders (concept) |
+| 2026-12-10 | Owner approved `WRK`/`VST` and the canonical identifiers SP-WRK-VST-001/002; Founders Edition designated founder-exclusive (one unit planned); Technician Standard designated the technician fleet model | SmashPro | Owner-recorded | Equipment #179 owner direction |
 | 2026-12-09 | Prototype order created; initial payment submitted. Both concept references attached to the order. Settlement confirmation and written confirmation of one sample per model are pending | Owner | Owner-recorded | Order and payment records held privately in Digital HQ |
 
 No gate after design review is complete. Owner selection is **not** factory approval or manufacturing authorization. The Dec 9 order came before factory design approval; placing it does **not** complete official artwork, material and size approval or factory proofs. Payment follows a deposit → completed-prototype photo and video proof → final payment sequence; the final payment is held until that proof is reviewed and the owner approves it in Digital HQ. Future gates: official artwork → material and size approval → factory proofs → owner proof approval → protected order → payment → cutting, sewing and branding → QC → packing → shipment → delivery → receiving inspection → device fitment and field evaluation → commissioning.
@@ -83,7 +85,8 @@ See [Owner review §Branding](OWNER-REVIEW-2026-12-08.md#branding). In summary: 
 5. Size range, materials, fabric and reflective-tape certificates.
 6. Owner confirmation of the Snake Eyes mapping; received-camera measurements; radio and shoulder-mic identity.
 7. Supplier reference-photo rights.
-8. Passport ID allocation; owner approval of the `WWR` family code.
+8. Passport ID allocation. (The family-code question is resolved: `WRK`/`VST`, 2026-12-10.)
+9. REV01 production files still carry the development names; an identifier revision (REV02) is required before the package is sent to the supplier.
 
 ## 9. Change control and rollback
-Routes stay `noindex`, out of the sitemap and out of the showroom index until the owner approves publication. No QR code until the route is approved, deployed and returns 200. Rollback: revert #179 (additive only; no database, HQ, SPGo or WordPress changes).
+Routes (`/equipment/workwear/`, `/equipment/workwear/sp-wrk-vst-001/`, `/equipment/workwear/sp-wrk-vst-002/`) and the Workwear navigation link exist only on the local review server. Every production build compiles them out and fails if a held identifier, the procurement reference or the `/workwear/` route reaches the output. They stay `noindex`, out of the sitemap and out of the showroom index until the owner approves publication. No QR code until the route is approved, deployed and returns 200. Rollback: revert #179 (additive only; no database, HQ, SPGo or WordPress changes).

@@ -1,0 +1,35 @@
+/* Workwear collection page. Builds on attachment-showroom.css (featured item and model listing). */
+.workwear-hero{padding:56px 0 64px}
+.workwear-hero h1{margin:0 0 1rem;font-size:clamp(2.8rem,8vw,6.4rem);line-height:.92;letter-spacing:-.055em;text-transform:uppercase}
+.workwear-hero__lede{max-width:760px;color:#cbd3cd;font-size:1.12rem}
+.workwear-hero__notice{max-width:760px;margin-top:1.4rem;padding:.9rem 1.1rem;border-left:2px solid #d39b36;background:#14110a;color:#e6dcc8;font-size:.92rem}
+.workwear-feature__visual{background:#0b0a10}
+.workwear-feature__visual img{width:auto;height:auto;max-width:86%;max-height:600px;object-fit:contain;padding:2.5rem 0}
+.workwear-feature__restriction{margin:0 0 1.2rem;padding:.8rem 1rem;border:1px solid rgba(160,110,255,.45);background:#130f1c;color:#ddd3f2;font-size:.9rem}
+.workwear-model-row{align-items:flex-start}
+.workwear-model-row>div{flex:1}
+.workwear-model-row p{margin:.6rem 0 0;color:var(--muted);font-size:.88rem}
+.workwear-model-row .attachment-passport-row__thumbnail{width:96px;height:120px;object-fit:cover;object-position:top;flex:none}
+.workwear-id-list{display:grid;gap:0;margin:0;border-top:1px solid var(--line)}
+.workwear-id-list>div{display:grid;grid-template-columns:8rem 1fr;gap:1rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.workwear-id-list dt{color:var(--green);font-weight:900;letter-spacing:.08em}
+.workwear-id-list dd{margin:0;color:var(--muted);font-size:.9rem}
+.workwear-journey__list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:0;padding:0;list-style:none}
+.workwear-journey__step{display:flex;gap:1rem;padding:1.1rem 1.2rem;border:1px solid var(--line);background:var(--surface)}
+.workwear-journey__step>div{flex:1;min-width:0}
+.workwear-journey__index{color:#6f7a72;font-size:.72rem;font-weight:900;letter-spacing:.1em}
+.workwear-journey__top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.4rem 1rem;align-items:baseline}
+.workwear-journey__top h3{margin:0;font-size:1rem}
+.workwear-journey__state{font-size:.62rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.workwear-journey__step p{margin:.45rem 0 0;color:var(--muted);font-size:.86rem}
+.workwear-journey__step.is-completed{border-color:rgba(118,192,67,.45)}
+.workwear-journey__step.is-completed .workwear-journey__state{color:var(--green)}
+.workwear-journey__step.is-in-progress{border-color:rgba(211,155,54,.55)}
+.workwear-journey__step.is-in-progress .workwear-journey__state{color:#e9b657}
+.workwear-ecosystem__grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.75rem}
+.workwear-ecosystem__grid article{padding:1.2rem;border:1px solid var(--line);background:var(--surface)}
+.workwear-ecosystem__grid h3{margin:0 0 .5rem;font-size:1rem}
+.workwear-ecosystem__grid p{margin:0 0 .8rem;color:#cbd3cd;font-size:.9rem}
+.workwear-ecosystem__grid small{color:var(--muted);font-size:.72rem}
+@media(max-width:1024px){.workwear-ecosystem__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:768px){.workwear-hero{padding:36px 0 40px}.workwear-journey__list,.workwear-ecosystem__grid{grid-template-columns:1fr}.workwear-id-list>div{grid-template-columns:1fr;gap:.3rem}.workwear-feature__visual img{max-height:none}.workwear-model-row{flex-direction:column}}

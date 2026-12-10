@@ -17,8 +17,10 @@ validatePassportIdentities(equipment);
 const projectDirectory = dirname(fileURLToPath(import.meta.url));
 
 // Owner review only: no opt-in production mode until a separate approved release.
-const heldWorkwear = /sp-(?:fieldvest|servicevest)-27/i;
-const buildPassports = canonicalPassports.filter(p => !heldWorkwear.test(p.asset.id));
+// Held: canonical SP-WRK model IDs, historical development references, retired WWR
+// proposals, the shared procurement reference and the /workwear/ route.
+const heldWorkwear = /sp-(?:fieldvest-27|servicevest-27|wrk-|wwr-|proc-ww-)|\/workwear\//i;
+const buildPassports = canonicalPassports.filter(p => !heldWorkwear.test(p.asset.id) && !heldWorkwear.test(p.asset.public_path));
 
 const textBuildArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
 
@@ -115,6 +117,9 @@ export default defineConfig(({ mode, command }) => {
   if (upstream && (new URL(upstream).protocol !== "https:" || new URL(upstream).origin !== upstream)) throw Error("Preview upstream must be an HTTPS origin");
   const proxy = upstream ? { "^/api/fleet/shipment/SP-ARDHI-26$": { target: upstream, changeOrigin: true } } : undefined;
   return {
+  // Workwear owner-review hold: the local dev server shows the Workwear navigation,
+  // landing page and passports; every build compiles them out (src/workwear/previewFlag.ts).
+  define: { __SP_WORKWEAR_PREVIEW__: JSON.stringify(command !== "build") },
   server: { proxy },
   preview: { proxy },
   base: "/equipment/",
@@ -131,12 +136,6 @@ export default defineConfig(({ mode, command }) => {
         liftmate: resolve(projectDirectory, "sp-liftmate-27.html"),
         bebaDump: resolve(projectDirectory, "sp-beba-dp-hd-26.html"),
         nyasi: resolve(projectDirectory, "sp-nyasi-26.html"),
-        // Keep the physical source pages available to the local Vite dev server,
-        // but never emit them in a deployable build while owner review is pending.
-        ...(command !== "build" ? {
-          fieldVest: resolve(projectDirectory, "sp-fieldvest-27.html"),
-          serviceVest: resolve(projectDirectory, "sp-servicevest-27.html"),
-        } : {}),
         mediaCamera: resolve(projectDirectory, "sp-med-cam-001.html"),
         shelleyesEvaluation: resolve(projectDirectory, "shelleyes-s7p-evaluation.html"),
         shelleyesFieldStudy: resolve(projectDirectory, "shelleyes-s7p-field-study.html"),

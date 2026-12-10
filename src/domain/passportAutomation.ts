@@ -158,6 +158,8 @@ export interface PassportBuild {
   restrictions: string[];
   hero_caption: string;
   hero_eyebrow: string;
+  /** Optional parent collection (e.g. Workwear) for breadcrumbs; path is relative to /equipment. */
+  collection?: { label: string; path: string };
 }
 export interface CanonicalPassport {
   asset: PassportAsset;
@@ -284,6 +286,7 @@ export function projectPassportPublicRecord(
       restrictions: b.restrictions.map(String),
       hero_caption: b.hero_caption,
       hero_eyebrow: b.hero_eyebrow,
+      ...(b.collection ? { collection: { label: b.collection.label, path: b.collection.path } } : {}),
     },
     records: records
       .sort((a, b) => a.sort_order - b.sort_order)

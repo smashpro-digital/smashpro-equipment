@@ -1,19 +1,24 @@
-# SP-FIELDVEST-27 Product Passport (draft)
+# SP-WRK-VST-001 · Founders Edition · Product Passport (draft)
 
-> **Connected Workwear · Prototype sample · draft.** Status: **Prototype ordered / design review pending.** A prototype order was created and an initial payment submitted on 2026-12-09 (owner-recorded; settlement confirmation pending). Not factory approved, manufactured, received, certified or field evaluated. Final payment not made.
-> Shared procurement: [SP-PROC-WW-27-001](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md) (line shared with [SP-SERVICEVEST-27](SP-ServiceVest-27-PASSPORT.md)) · Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178)
+> **Canonical identifier (owner-approved 2026-12-10): `SP-WRK-VST-001`.** `SP-FieldVest-27` is a historical development reference kept for procurement and order reconciliation only. The proposed `SP-WWR-001` is retired. Dated history below keeps the names that were in use at the time. Migration: [WORKWEAR-IDENTIFIER-MIGRATION-2026-12-10.md](WORKWEAR-IDENTIFIER-MIGRATION-2026-12-10.md).
+
+> **SmashPro Workwear · Connected Workwear collection · Prototype sample · draft.** Status: **Prototype ordered / design review pending.** A prototype order was created and an initial payment submitted on 2026-12-09 (owner-recorded; settlement confirmation pending). Not factory approved, manufactured, received, certified or field evaluated. Final payment not made.
+> Shared procurement: [SP-PROC-WW-27-001](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md) (line shared with [SP-WRK-VST-002](SP-WRK-VST-002-PASSPORT.md)) · Issue [#178](https://github.com/smashpro-digital/smashpro-equipment/issues/178)
 
 ## Identity
 | Field | Value |
 | --- | --- |
-| Model | SP-FIELDVEST-27 |
-| Name | SP-FieldVest-27 · Founders Edition |
-| Proposed catalog ID | SP-WWR-001 (family `WWR` pending owner approval; first proposed in #177) |
+| Official product identifier | SP-WRK-VST-001 (category WRK · product type VST · sequence 001) |
+| Designation | Founders Edition |
+| Assignment | Founder-exclusive · one unit planned for the SmashPro founder · not a technician uniform, retail product or fleet ordering option |
+| Historical development reference | SP-FieldVest-27 (procurement traceability only) |
+| Retired proposal | SP-WWR-001 (never approved; retired 2026-12-10) |
+| Issued garment IDs | Each issued garment gets its own serial on receipt (Catalog Standard §4.3/§4.4); none allocated |
 | Fleet ID | Not a fleet asset (Product Catalog Standard §1, §4.5) |
 | Passport ID | Pending allocation (Digital HQ) |
 | Template | `prototype_sample` (generic renderer) |
 | Data source | `src/data/connectedWorkwear.ts` |
-| Draft route | `/equipment/sp-fieldvest-27.html` (noindex; not in sitemap or showroom index; not deployed) |
+| Draft route | `/equipment/workwear/sp-wrk-vst-001/` under the Workwear collection `/equipment/workwear/` (local review server only; excluded from production builds, noindex, not in sitemap or showroom index; not deployed). The retired `/equipment/sp-fieldvest-27.html` draft route was never deployed and is removed |
 
 ## Design direction (owner-selected 2026-12-08)
 Supplier orange MOLLE platform adapted to purple primary fabric, equipment-green accents (`#81C342` intent; artwork pending), black front and rear MOLLE, three front utility pouches, a rear zippered MOLLE pouch (preferably removable for seated work), adjustable straps, Snake Eyes body-camera mount, radio pouch and shoulder mic, reflective silver, and Founders branding.
@@ -26,7 +31,7 @@ The supplier's orange MOLLE vest is the construction reference: center chest pan
 ## Media classification
 | Media | Class |
 | --- | --- |
-| `images/sp-fieldvest-27-concept-render-owner-selected-2026-12-08.webp` | **Conceptual render (AI)**, owner-selected. Not a supplier photo, factory proof or manufactured product. Its logos and hex values are not approved artwork. |
+| `images/sp-wrk-vst-001-concept-render-owner-selected-2026-12-08.webp` (+ `-concept-front-view-` and `-concept-rear-view-` crops) | **Conceptual render (AI)**, owner-selected. Not a supplier photo, factory proof or manufactured product. Its logos and hex values are not approved artwork. |
 | Supplier reference photos | Not provided |
 | Factory proofs, production, QC, receiving | None yet |
 

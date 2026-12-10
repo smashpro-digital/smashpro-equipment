@@ -208,7 +208,7 @@ test('MZIGO build complete plus paid final payment and packing never imply shipm
 });
 
 test('six-passport contract matrix preserves identity, state, supported sections and public privacy',()=>{
-  assert.deepEqual(data.canonicalPassports.map(p=>p.asset.id).sort(),['SP-ARDHI-26','SP-BEBA-DP-HD-26','SP-FIELDVEST-27','SP-LIFTMATE-27','SP-MZIGO-26E','SP-SERVICEVEST-27']);
+  assert.deepEqual(data.canonicalPassports.map(p=>p.asset.id).sort(),['SP-ARDHI-26','SP-BEBA-DP-HD-26','SP-LIFTMATE-27','SP-MZIGO-26E','SP-WRK-VST-001','SP-WRK-VST-002']);
   for(const source of data.canonicalPassports){
     const c=structuredClone(source);c.procurement={internal_notes:'MATRIX_PRIVATE_CANARY'};
     c.records.push({...c.records[0],id:'matrix-private',visibility:'private',detail:'MATRIX_PRIVATE_CANARY'});
