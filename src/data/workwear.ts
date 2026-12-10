@@ -182,7 +182,7 @@ const conceptPending = [
 
 export const workwearConceptRecords: WorkwearConceptRecord[] = [
   {
-    id: "SP-WRK-SHT-001", productType: "SHT", name: "SP-WRK-SHT-001 · Technician Polo", season: "Spring/Summer 2027", revision: "C01 (concept)",
+    id: "SP-WRK-SHT-001", productType: "SHT", name: "SP-WRK-SHT-001 · Technician Polo", season: "Spring/Summer 2027", revision: "C02 (concept)",
     lifecycle: "Concept Development / Supplier Quotation Pending", registeredAsOrdered: false, passportPublished: false,
     procurementCandidate: { procurementId: workwearProcurement.id, state: "exploring_addition_quotation_pending" },
     coordinatesWith: ["SP-WRK-VST-002", "SP-WRK-PNT-001"],
@@ -190,14 +190,14 @@ export const workwearConceptRecords: WorkwearConceptRecord[] = [
     designDirection: [
       "Supplier's existing reflective short-sleeve polo pattern and reflective tape layout retained",
       "Black collar and sleeve cuffs; subtle purple tipping and top-stitch",
-      "Chest wordmark from the official vector artwork; SmashPro.app rear identification; optional POWER. PRECISION. PURPOSE. badge",
+      "2027 S emblem on the front pocket; original equipment logo large across the upper back; SmashPro.app in reflective lettering on the lower back",
       "Breathable, lightweight, moisture-wicking fabric; comfortable under SP-WRK-VST-002",
-      "Colourways explored: A fluorescent yellow-green, B black, C machine green",
+      "Colourways explored: A fluorescent yellow-green (technician issue), B black (Founders Edition pairing, owner only), C machine green",
     ],
     pending: conceptPending,
   },
   {
-    id: "SP-WRK-PNT-001", productType: "PNT", name: "SP-WRK-PNT-001 · Technician Cargo Pants", season: "Spring/Summer 2027", revision: "C01 (concept)",
+    id: "SP-WRK-PNT-001", productType: "PNT", name: "SP-WRK-PNT-001 · Technician Cargo Pants", season: "Spring/Summer 2027", revision: "C02 (concept)",
     lifecycle: "Concept Development / Supplier Quotation Pending", registeredAsOrdered: false, passportPublished: false,
     procurementCandidate: { procurementId: workwearProcurement.id, state: "exploring_addition_quotation_pending" },
     coordinatesWith: ["SP-WRK-SHT-001", "SP-WRK-VST-002", "SP-WRK-VST-001"],

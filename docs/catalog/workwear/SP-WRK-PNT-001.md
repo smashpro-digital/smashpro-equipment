@@ -7,7 +7,7 @@
 | Part ID | SP-WRK-PNT-001 |
 | Part name | Technician Cargo Pants · Spring/Summer 2027 |
 | Product family | WRK (Workwear) · type PNT |
-| Current revision | C01 concept (2026-12-10) |
+| Current revision | C02 concept (2026-12-10) |
 | Lifecycle status | Concept Development / Supplier Quotation Pending |
 | Builder / integrator | Prototype supplier of SP-PROC-WW-27-001 (identity held in Digital HQ) |
 | Product purpose | Black cargo work pants for bending, kneeling and equipment operation |
@@ -20,7 +20,7 @@
 | Materials | To verify — lightweight, durable, warm-weather (requirement) |
 | Dimensions and sizes | To verify — waist and inseam grading pending supplier |
 | Safety notes | No compliance is claimed |
-| BOM / drawing status | Concept drawings C01 (private); no BOM |
+| BOM / drawing status | Concept drawings C02 (private); no BOM |
 | QC / test requirements | Bending, kneeling and machine-operation fit; belt-loop strength — on prototype |
 | Prototype / serial records | None |
 
@@ -33,3 +33,4 @@
 | Rev | Date | Change |
 | --- | --- | --- |
 | C01 | 2026-12-10 | Concept created for owner review |
+| C02 | 2026-12-10 | Owner branding direction applied; Founders Edition pairing added |
