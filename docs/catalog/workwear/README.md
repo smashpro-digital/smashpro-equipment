@@ -9,6 +9,15 @@ Identifier structure: `SP-[CATEGORY]-[PRODUCT TYPE]-[SEQUENCE]`, matching attach
 | **SP-WRK-VST-001** | Founders Edition (featured) | Founder-exclusive · one unit planned · not a technician uniform, retail product or fleet ordering option | SP-FieldVest-27 | [Passport record](SP-WRK-VST-001-PASSPORT.md) | `/equipment/workwear/sp-wrk-vst-001/` |
 | **SP-WRK-VST-002** | Technician Standard | Company-issued · standard technician fleet model | SP-ServiceVest-27 | [Passport record](SP-WRK-VST-002-PASSPORT.md) | `/equipment/workwear/sp-wrk-vst-002/` |
 
+### SS27 technician uniform (provisional records, concept)
+
+| Model | Designation | Record | Status |
+| --- | --- | --- | --- |
+| SP-WRK-SHT-001 | Technician Polo | [Provisional record](SP-WRK-SHT-001.md) | Concept Development / Supplier Quotation Pending |
+| SP-WRK-PNT-001 | Technician Cargo Pants | [Provisional record](SP-WRK-PNT-001.md) | Concept Development / Supplier Quotation Pending |
+
+Not ordered products: no Passport, route, landing-page card, QR or public page. Candidate additions to `SP-PROC-WW-27-001` only; its two ordered lines are unchanged. Data: `workwearConceptRecords` in `src/data/workwear.ts`. Concept drawings and the supplier-facing package are private (Drive / Creative Cloud).
+
 - Collection landing page: `/equipment/workwear/` (heading *SmashPro Workwear*, collection *Connected Workwear*), with the shared manufacturing journey presented once at `#manufacturing-journey`. Navigation: one link, **Workwear**, after Attachments.
 - Publication hold: the routes, navigation link, landing page and media exist only on `npm run dev`. Every `vite build` compiles them out, and both the build hook and `npm run validate:passports` fail if a held identifier or the `/workwear/` route reaches `dist/`.
 - Shared procurement: [SP-PROC-WW-27-001 reference](SP-PROC-WW-27-001-PROCUREMENT-REFERENCE.md); authoritative in Digital HQ.

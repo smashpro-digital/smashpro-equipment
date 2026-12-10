@@ -125,6 +125,8 @@ This follows the attachment Passport identifiers (for example `SP-ATT-FRK-001` P
 
 | Category | Product type | Meaning | Identifiers | Approved |
 | --- | --- | --- | --- | --- |
+| WRK | SHT | Workwear · shirt / polo | SP-WRK-SHT-001 Technician Polo (concept, provisional record) | Owner, 2026-12-10 (identifier assigned; product in concept) |
+| WRK | PNT | Workwear · pants | SP-WRK-PNT-001 Technician Cargo Pants (concept, provisional record) | Owner, 2026-12-10 (identifier assigned; product in concept) |
 | WRK | VST | Workwear · vest. WRK covers operational workwear and company-issued garments only; general apparel and promotional merchandise are separate | SP-WRK-VST-001 Founders Edition (founder-exclusive); SP-WRK-VST-002 Technician Standard | Owner, 2026-12-10 |
 
 Historical development references `SP-FieldVest-27` and `SP-ServiceVest-27` map to `SP-WRK-VST-001` and `SP-WRK-VST-002` for procurement traceability only. The proposed `WWR` codes were never approved and are retired.
