@@ -155,7 +155,7 @@ test("public state is ordered / design review; no future gate is complete or cla
     assert.ok(!p.records.some(r => ["approved", "in_production", "installed", "verified", "field_validated"].includes(r.evidence_state)), "nothing is approved or verified");
     assert.ok(p.records.filter(r => r.kind === "field_test").every(r => r.test_state === "planned"));
     assert.equal(domain.hasProductionEvidence(p), false);
-    assert.ok(p.build.gates.some(g => g.id === "publication" && /excluded from production builds/.test(g.detail) && /No QR code/.test(g.detail)));
+    assert.ok(p.build.gates.some(g => g.id === "publication" && /not a product launch, a retail listing or a manufacturing release/.test(g.detail) && /QR codes follow only after these routes are deployed and verified/.test(g.detail)));
   }
 });
 
@@ -284,16 +284,20 @@ test("shared procurement: one ID, two linked lines with canonical IDs and aliase
   }
 });
 
-test("release state: held by default; public requires a dated owner approval; rehearsal is never the committed state", () => {
-  assert.deepEqual(rs.workwearRelease, { public: false, stage: "development", approval: null }, "committed state stays held until the owner-approved release commit");
-  assert.deepEqual(rs.resolveWorkwearRelease(rs.workwearRelease, false), { public: false, rehearsal: false });
-  assert.deepEqual(rs.resolveWorkwearRelease(rs.workwearRelease, true), { public: true, rehearsal: true });
+test("release state: owner-approved release committed; public requires a dated owner approval; rehearsal is never the committed state", () => {
+  assert.deepEqual(rs.workwearRelease, { public: true, stage: "development", approval: { approver: "Owner", approvedOn: "2026-12-10", reference: "smashpro-equipment#179 issuecomment-7582709858" } }, "committed state is the owner-approved development-stage release");
+  assert.deepEqual(rs.currentWorkwearRelease(), { public: true, rehearsal: false }, "the approved state is a real release, not a rehearsal");
+  const held = { public: false, stage: "development", approval: null };
+  assert.deepEqual(rs.resolveWorkwearRelease(held, false), { public: false, rehearsal: false });
+  assert.deepEqual(rs.resolveWorkwearRelease(held, true), { public: true, rehearsal: true });
+  assert.deepEqual(rs.resolveWorkwearRelease(rs.workwearRelease, true), { public: true, rehearsal: false }, "rehearsal flag is inert once released");
   assert.throws(() => rs.resolveWorkwearRelease({ public: true, stage: "development", approval: null }, false), /owner approval record/);
   assert.throws(() => rs.resolveWorkwearRelease({ public: true, stage: "development", approval: { approver: "Owner", approvedOn: "soon", reference: "x" } }, false), /owner approval record/);
   assert.deepEqual(rs.resolveWorkwearRelease({ public: true, stage: "development", approval: { approver: "Owner", approvedOn: "2026-12-11", reference: "smashpro-equipment#179" } }, false), { public: true, rehearsal: false });
-  // Held publication gate in the committed state; the released wording never claims a product launch.
-  for (const p of projected) assert.equal(p.build.gates.find(g => g.id === "publication").title, "Owner release approval required");
+  // Released publication gate in the committed state; the wording never claims a product launch.
+  for (const p of projected) assert.equal(p.build.gates.find(g => g.id === "publication").title, "Development-stage record");
   const source = readFileSync("src/data/connectedWorkwear.ts", "utf8");
+  assert.match(source, /Owner release approval required/, "held gate wording kept for rollback");
   assert.match(source, /Development-stage record/);
   assert.match(source, /not a product launch, a retail listing or a manufacturing release/);
   // Deploy wiring: the dispatch input must match the committed state; the rehearsal output is not deployed.

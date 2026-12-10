@@ -7,7 +7,7 @@ PRs:
 - digital-hq PR #416 (private).
 - SPGo #84 (proposal).
 
-**Prepared, not released.** Nothing here merges, deploys, publishes, pays a supplier, authorizes manufacturing or creates a QR code. The release itself needs the owner's written approval and the steps below.
+**Owner approval recorded 2026-12-10** (PR #179 comment 7582709858). `src/workwear/releaseState.ts` is now `public: true` with that approval reference, and the release follows the steps below. The approval does not cover payments, purchase orders, manufacturing, QR codes, the official vector artwork / PRO green, or removing noindex.
 
 ## 1. What is released
 

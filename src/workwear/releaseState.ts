@@ -27,9 +27,13 @@ export type WorkwearReleaseState = {
 };
 
 export const workwearRelease: WorkwearReleaseState = {
-  public: false,
+  public: true,
   stage: "development",
-  approval: null,
+  approval: {
+    approver: "Owner",
+    approvedOn: "2026-12-10",
+    reference: "smashpro-equipment#179 issuecomment-7582709858",
+  },
 };
 
 export type ResolvedWorkwearRelease = {
