@@ -12,6 +12,8 @@ import { createServer } from "vite";
 const server = await createServer({ configFile: false, esbuild: { jsx: "automatic" }, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, hmr: false }, appType: "custom" });
 const ww = await server.ssrLoadModule("/src/data/workwear.ts");
 const cw = await server.ssrLoadModule("/src/data/connectedWorkwear.ts");
+const wp = await server.ssrLoadModule("/src/data/workwearProcurement.ts");
+const rs = await server.ssrLoadModule("/src/workwear/releaseState.ts");
 const { canonicalPassports } = await server.ssrLoadModule("/src/data/passportRecords.ts");
 const domain = await server.ssrLoadModule("/src/domain/passportAutomation.ts");
 const { passportTemplates } = await server.ssrLoadModule("/src/domain/passportTemplates.ts");
@@ -98,8 +100,9 @@ test("navigation: one single-word Workwear link after Attachments, held out of p
   // Rendered without the build-time define (tests, production): no Workwear link.
   assert.doesNotMatch(wrap(React.createElement(SiteHeader)), /Workwear/);
   const vite = readFileSync("vite.config.ts", "utf8");
-  assert.match(vite, /__SP_WORKWEAR_PREVIEW__: JSON\.stringify\(command !== "build"\)/, "preview is on for dev only");
-  assert.match(vite, /const heldWorkwear = \/sp-\(\?:fieldvest-27\|servicevest-27\|wrk-\|wwr-\|proc-ww-\)\|\\\/workwear\\\/\/i;/);
+  assert.match(vite, /__SP_WORKWEAR_PREVIEW__: JSON\.stringify\(command !== "build" \|\| workwearRelease\.public\)/, "dev always; builds only once released");
+  assert.match(vite, /: \/sp-\(\?:fieldvest-27\|servicevest-27\|wrk-\|wwr-\|proc-ww-\)\|\\\/workwear\\\/\/i;/, "held-mode guard unchanged");
+  assert.match(vite, /const alwaysPrivateWorkwear = \/sp-\(\?:wwr-\|proc-ww-\)\/i;/, "retired and private keys blocked even when released");
   assert.doesNotMatch(vite, /sp-fieldvest-27\.html|sp-servicevest-27\.html/);
   assert.match(readFileSync("scripts/check-passport-artifacts.mjs", "utf8"), /wrk-vst-\\d\{3\}/, "the independent artifact check rejects SP-WRK identifiers");
 });
@@ -184,17 +187,25 @@ test("assignment: Founders Edition is founder-exclusive (one unit); Technician S
   for (const html of projected.map(render)) assert.doesNotMatch(html, /limited release|for sale|order now/i);
 });
 
-test("media: owner-selected renders with front and rear views, all labelled concept, none claiming evidence", () => {
+test("media: conceptual presentation with front and rear views, AI lettering removed, all labelled concept, none claiming evidence", () => {
+  // Public artwork carries no retired title, edition badge or AI wordmark; the owner-selected source
+  // renders are kept for traceability under docs/ only, which is never copied into a build.
+  for (const n of ["001", "002"]) {
+    assert.ok(existsSync(`docs/catalog/workwear/source-renders/sp-wrk-vst-${n}-concept-render-owner-selected-2026-12-08.webp`));
+    assert.ok(!existsSync(`images/sp-wrk-vst-${n}-concept-render-owner-selected-2026-12-08.webp`), "AI-lettered source render must not be a public image");
+  }
   for (const p of projected) {
     const media = p.records.filter(r => r.kind === "media");
-    assert.deepEqual(media.map(r => r.title), ["Owner-selected conceptual render", "Front view · conceptual render", "Rear view · conceptual render"]);
+    assert.deepEqual(media.map(r => r.title), ["Conceptual presentation · front and rear", "Front view · conceptual render", "Rear view · conceptual render"]);
+    assert.match(media[0].detail, /AI-generated wordmarks, historical title and edition badge were removed/);
+    assert.match(media[0].detail, /brand patches are shown blank until the official SmashPro vector master is applied/);
     assert.equal(p.asset.hero_media_id, media[0].id);
     for (const m of media) {
       assert.equal(m.media_kind, "concept");
       assert.equal(m.evidence_classification, "conceptual_render");
       assert.match(m.detail, /Not a supplier photo, not a factory proof and not manufactured product/);
       assert.equal(m.productionEvidence || m.factoryEvidence || m.fieldEvidence, false);
-      assert.match(m.url, /^\/equipment\/images\/sp-wrk-vst-00[12]-concept-(render|front-view|rear-view)-owner-selected-2026-12-08\.webp$/);
+      assert.match(m.url, /^\/equipment\/images\/sp-wrk-vst-00[12]-concept-(presentation|front-view|rear-view)-2026-12-10\.webp$/);
       assert.ok(existsSync(m.url.replace("/equipment/", "")), m.url);
       assert.match(m.alt, /Concept only/);
     }
@@ -253,15 +264,46 @@ test("privacy: no vendor identity, money, credit amounts, contacts, order data o
 });
 
 test("shared procurement: one ID, two linked lines with canonical IDs and aliases, no cost split, no bulk commitment", () => {
-  const proc = ww.workwearProcurement;
+  const proc = wp.workwearProcurement;
   assert.deepEqual(cw.workwearProcurement, proc, "one procurement record, re-exported, not redefined");
   assert.doesNotMatch(readFileSync("src/data/connectedWorkwear.ts", "utf8"), /export const workwearProcurement/);
+  assert.equal(proc.status, ww.workwearProcurementStatus);
   assert.equal(proc.id, "SP-PROC-WW-27-001");
   assert.deepEqual(proc.lines.map(l => [l.productId, l.developmentReference]), [["SP-WRK-VST-001", "SP-FieldVest-27"], ["SP-WRK-VST-002", "SP-ServiceVest-27"]]);
   assert.ok(proc.lines.every(l => l.quantity === 1 && !("unitPrice" in l) && !("lineTotal" in l) && !("proposedCatalogId" in l)));
   assert.equal(proc.costAllocation, "not_allocated");
   assert.equal(proc.bulkCommitment, false);
-  for (const p of projected) assert.match(p.records.find(r => r.title === "Shared procurement").value, new RegExp(proc.id));
+  // The join key is private: it never reaches a public projection, the landing page or client code.
+  for (const p of projected) {
+    assert.match(p.records.find(r => r.title === "Shared procurement").value, /private Digital HQ procurement record/);
+    assert.doesNotMatch(JSON.stringify(p), /PROC-WW/i);
+  }
+  assert.doesNotMatch(landing, /PROC-WW/i);
+  for (const file of ["src/pages/WorkwearPage.tsx", "src/data/workwear.ts", "src/components/SiteHeader.tsx", "src/app/App.tsx"]) {
+    assert.doesNotMatch(readFileSync(file, "utf8"), /PROC-WW|workwearProcurement["']|from "\.\/workwearProcurement"|data\/workwearProcurement/, `${file} must not carry the private procurement key`);
+  }
+});
+
+test("release state: held by default; public requires a dated owner approval; rehearsal is never the committed state", () => {
+  assert.deepEqual(rs.workwearRelease, { public: false, stage: "development", approval: null }, "committed state stays held until the owner-approved release commit");
+  assert.deepEqual(rs.resolveWorkwearRelease(rs.workwearRelease, false), { public: false, rehearsal: false });
+  assert.deepEqual(rs.resolveWorkwearRelease(rs.workwearRelease, true), { public: true, rehearsal: true });
+  assert.throws(() => rs.resolveWorkwearRelease({ public: true, stage: "development", approval: null }, false), /owner approval record/);
+  assert.throws(() => rs.resolveWorkwearRelease({ public: true, stage: "development", approval: { approver: "Owner", approvedOn: "soon", reference: "x" } }, false), /owner approval record/);
+  assert.deepEqual(rs.resolveWorkwearRelease({ public: true, stage: "development", approval: { approver: "Owner", approvedOn: "2026-12-11", reference: "smashpro-equipment#179" } }, false), { public: true, rehearsal: false });
+  // Held publication gate in the committed state; the released wording never claims a product launch.
+  for (const p of projected) assert.equal(p.build.gates.find(g => g.id === "publication").title, "Owner release approval required");
+  const source = readFileSync("src/data/connectedWorkwear.ts", "utf8");
+  assert.match(source, /Development-stage record/);
+  assert.match(source, /not a product launch, a retail listing or a manufacturing release/);
+  // Deploy wiring: the dispatch input must match the committed state; the rehearsal output is not deployed.
+  const deploy = readFileSync(".github/workflows/deploy.yml", "utf8");
+  assert.match(deploy, /workwear_release:[\s\S]*?default: false/);
+  assert.match(deploy, /release-source\/scripts\/verify-workwear-release\.mjs "\$\{\{ inputs\.workwear_release \}\}" dist/);
+  assert.match(deploy, /npm run rehearse:workwear/);
+  assert.match(deploy, /local-dir: \.\/dist\//);
+  assert.doesNotMatch(deploy, /dist-workwear-rehearsal/);
+  assert.match(readFileSync(".gitignore", "utf8"), /^dist-workwear-rehearsal\/$/m);
 });
 
 test("relationships: sibling passports link both ways; LiveView is concept-only; camera study does not identify the device", () => {

@@ -12,14 +12,16 @@ import type {
   PassportRecord,
   PassportBuild,
 } from "../domain/passportAutomation";
-import { workwearCategory, workwearModels, workwearProcurement, type WorkwearModel } from "./workwear";
+import { workwearCategory, workwearModels, type WorkwearModel } from "./workwear";
+import { workwearProcurement } from "./workwearProcurement";
+import { currentWorkwearRelease } from "../workwear/releaseState";
 
-export { workwearProcurement } from "./workwear";
+export { workwearProcurement } from "./workwearProcurement";
 
 export const workwearPublicState = "Prototype ordered / design review pending";
 
 const MOCKUP_SOURCE =
-  "Owner-selected AI conceptual render supplied 2026-12-08. Not a supplier photo, not a factory proof and not manufactured product. Logos, colour values, device depictions, product names and badge text shown in the render are not approved production artwork.";
+  "Derived from the owner-selected AI conceptual render supplied 2026-12-08. Its AI-generated wordmarks, historical title and edition badge were removed on 2026-12-10, and the brand patches are shown blank until the official SmashPro vector master is applied. Not a supplier photo, not a factory proof and not manufactured product. Colour values and device depictions in the render are not approved production specifications.";
 
 type Spec = [group: string, title: string, value: string, state: PassportRecord["evidence_state"]];
 
@@ -161,7 +163,7 @@ const sharedSpecs: Spec[] = [
   ["identity", "Fleet ID", "Not a fleet asset · catalog product (Product Catalog Standard §1)", "review_pending"],
   ["identity", "Issued garment IDs", "Model identifier names the design · each issued garment receives its own serial on receipt (Catalog Standard §4.3/§4.4) · none allocated", "requested"],
   ["identity", "Passport ID", "Pending allocation (Digital HQ)", "requested"],
-  ["identity", "Shared procurement", `${workwearProcurement.id} · one of two linked prototype lines`, "review_pending"],
+  ["identity", "Shared procurement", "One private Digital HQ procurement record · one of two linked prototype lines", "review_pending"],
   ["construction", "Materials", "Pending supplier specification", "requested"],
   ["construction", "Country of origin", "Unknown · pending supplier documentation", "requested"],
   ["camera", "Body camera", "Snake Eyes = working name for the Shelleyes S7+ 4G US LTE (SP-LiveView record) · owner confirmation pending · purchased, shipped 2026-12-02, not yet received", "submitted"],
@@ -191,8 +193,15 @@ const sharedGates: PassportBuild["gates"] = [
   { id: "official-artwork", label: "Branding", title: "Official artwork required", detail: "Production uses only official SmashPro vector masters held privately. Renders are not production artwork and do not set colour values. REV01 production files need updating to the SP-WRK-VST identifiers." },
   { id: "model-confirmation", label: "Order", title: "One sample per model pending confirmation", detail: "Both concept references are attached to the prototype order. Written supplier confirmation of one Founders Edition and one Technician Standard sample is pending." },
   { id: "payment", label: "Payment", title: "Order placed; final payment held", detail: "A prototype order was created and an initial payment was submitted on December 9, 2026 (owner-recorded; settlement confirmation pending). Final payment is held until completed-prototype photo and video evidence for both models has been reviewed and the owner approves it through Digital HQ." },
-  { id: "publication", label: "Publication", title: "Owner release approval required", detail: "Workwear routes, navigation and media are excluded from production builds until the owner approves release. No QR code is created before the routes are deployed and verified." },
+  publicationGate(currentWorkwearRelease().public),
 ];
+
+/** Accurate in both states: held for owner review, or published as a development-stage record. */
+function publicationGate(released: boolean): PassportBuild["gates"][number] {
+  return released
+    ? { id: "publication", label: "Publication", title: "Development-stage record", detail: "Published with owner approval as a development-stage record of a prototype in design review. It is not a product launch, a retail listing or a manufacturing release. QR codes follow only after these routes are deployed and verified." }
+    : { id: "publication", label: "Publication", title: "Owner release approval required", detail: "Workwear routes, navigation and media are excluded from production builds until the owner approves release. No QR code is created before the routes are deployed and verified." };
+}
 
 function build(m: Model): CanonicalPassport {
   const a = m.model.id;
@@ -205,11 +214,11 @@ function build(m: Model): CanonicalPassport {
     ...r,
   });
   const hq = { source_ref: `digital-hq:equipment-procurement/${workwearProcurement.id}`, source_visibility: "private" as const };
-  const view = (side: "front" | "rear") => m.model.image.url.replace("concept-render", `concept-${side}-view`);
+  const view = (side: "front" | "rear") => m.model.image.url.replace("concept-presentation", `concept-${side}-view`);
   const records: PassportRecord[] = [
-    rec({ id: `${p}-concept-render`, kind: "media", title: "Owner-selected conceptual render", detail: MOCKUP_SOURCE, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.model.image.url, alt: m.model.image.alt, width: m.model.image.width, height: m.model.image.height, occurred_at: "2026-12-08", evidence_classification: "conceptual_render" }),
-    rec({ id: `${p}-concept-front`, kind: "media", title: "Front view · conceptual render", detail: `Cropped from the owner-selected render. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("front"), alt: `Front view of the ${m.model.designation} vest. Concept only.`, ...m.views.front, occurred_at: "2026-12-08", evidence_classification: "conceptual_render" }),
-    rec({ id: `${p}-concept-rear`, kind: "media", title: "Rear view · conceptual render", detail: `Cropped from the owner-selected render. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("rear"), alt: `Rear view of the ${m.model.designation} vest. Concept only.`, ...m.views.rear, occurred_at: "2026-12-08", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-render`, kind: "media", title: "Conceptual presentation · front and rear", detail: MOCKUP_SOURCE, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.model.image.url, alt: m.model.image.alt, width: m.model.image.width, height: m.model.image.height, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-front`, kind: "media", title: "Front view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("front"), alt: `Front view of the ${m.model.designation} vest. Concept only.`, ...m.views.front, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-rear`, kind: "media", title: "Rear view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("rear"), alt: `Rear view of the ${m.model.designation} vest. Concept only.`, ...m.views.rear, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
     ...(m.supplierReference ? [rec({ id: `${p}-supplier-reference`, kind: "document", document_kind: "supplier_reference", title: m.supplierReference.title, detail: m.supplierReference.detail, evidence_state: "requested", source_type: "supplier", ...hq })] : []),
     rec({ id: `${p}-spec-identifier`, kind: "specification", group_id: "identity", group_label: groupLabels.identity, title: "Official product identifier", value: `${a} · owner-approved 2026-12-10`, detail: "The model identifier names the product design. Issued garments receive their own serials.", evidence_state: "review_pending", source_type: "smashpro" }),
     rec({ id: `${p}-spec-history-id`, kind: "specification", group_id: "identity", group_label: groupLabels.identity, title: "Historical development reference", value: `${m.model.developmentReference} · retained for procurement traceability only · not a public product identifier`, detail: "The proposed WWR catalog codes are retired.", evidence_state: "superseded", source_type: "smashpro" }),
@@ -240,8 +249,8 @@ function build(m: Model): CanonicalPassport {
     rec({ id: `${p}-doc-artwork`, kind: "document", document_kind: "artwork_approval", title: "Official artwork approval", detail: "REV01 production artwork prepared from the equipment master; identifier update and owner approval pending. Production files stay in the private brand archive.", evidence_state: "requested", source_type: "smashpro" }),
     rec({ id: `${p}-doc-spec`, kind: "document", document_kind: "size_material_spec", title: "Size and material specification", detail: "Pending supplier specification.", evidence_state: "requested", source_type: "supplier" }),
     rec({ id: `${p}-doc-proof`, kind: "document", document_kind: "factory_proof", title: "Factory design proof", detail: "Not yet received.", evidence_state: "requested", source_type: "factory" }),
-    rec({ id: `${p}-rel-journey`, kind: "relationship", title: "Shared manufacturing journey", detail: `Common procurement and manufacturing milestones for both Workwear prototype samples (${workwearProcurement.id}). Model-specific milestones are on this Passport.`, url: `/equipment${workwearCategory.landingPath}#manufacturing-journey`, evidence_state: "review_pending", source_type: "smashpro" }),
-    rec({ id: `${p}-rel-sibling`, kind: "relationship", title: `${m.sibling.name} Passport`, detail: `Linked prototype line in shared procurement ${workwearProcurement.id}.`, url: `/equipment${m.sibling.publicPath}`, evidence_state: "review_pending", source_type: "smashpro", target_id: m.sibling.id }),
+    rec({ id: `${p}-rel-journey`, kind: "relationship", title: "Shared manufacturing journey", detail: "Common procurement and manufacturing milestones for both Workwear prototype samples. Model-specific milestones are on this Passport.", url: `/equipment${workwearCategory.landingPath}#manufacturing-journey`, evidence_state: "review_pending", source_type: "smashpro" }),
+    rec({ id: `${p}-rel-sibling`, kind: "relationship", title: `${m.sibling.name} Passport`, detail: "Linked prototype line in the same shared procurement.", url: `/equipment${m.sibling.publicPath}`, evidence_state: "review_pending", source_type: "smashpro", target_id: m.sibling.id }),
     rec({ id: `${p}-rel-liveview`, kind: "relationship", group_id: "fieldTests", title: "SP-LiveView relationship", detail: "Concept only. The camera mount is intended for the LiveView technician POV concept. No device pairing, streaming or LiveView availability is claimed.", evidence_state: "concept", source_type: "smashpro" }),
     rec({ id: `${p}-rel-camera-study`, kind: "relationship", title: "Related field study: Shelleyes S7+ camera evaluation", detail: "Published pre-acquisition evaluation of the camera that SP-LiveView calls Snake Eyes. Owner confirmation of the name mapping is pending.", url: "/equipment/shelleyes-s7p-evaluation.html", evidence_state: "submitted", source_type: "smashpro" }),
   ];
@@ -276,10 +285,10 @@ function build(m: Model): CanonicalPassport {
         identity: { eyebrow: "Identity", title: m.model.name, description: `Official product identifier ${a} in the Workwear (WRK) category, vest (VST) product type. A catalog product, not a fleet asset. Digital HQ allocates the permanent Passport ID; each issued garment gets its own serial on receipt.` },
         configuration: { eyebrow: "Design direction", title: "Owner-selected direction, not factory approved", description: "Each item stays under review until supplier reconfirmation, official artwork and a factory proof exist." },
         partners: { eyebrow: "Supplier", title: "Prototype supplier", description: "Supplier identity and commercial terms are held privately in Digital HQ." },
-        journey: { eyebrow: "Manufacturing journey", title: "Two samples, one shared procurement", description: `Both Workwear models are linked prototype lines in ${workwearProcurement.id}. Package costs are not divided between the models. The shared journey is presented once on the Workwear collection page.` },
+        journey: { eyebrow: "Manufacturing journey", title: "Two samples, one shared procurement", description: `Both Workwear models are linked prototype lines in one shared procurement. Package costs are not divided between the models. The shared journey is presented once on the Workwear collection page.` },
         specifications: { eyebrow: "Specifications", title: "Construction, mounting, devices and care", description: "Pending values are listed as pending rather than estimated." },
         fieldTests: { eyebrow: "Fitment and field evaluation", title: "Planned after receipt", description: "Every check is planned. None has been performed." },
-        media: { eyebrow: "Media", title: "Concept renders, then evidence", description: "Only owner-selected conceptual renders exist, including front and rear views. Supplier references, proofs, production, QC and receiving media will be added and labelled when they exist." },
+        media: { eyebrow: "Media", title: "Concept renders, then evidence", description: "Only conceptual presentations derived from the owner-selected renders exist, front and rear, with brand patches shown blank. Supplier references, proofs, production, QC and receiving media will be added and labelled when they exist." },
         documents: { eyebrow: "Documents", title: "Pending records", description: "No document is published yet." },
         history: { eyebrow: "Development history", title: "Dated events", description: "Events are recorded as reported. Private correspondence stays in Digital HQ." },
       },
@@ -291,7 +300,7 @@ function build(m: Model): CanonicalPassport {
         "Not cleared for operational use. Body camera streaming and radio integration are not operational.",
         "Concept renders are not supplier photographs, factory proofs or manufactured product.",
       ],
-      hero_caption: "Owner-selected conceptual render · not manufactured product",
+      hero_caption: "Conceptual presentation · brand patches blank · not manufactured product",
       hero_eyebrow: `SmashPro Workwear · ${m.model.designation}`,
     },
     records,

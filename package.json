@@ -14,7 +14,9 @@
     "test:shipment:browser": "playwright test --config playwright.shipment.config.ts",
     "test:attachments:browser": "playwright test --config playwright.attachments.config.ts",
     "check:format": "git diff --check",
-    "validate:passports": "node scripts/check-passport-artifacts.mjs"
+    "validate:passports": "node scripts/check-passport-artifacts.mjs",
+    "rehearse:workwear": "node scripts/rehearse-workwear-release.mjs",
+    "verify:workwear:live": "node scripts/verify-workwear-live.mjs"
   },
   "dependencies": {
     "@types/qrcode": "^1.5.6",

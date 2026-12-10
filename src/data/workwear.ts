@@ -51,13 +51,13 @@ export type WorkwearModel = {
   colourway: string;
   capabilities: string[];
   image: { url: string; width: number; height: number; alt: string };
-  /** Front-view crop of the same owner-selected render, used on the collection page (no render text). */
+  /** Front-view crop of the conceptual presentation, used on the collection page (no render text, brand patches blank). */
   frontView: { url: string; width: number; height: number; alt: string };
   /** Relative to the /equipment deployment base. */
   publicPath: string;
 };
 
-const conceptAlt = "Concept only. Not a supplier photo, factory proof or manufactured product.";
+const conceptAlt = "Concept only. Brand patches shown blank. Not a supplier photo, factory proof or manufactured product.";
 
 export const workwearModels: WorkwearModel[] = [
   {
@@ -79,13 +79,13 @@ export const workwearModels: WorkwearModel[] = [
     colourway: "Purple primary · machine-green accents · black MOLLE · reflective silver",
     capabilities: ["Body camera mount", "Radio + shoulder mic", "Front and rear MOLLE", "Three front utility pouches", "Rear zippered pouch"],
     image: {
-      url: "/equipment/images/sp-wrk-vst-001-concept-render-owner-selected-2026-12-08.webp",
-      width: 1536,
-      height: 1024,
-      alt: `Owner-selected conceptual render of the purple and machine-green Founders Edition MOLLE vest, front, rear and side views. ${conceptAlt}`,
+      url: "/equipment/images/sp-wrk-vst-001-concept-presentation-2026-12-10.webp",
+      width: 1400,
+      height: 900,
+      alt: `Conceptual presentation of the purple and machine-green Founders Edition MOLLE vest, front and rear views. ${conceptAlt}`,
     },
     frontView: {
-      url: "/equipment/images/sp-wrk-vst-001-concept-front-view-owner-selected-2026-12-08.webp",
+      url: "/equipment/images/sp-wrk-vst-001-concept-front-view-2026-12-10.webp",
       width: 360,
       height: 515,
       alt: `Front view of the purple and machine-green Founders Edition MOLLE vest. ${conceptAlt}`,
@@ -110,13 +110,13 @@ export const workwearModels: WorkwearModel[] = [
     colourway: "Fluorescent yellow-green primary · purple accents · black edging · reflective silver",
     capabilities: ["Technician ID window", "Body camera mount", "Radio + shoulder mic", "Front and side pockets", "Rear MOLLE panel"],
     image: {
-      url: "/equipment/images/sp-wrk-vst-002-concept-render-owner-selected-2026-12-08.webp",
-      width: 1254,
-      height: 1254,
-      alt: `Owner-selected conceptual render of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAlt}`,
+      url: "/equipment/images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp",
+      width: 1400,
+      height: 900,
+      alt: `Conceptual presentation of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAlt}`,
     },
     frontView: {
-      url: "/equipment/images/sp-wrk-vst-002-concept-front-view-owner-selected-2026-12-08.webp",
+      url: "/equipment/images/sp-wrk-vst-002-concept-front-view-2026-12-10.webp",
       width: 470,
       height: 590,
       alt: `Front view of the fluorescent yellow-green and purple Technician Standard vest. ${conceptAlt}`,
@@ -134,19 +134,10 @@ export const workwearCollection = {
   models: workwearModels,
 } as const;
 
-/** Shared procurement join key. Digital HQ owns the record and every commercial term. */
-export const workwearProcurement = {
-  id: "SP-PROC-WW-27-001",
-  status: "Prototype ordered / design review pending",
-  authority: "Digital HQ (private procurement record)",
-  lines: [
-    { line: 1, productId: "SP-WRK-VST-001", developmentReference: "SP-FieldVest-27", description: "Founders Edition prototype sample", quantity: 1 },
-    { line: 2, productId: "SP-WRK-VST-002", developmentReference: "SP-ServiceVest-27", description: "Technician Standard prototype sample", quantity: 1 },
-  ],
-  /** Package cost is quoted as a combined package. Do not divide it evenly. */
-  costAllocation: "not_allocated",
-  bulkCommitment: false,
-} as const;
+/** Public procurement status for both prototype samples. The procurement record itself,
+ * its join key and every commercial term stay in Digital HQ (see workwearProcurement.ts,
+ * which is build- and test-side only and never imported by client code). */
+export const workwearProcurementStatus = "Prototype ordered / design review pending";
 
 export type JourneyStatus = "completed" | "in_progress" | "pending";
 
@@ -160,7 +151,7 @@ export type WorkwearJourneyMilestone = {
 
 /**
  * Shared factory-to-field journey for both prototype samples, reconciled against the
- * private Digital HQ record SP-PROC-WW-27-001 at head 7f931f6 (2026-12-09).
+ * private Digital HQ procurement record at head 7f931f6 (2026-12-09).
  * "Completed" here means owner-recorded; originals are held privately in Digital HQ.
  */
 export const workwearJourney: WorkwearJourneyMilestone[] = [

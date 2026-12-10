@@ -8,7 +8,7 @@ import {
   workwearEcosystem,
   workwearJourney,
   workwearModels,
-  workwearProcurement,
+  workwearProcurementStatus,
   type JourneyStatus,
   type WorkwearModel,
 } from "../data/workwear";
@@ -42,7 +42,7 @@ export default function WorkwearPage() {
           <h1 id="workwear-title">{workwearCollection.heading}</h1>
           <p className="workwear-hero__lede">{workwearCollection.summary}</p>
           <p className="workwear-hero__notice" role="note">
-            <strong>Prototype development.</strong> Both models are in design review. Images are owner-selected conceptual renders, not supplier photographs or manufactured product.
+            <strong>Prototype development.</strong> Both models are in design review. Images are conceptual presentations derived from owner-selected renders, with brand patches shown blank until the official vector master is applied. They are not supplier photographs or manufactured product.
           </p>
         </div>
       </section>
@@ -66,7 +66,7 @@ export default function WorkwearPage() {
             </div>
             <div className="attachment-feature__body">
               <div className="attachment-feature__topline">
-                <span className="attachment-status attachment-status--ordered">{workwearProcurement.status}</span>
+                <span className="attachment-status attachment-status--ordered">{workwearProcurementStatus}</span>
                 <span>Featured model</span>
               </div>
               <p className="attachment-feature__kicker">{featured.id}</p>
@@ -128,7 +128,7 @@ export default function WorkwearPage() {
             <h2 id="workwear-journey-title">Factory to field, documented once.</h2>
           </div>
           <p>
-            Both prototype samples share one procurement ({workwearProcurement.id}). Each Passport adds its own model-specific milestones. Completed steps are owner-recorded; commercial details stay private.
+            Both prototype samples share one procurement. Each Passport adds its own model-specific milestones. Completed steps are owner-recorded; commercial details stay private.
           </p>
         </div>
         <ol className="workwear-journey__list">

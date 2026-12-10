@@ -28,7 +28,7 @@ This is the owner's design selection, **not** factory approval. The latest revis
 ## Media classification
 | Media | Class |
 | --- | --- |
-| `images/sp-wrk-vst-002-concept-render-owner-selected-2026-12-08.webp` (+ `-concept-front-view-` and `-concept-rear-view-` crops) | **Conceptual render (AI)**, owner-selected. Not a supplier photo, factory proof or manufactured product. Its logos and hex values are not approved artwork. |
+| `images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp` (+ `-concept-front-view-2026-12-10` and `-concept-rear-view-2026-12-10`) | **Conceptual presentation (AI-derived)** made from the owner-selected render. The AI wordmarks, historical title and edition badge were removed (2026-12-10). Brand patches are shown **blank** until the official SmashPro vector master is applied. Not a supplier photo, factory proof or manufactured product. Hex values are not approved colours. The original owner-selected renders are kept for traceability in `source-renders/`, which is never published. |
 | Supplier reference photos | Not provided |
 | Factory proofs, production, QC, receiving | None yet |
 

@@ -10,16 +10,25 @@ import react from "@vitejs/plugin-react";
 import { equipment } from "./src/data/equipment";
 import { mzigoStatusLabel, mzigoStatusDetail } from "./src/data/mzigoPassport";
 import { attachments } from "./src/data/attachments";
+import { workwearCategory, workwearModels } from "./src/data/workwear";
+import { currentWorkwearRelease } from "./src/workwear/releaseState";
 import { passportPublicPlugin } from "./scripts/passport-public-plugin";
 
 validatePassportIdentities(equipment);
 
 const projectDirectory = dirname(fileURLToPath(import.meta.url));
 
-// Owner review only: no opt-in production mode until a separate approved release.
-// Held: canonical SP-WRK model IDs, historical development references, retired WWR
-// proposals, the shared procurement reference and the /workwear/ route.
-const heldWorkwear = /sp-(?:fieldvest-27|servicevest-27|wrk-|wwr-|proc-ww-)|\/workwear\//i;
+// Workwear publication state (src/workwear/releaseState.ts). While held, production
+// builds exclude canonical SP-WRK model IDs, historical development references, retired
+// WWR proposals, the shared procurement reference and the /workwear/ route. Once the
+// owner approves the development-stage release (or in the never-deployed rehearsal
+// build), only the retired WWR proposals and the private procurement key stay blocked.
+const workwearRelease = currentWorkwearRelease();
+const outputDirectoryName = workwearRelease.rehearsal ? "dist-workwear-rehearsal" : "dist";
+const alwaysPrivateWorkwear = /sp-(?:wwr-|proc-ww-)/i;
+const heldWorkwear = workwearRelease.public
+  ? alwaysPrivateWorkwear
+  : /sp-(?:fieldvest-27|servicevest-27|wrk-|wwr-|proc-ww-)|\/workwear\//i;
 const buildPassports = canonicalPassports.filter(p => !heldWorkwear.test(p.asset.id) && !heldWorkwear.test(p.asset.public_path));
 
 const textBuildArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
@@ -66,7 +75,8 @@ function preserveEquipmentMedia(): Plugin {
     },
     closeBundle() {
       if (!isBuild) return;
-      const output = resolve(projectDirectory, "dist/images");
+      const outputRoot = resolve(projectDirectory, outputDirectoryName);
+      const output = resolve(outputRoot, "images");
       mkdirSync(output, { recursive: true });
       cpSync(resolve(projectDirectory, "images"), output, {
         recursive: true,
@@ -85,12 +95,23 @@ function preserveEquipmentMedia(): Plugin {
       // Production is a static Apache host without an SPA catch-all. Emit a
       // physical index for every public attachment passport URL so direct loads,
       // refreshes, QR scans, and crawlers reach React before route matching.
-      const shellIndex = resolve(projectDirectory, "dist/index.html");
+      const shellIndex = resolve(outputRoot, "index.html");
       if (existsSync(shellIndex)) {
         for (const attachment of attachments) {
-          const attachmentRoute = resolve(projectDirectory, "dist/attachments", attachment.slug);
+          const attachmentRoute = resolve(outputRoot, "attachments", attachment.slug);
           mkdirSync(attachmentRoute, { recursive: true });
           cpSync(shellIndex, resolve(attachmentRoute, "index.html"));
+        }
+        // Released Workwear: the collection landing page and one Passport per model.
+        if (workwearRelease.public) {
+          const workwearRoot = resolve(outputRoot, workwearCategory.landingPath.replace(/^\/|\/$/g, ""));
+          mkdirSync(workwearRoot, { recursive: true });
+          cpSync(shellIndex, resolve(workwearRoot, "index.html"));
+          for (const model of workwearModels) {
+            const modelRoute = resolve(outputRoot, model.publicPath.replace(/^\/|\/$/g, ""));
+            mkdirSync(modelRoute, { recursive: true });
+            cpSync(shellIndex, resolve(modelRoute, "index.html"));
+          }
         }
       }
 
@@ -102,9 +123,9 @@ function preserveEquipmentMedia(): Plugin {
           return publicEquipmentIndexRow(item, canonical ? projectPassportPublicRecord(canonical) : undefined);
         }),
       };
-      writeFileSync(resolve(projectDirectory, "dist/equipment-index.json"), `${JSON.stringify(publicIndex, null, 2)}\n`, "utf8");
+      writeFileSync(resolve(outputRoot, "equipment-index.json"), `${JSON.stringify(publicIndex, null, 2)}\n`, "utf8");
       // Check copied public files and their text contents, not just generated chunks and filenames.
-      assertNoHeldWorkwearStaticOutput(resolve(projectDirectory, "dist"));
+      assertNoHeldWorkwearStaticOutput(outputRoot);
       if (heldWorkwear.test(JSON.stringify(publicIndex))) throw Error("Unapproved workwear in public index");
     },
   };
@@ -117,15 +138,15 @@ export default defineConfig(({ mode, command }) => {
   if (upstream && (new URL(upstream).protocol !== "https:" || new URL(upstream).origin !== upstream)) throw Error("Preview upstream must be an HTTPS origin");
   const proxy = upstream ? { "^/api/fleet/shipment/SP-ARDHI-26$": { target: upstream, changeOrigin: true } } : undefined;
   return {
-  // Workwear owner-review hold: the local dev server shows the Workwear navigation,
-  // landing page and passports; every build compiles them out (src/workwear/previewFlag.ts).
-  define: { __SP_WORKWEAR_PREVIEW__: JSON.stringify(command !== "build") },
+  // Workwear: the local dev server always shows the navigation, landing page and
+  // Passports; a build includes them only once released (src/workwear/releaseState.ts).
+  define: { __SP_WORKWEAR_PREVIEW__: JSON.stringify(command !== "build" || workwearRelease.public) },
   server: { proxy },
   preview: { proxy },
   base: "/equipment/",
   plugins: [react(), passportPublicPlugin(command === "build" ? buildPassports : canonicalPassports), preserveEquipmentMedia()],
   build: {
-    outDir: "dist",
+    outDir: outputDirectoryName,
     emptyOutDir: true,
     rollupOptions: {
       input: {
