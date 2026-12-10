@@ -13,7 +13,7 @@
     "src/components/CanonicalPublicDocuments.tsx": "69cfa2d299927bc742cbcb1d7bb97c7472f1e2f156e5b7db1c1841eb503fd334",
     "src/components/PassportHero.tsx": "9eead6913290d9b6ac1137dd8358fa29896ee07af26d05dd6cb2c0d46169f990",
     "src/components/PassportDocumentRecord.tsx": "6dc9eab984e26167873eebd7768d27f9fd09c1053d64288ec5af7ffe0c4bb912",
-    ".github/workflows/deploy.yml": "676f3f3849a7784bdb8cd86235ace1a4a25eb913d3270d863a0d89bdea6ef2b5",
+    ".github/workflows/deploy.yml": "2bdfe13e8dd91ea7278296115922cf24967573e87a3a804d05b19ae7a96b1edb",
     "scripts/validate-mzigo-media.mjs": "3c509d9c00448e325242f36722056d4c02b6059d54dc6d54037af5b5e4651174",
     "src/components/MzigoBuildStory.tsx": "d11f40ffc4597d50d8df0cd623c44b264042e05dc700d9367b9f79ed6c75acc1",
     "src/components/MzigoMediaArchive.tsx": "cf236a0ec12edd82d90a20e421a4fc1f5509046ef4356bd291e4be1541e6afae",

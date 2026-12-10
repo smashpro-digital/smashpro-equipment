@@ -1,6 +1,10 @@
 import { useState } from "react";
+import { workwearPreviewEnabled } from "../workwear/previewFlag";
 const links = [
-  ["SmashPro Home", "https://smashpro.app/"], ["Equipment", "/equipment/#fleet"], ["Product Catalog", "/equipment/catalog/"], ["Attachments", "/equipment/#attachments"], ["Rental Process", "/equipment/#rental-process"],
+  ["SmashPro Home", "https://smashpro.app/"], ["Equipment", "/equipment/#fleet"], ["Product Catalog", "/equipment/catalog/"], ["Attachments", "/equipment/#attachments"],
+  // Held for owner release approval: present on the local review server only.
+  ...(workwearPreviewEnabled ? [["Workwear", "/equipment/workwear/"]] : []),
+  ["Rental Process", "/equipment/#rental-process"],
   ["For Contractors", "/equipment/#contractors"], ["Support", "https://smashpro.app/contact"],
 ];
 

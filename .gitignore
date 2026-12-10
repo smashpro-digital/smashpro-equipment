@@ -5,6 +5,7 @@ Thumbs.db
 !.env.example
 node_modules/
 dist/
+dist-workwear-rehearsal/
 tmp/
 *.log
 *.tmp

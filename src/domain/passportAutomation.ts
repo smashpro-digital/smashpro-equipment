@@ -1,6 +1,6 @@
 /** Transport-neutral contracts. These records are not a second equipment registry:
  * asset IDs refer to the existing fleet identity and may later come from HQ. */
-export type PassportBuildType = "factory_import" | "partner_build" | "dealer_stock";
+export type PassportBuildType = "factory_import" | "partner_build" | "dealer_stock" | "prototype_sample";
 export type EvidenceState =
   | "concept"
   | "requested"
@@ -61,6 +61,9 @@ export type DocumentKind =
   | "operator_manual"
   | "custom_build_spec"
   | "factory_proof"
+  | "artwork_approval"
+  | "size_material_spec"
+  | "supplier_reference"
   | "electrical_diagram"
   | "shipping_document"
   | "commissioning_checklist"
@@ -155,6 +158,8 @@ export interface PassportBuild {
   restrictions: string[];
   hero_caption: string;
   hero_eyebrow: string;
+  /** Optional parent collection (e.g. Workwear) for breadcrumbs; path is relative to /equipment. */
+  collection?: { label: string; path: string };
 }
 export interface CanonicalPassport {
   asset: PassportAsset;
@@ -281,6 +286,7 @@ export function projectPassportPublicRecord(
       restrictions: b.restrictions.map(String),
       hero_caption: b.hero_caption,
       hero_eyebrow: b.hero_eyebrow,
+      ...(b.collection ? { collection: { label: b.collection.label, path: b.collection.path } } : {}),
     },
     records: records
       .sort((a, b) => a.sort_order - b.sort_order)

@@ -9,6 +9,7 @@ import type {
 import { lifecycleStageStatus } from "../domain/passportAutomation";
 import { passportTemplates } from "../domain/passportTemplates";
 import { PageFrame } from "./PageFrame";
+import { PageMetadata } from "./PageMetadata";
 import { PassportHero } from "./PassportHero";
 import { PassportEvidenceRecord } from "./PassportEvidenceRecord";
 import { PassportDocumentRecord } from "./PassportDocumentRecord";
@@ -94,7 +95,9 @@ function Identity({ passport: p }: Props) {
     );
   return (
     <dl className="liftmate-identity">
-      <div className="liftmate-identity__oem">
+      <div
+        className={`liftmate-identity__oem${oem?.url ? "" : " is-text-only"}`}
+      >
         {oem?.url && (
           <span className="liftmate-identity__thumbnail">
             <img
@@ -499,6 +502,14 @@ export function EquipmentPassport({ passport: p }: Props) {
   return (
     <PageFrame>
       <SeoSchema item={documentItem(p)} />
+      {a.build_type === "prototype_sample" && (
+        <PageMetadata
+          title={`${a.name} | SmashPro Product Passport (draft)`}
+          description={`${a.status_label}. ${a.overview}`}
+          canonical={`https://smashpro.app/equipment${a.public_path}`}
+          noindex
+        />
+      )}
       <div
         className="liftmate-passport"
         data-passport-renderer="generic"
@@ -507,6 +518,12 @@ export function EquipmentPassport({ passport: p }: Props) {
         <nav className="shell breadcrumbs" aria-label="Breadcrumb">
           <Link to="/">Equipment</Link>
           <span>/</span>
+          {p.build.collection && (
+            <>
+              <Link to={p.build.collection.path}>{p.build.collection.label}</Link>
+              <span>/</span>
+            </>
+          )}
           <span aria-current="page">Passport {a.fleet_id}</span>
         </nav>
         {hero?.url && (

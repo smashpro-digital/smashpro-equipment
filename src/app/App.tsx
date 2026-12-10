@@ -13,6 +13,13 @@ import { PowerControlModulePage } from "../pages/PowerControlModulePage";
 import { CatalogPage } from "../pages/CatalogPage";
 import { Mzigo27eCatalogPage } from "../pages/Mzigo27eCatalogPage";
 import { AttachmentPassportPage } from "../pages/AttachmentPassportPage";
+import { lazy, Suspense } from "react";
+import { workwearPreviewEnabled } from "../workwear/previewFlag";
+
+// Owner-review hold: the Workwear landing page is code-split and only referenced
+// when the preview flag is on, so production builds never include it.
+const WorkwearPage = workwearPreviewEnabled ? lazy(() => import("../pages/WorkwearPage")) : null;
+const workwearLanding = WorkwearPage ? () => <Suspense fallback={null}><WorkwearPage /></Suspense> : null;
 
 export function App() {
   return (
@@ -36,6 +43,8 @@ export function App() {
       <Route exact path="/catalog/sp-mzigo-27e/" component={Mzigo27eCatalogPage} />
       <Route exact path="/attachments/:slug" render={({ match }) => <AttachmentPassportPage slug={match.params.slug} />} />
       <Route exact path="/attachments/:slug/" render={({ match }) => <AttachmentPassportPage slug={match.params.slug} />} />
+      {workwearLanding && <Route exact path="/workwear" render={workwearLanding} />}
+      {workwearLanding && <Route exact path="/workwear/" render={workwearLanding} />}
       <Route component={NotFoundPage} />
     </Switch>
   );

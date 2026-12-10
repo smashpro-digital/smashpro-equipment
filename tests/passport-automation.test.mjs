@@ -18,8 +18,8 @@ const project=domain.projectPassportPublicRecord;
 const render=p=>renderToStaticMarkup(React.createElement(MemoryRouter,null,React.createElement(components.EquipmentPassport,{passport:p})));
 const lift=data.canonicalPassports.find(p=>p.asset.id==='SP-LIFTMATE-27');
 
-test('build type resolves three real templates and orders a shared section registry',()=>{
-  assert.deepEqual(Object.keys(templates.passportTemplates).sort(),['dealer_stock','factory_import','partner_build']);
+test('build type resolves four real templates and orders a shared section registry',()=>{
+  assert.deepEqual(Object.keys(templates.passportTemplates).sort(),['dealer_stock','factory_import','partner_build','prototype_sample']);
   for(const p of data.canonicalPassports){assert.equal(templates.passportTemplates[p.asset.build_type].type,p.asset.build_type);for(const s of templates.passportTemplates[p.asset.build_type].sections)assert.equal(typeof components.passportSections[s.key],'function');}
   assert.deepEqual(templates.passportTemplates.partner_build.lifecycleStages.map(s=>s.id),['concept','configuration','partner_proof','build_authorization','production','factory_qc','packing','shipping','arrival','commissioning','field_validation','long_term_use']);
 });
@@ -207,8 +207,8 @@ test('MZIGO build complete plus paid final payment and packing never imply shipm
   assert.equal(domain.lifecycleStageStatus(project(c),'commissioned'),'pending');
 });
 
-test('four-passport contract matrix preserves identity, state, supported sections and public privacy',()=>{
-  assert.deepEqual(data.canonicalPassports.map(p=>p.asset.id).sort(),['SP-ARDHI-26','SP-BEBA-DP-HD-26','SP-LIFTMATE-27','SP-MZIGO-26E']);
+test('six-passport contract matrix preserves identity, state, supported sections and public privacy',()=>{
+  assert.deepEqual(data.canonicalPassports.map(p=>p.asset.id).sort(),['SP-ARDHI-26','SP-BEBA-DP-HD-26','SP-LIFTMATE-27','SP-MZIGO-26E','SP-WRK-VST-001','SP-WRK-VST-002']);
   for(const source of data.canonicalPassports){
     const c=structuredClone(source);c.procurement={internal_notes:'MATRIX_PRIVATE_CANARY'};
     c.records.push({...c.records[0],id:'matrix-private',visibility:'private',detail:'MATRIX_PRIVATE_CANARY'});

@@ -115,6 +115,20 @@ Initial family:
 
 New family codes should be added here before first use to prevent collisions and naming drift.
 
+### 5.1 Category and product-type identifiers
+
+Some product lines are grouped by an operational category with product types inside it. They use:
+
+`SP-[CATEGORY]-[PRODUCT TYPE]-[SEQUENCE]`
+
+This follows the attachment Passport identifiers (for example `SP-ATT-FRK-001` Pallet Forks and `SP-ATT-GRP-001` Root Grapple). The identifier names the product design. Individually issued units still receive their own serial under §4.3 and §4.4, for example `SP-WRK-VST-002-A-P001` for a first prototype garment. No serial is allocated before a unit is received.
+
+| Category | Product type | Meaning | Identifiers | Approved |
+| --- | --- | --- | --- | --- |
+| WRK | VST | Workwear · vest. WRK covers operational workwear and company-issued garments only; general apparel and promotional merchandise are separate | SP-WRK-VST-001 Founders Edition (founder-exclusive); SP-WRK-VST-002 Technician Standard | Owner, 2026-12-10 |
+
+Historical development references `SP-FieldVest-27` and `SP-ServiceVest-27` map to `SP-WRK-VST-001` and `SP-WRK-VST-002` for procurement traceability only. The proposed `WWR` codes were never approved and are retired.
+
 ## 6. Required catalog record
 
 Every catalog item must have a primary Markdown record containing, at minimum:
