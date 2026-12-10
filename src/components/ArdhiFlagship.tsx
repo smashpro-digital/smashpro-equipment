@@ -9,13 +9,13 @@ export function ArdhiMissionDashboard() {
   const fields = [
     ['Current Mission', 'Commissioning completion & field work'], ['Current Lifecycle', 'Inspection passed / commissioning approved'],
     ['Current Chapter', 'Commissioning sign-offs'], ['Service Hours', '~5 reported · meter not verified'],
-    ['Fleet Status', 'Approved for commissioning · grapple hold separate'], ['Next Event', 'Commissioning completion sign-offs'],
+    ['Fleet Status', 'Approved for commissioning · grapple commissioned Dec 9'], ['Next Event', 'Commissioning completion sign-offs'],
     ['Current Evidence', 'Owner report November 16 / media review pending'], ['Current Location', 'Delivery complete / location withheld'],
   ];
   return <section className="shell flagship-dashboard" id="mission-dashboard" aria-labelledby="mission-dashboard-title">
     <header><div><p className="eyebrow">Fleet Asset 001 / Mission Control</p><h2 id="mission-dashboard-title">SP-ARDHI-26</h2></div><p><span className="flagship-status-dot" aria-hidden="true" /> {ardhiDelivery.status}</p></header>
     <dl>{fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <footer><span>Delivered October 26; field evaluation reported October 31; inspection passed and commissioning approved November 16 (owner-reported); grapple mechanical-locking hold remains separate</span><a href="#inspections">View current chapter ↗</a></footer>
+    <footer><span>Delivered October 26; field evaluation reported October 31; inspection passed and commissioning approved November 16 (owner-reported); 42-inch grapple fully commissioned and fitment verified December 9 (owner confirmation)</span><a href="#inspections">View current chapter ↗</a></footer>
   </section>;
 }
 

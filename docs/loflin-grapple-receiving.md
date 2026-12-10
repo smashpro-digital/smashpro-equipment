@@ -2,6 +2,12 @@
 
 The existing `SP-ATT-GRP-001` passport / `SP-GRP-ARDHI-01` asset represents serial **2459685**, model **SMPRMINIRG**, manufactured **October 22, 2026**, physically received **November 11, 2026**. No second attachment record is created.
 
+## Current state — December 9, 2026 (supersedes the readiness statements below)
+
+**Fully Commissioned · Fitment Verified.** Owner confirmation recorded December 9, 2026: final grinding and cutting are complete, proper fitment on SP-ARDHI-26 is verified, and the grapple is fully commissioned. Remaining finish task: **Apply Rust-Oleum to the reworked steel.** The physical completion date is not independently established. Passport status is `active`, verified host `SP-ARDHI-26`. See the [December 9 commissioning record](fleet/SP-ATT-GRP-001-COMMISSIONING-20261209.md), which also covers the photo blocker and the database discrepancy.
+
+The sections below are the November 11 receiving record and are kept as history. Their "commissioning pending", "planned host" and "Field Test 001 planned" statements are superseded. November 28 grapple use is documented in the [field study](https://smashpro.app/ardhi-grapple-fence-removal-field-study/).
+
 ## Public truth and readiness
 
 - Passport: **Received · Identification Verified · Commissioning Pending**.

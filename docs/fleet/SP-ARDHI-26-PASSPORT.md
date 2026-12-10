@@ -13,9 +13,13 @@
 
 **Owner-reported fleet milestone:** SP-ARDHI-26 passed inspection and is approved for commissioning. General-purpose bucket and pallet forks have been tested. This is authorization/readiness to commission, not an independently verified declaration that all commissioning steps have been completed or that the machine is released for customer service.
 
-**Attachment status:** The 42-inch grapple (SP-ATT-GRP-042) has verified hydraulic connection and jaw operation, but its quick-attach locking pins cannot engage due to an obstruction. Grapple mechanical fitment and operational release remain **on hold**. The issue is being addressed in its separate attachment workstream; do not use the grapple for work until both locking pins fully engage and fitment is approved.
+**Attachment status (historical, superseded December 9, 2026):** The 42-inch grapple (SP-ATT-GRP-001; previously mis-cited here as SP-ATT-GRP-042) has verified hydraulic connection and jaw operation, but its quick-attach locking pins cannot engage due to an obstruction. Grapple mechanical fitment and operational release remain **on hold**. The issue is being addressed in its separate attachment workstream; do not use the grapple for work until both locking pins fully engage and fitment is approved.
 
-**Ecosystem presentation rule:** Show ARDHI as *Inspection Passed / Commissioning Approved*, bucket and pallet forks as *Tested*, and grapple as *Hydraulic Function Verified / Mechanical Locking Hold*. Do not conflate attachment fitment with base-machine readiness. Do not automatically enable customer booking, rental, or operational authorization from this documentation update. Preserve prior historical events.
+**Ecosystem presentation rule:** Show ARDHI as *Inspection Passed / Commissioning Approved*, bucket and pallet forks as *Tested*, and grapple as *Fully Commissioned · Fitment Verified* (updated December 9, 2026; previously *Hydraulic Function Verified / Mechanical Locking Hold*). Do not conflate attachment fitment with base-machine readiness. Do not automatically enable customer booking, rental, or operational authorization from this documentation update. Preserve prior historical events.
+
+## Grapple commissioning update — December 9, 2026
+
+**Owner confirmation recorded December 9, 2026:** final grinding and cutting are complete, proper fitment of the 42-inch Loflin grapple (SP-ATT-GRP-001) on SP-ARDHI-26 is verified, and the grapple is fully commissioned. Remaining finish task: **Apply Rust-Oleum to the reworked steel.** This supersedes the November 16 mechanical locking hold above, which stays as history. It is an attachment status only: ARDHI's own machine readiness is unchanged, and no customer booking or rental activation follows from it. See [SP-ATT-GRP-001 commissioning record](SP-ATT-GRP-001-COMMISSIONING-20261209.md).
 
 ## Track repair update — November 17, 2026
 
@@ -230,14 +234,14 @@ Custom SmashPro Branded Forks
 
 | Attachment | Status |
 |------------|--------|
-| Loflin 42 in Mini Root Grapple | Ordered / Building — $297 deposit paid; $2,000 balance |
+| Loflin 42 in Mini Root Grapple | Fully commissioned · fitment verified (owner confirmation December 9, 2026) — no longer a future attachment; originally ordered with $297 deposit |
 | Landscape Rake | Planned |
 | Brush Cutter | Planned |
 | Trencher | Future |
 | Auger | Future |
 | Stump Grinder | Future |
 
-The ordered grapple remains a roadmap capability, not a current customer-service promise. It must be received, fitted, hydraulically tested, commissioned, and explicitly released before customer use.
+*(Historical, September 2026:)* The ordered grapple remains a roadmap capability, not a current customer-service promise. It must be received, fitted, hydraulically tested, commissioned, and explicitly released before customer use. *(December 9, 2026: received, fitted and commissioned per owner confirmation; customer-service release is a separate decision.)*
 
 ---
 

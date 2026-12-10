@@ -3,7 +3,7 @@
   "asOf": "2026-11-16",
   "source": "Operator report; supporting media pending where indicated",
   "status": "Inspection passed / Commissioning approved",
-  "summary": "SP-ARDHI-26 passed inspection and was approved for commissioning on November 16, 2026 (owner-reported). The general-purpose bucket and pallet forks are tested, and the November 8 thrown track has been reinstalled with the repair reported complete. Commissioning completion sign-offs continue per the public checklist; the 42-inch grapple remains on a separate mechanical-locking hold.",
+  "summary": "SP-ARDHI-26 passed inspection and was approved for commissioning on November 16, 2026 (owner-reported). The general-purpose bucket and pallet forks are tested, and the November 8 thrown track has been reinstalled with the repair reported complete. Commissioning completion sign-offs continue per the public checklist. Separately, the 42-inch grapple (SP-ATT-GRP-001) is fully commissioned with fitment verified on SP-ARDHI-26 per owner confirmation recorded December 9, 2026; Rust-Oleum on the reworked steel remains as its final finish task.",
   "readiness": "Approved for commissioning as of November 16, 2026 (owner-reported). Commissioning approval is authorization to commission — not completion of every commissioning procedure and not a release for customer work. Rental availability has not been announced.",
   "milestones": [
     {
@@ -61,6 +61,6 @@
     }
   ],
   "maintenanceSummary": "Inspection passed November 16, 2026 (owner-reported). The November 8 thrown track was reinstalled following supplier guidance and the repair is reported complete; throttle travel was restored November 8; quick-change pin hardware was repaired with independent retention verification pending. Oil-level correction and restart after charging remain operator-reported. Detailed troubleshooting, defect photographs, supplier messages and warranty discussions remain in Digital HQ.",
-  "upgradeSummary": "The six-tooth bucket configuration is owner-reported installed November 7, 2026; field performance testing and independent attachment safety review remain pending. Transport hooks, securing points, mirrors, extinguisher, lighting and recovery accessories remain under evaluation or procurement. The 42-inch grapple was received November 11 with hydraulic connection and jaw operation verified; its quick-attach mechanical locking remains on hold pending obstruction resolution.",
+  "upgradeSummary": "The six-tooth bucket configuration is owner-reported installed November 7, 2026; field performance testing and independent attachment safety review remain pending. Transport hooks, securing points, mirrors, extinguisher, lighting and recovery accessories remain under evaluation or procurement. The 42-inch grapple was received November 11 and hydraulic connection and jaw operation were verified November 16. After final grinding and cutting of the fitment correction, it is fully commissioned with fitment verified on SP-ARDHI-26 (owner confirmation recorded December 9, 2026); applying Rust-Oleum to the reworked steel remains as its final finish task.",
   "mediaSummary": "Delivery, crate-opening photographs and factory startup guidance remain available. Field, charging, lighting and inspection evidence awaits review; factory footage is not presented as field-test proof."
 }
