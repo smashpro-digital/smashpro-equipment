@@ -18,7 +18,7 @@ export const workwearCategory = {
   label: "Workwear",
   scope: "Operational workwear and company-issued garments. General apparel and promotional merchandise are separate.",
   identifierPattern: "SP-[CATEGORY]-[PRODUCT TYPE]-[SEQUENCE]",
-  productTypes: [{ code: "VST", label: "Vest" }],
+  productTypes: [{ code: "VST", label: "Vest" }, { code: "SHT", label: "Shirt / polo" }, { code: "PNT", label: "Pants" }],
   /** Collection landing route, relative to the /equipment deployment base. */
   landingPath: "/workwear/",
 } as const;
@@ -147,6 +147,71 @@ export const workwearProcurement = {
   costAllocation: "not_allocated",
   bulkCommitment: false,
 } as const;
+
+/**
+ * Provisional catalog records: SS27 technician uniform, concept C01 (2026-12-10).
+ * Kept apart from workwearModels on purpose: they are NOT ordered products and get
+ * no Passport, route, landing-page card, QR or public page until the owner approves.
+ * They are candidate additions to SP-PROC-WW-27-001 only; procurement lines are unchanged.
+ * Concept drawings and the supplier-facing package stay private (Drive / Creative Cloud).
+ */
+export type WorkwearConceptRecord = {
+  id: "SP-WRK-SHT-001" | "SP-WRK-PNT-001";
+  productType: "SHT" | "PNT";
+  name: string;
+  season: "Spring/Summer 2027";
+  revision: string;
+  lifecycle: "Concept Development / Supplier Quotation Pending";
+  registeredAsOrdered: false;
+  passportPublished: false;
+  procurementCandidate: { procurementId: typeof workwearProcurement.id; state: "exploring_addition_quotation_pending" };
+  coordinatesWith: string[];
+  recommendedSample: string;
+  designDirection: string[];
+  pending: string[];
+};
+
+const conceptPending = [
+  "Supplier confirmation that the existing pattern can be used",
+  "Fabric composition, weight and finish",
+  "Size range, graded measurement chart and tolerances",
+  "Logo method and size at each location",
+  "Quotation per garment and per customisation",
+  "Owner design sign-off and sample authorization",
+];
+
+export const workwearConceptRecords: WorkwearConceptRecord[] = [
+  {
+    id: "SP-WRK-SHT-001", productType: "SHT", name: "SP-WRK-SHT-001 · Technician Polo", season: "Spring/Summer 2027", revision: "C01 (concept)",
+    lifecycle: "Concept Development / Supplier Quotation Pending", registeredAsOrdered: false, passportPublished: false,
+    procurementCandidate: { procurementId: workwearProcurement.id, state: "exploring_addition_quotation_pending" },
+    coordinatesWith: ["SP-WRK-VST-002", "SP-WRK-PNT-001"],
+    recommendedSample: "Colourway A: fluorescent yellow-green body, black collar and cuffs, purple tipping",
+    designDirection: [
+      "Supplier's existing reflective short-sleeve polo pattern and reflective tape layout retained",
+      "Black collar and sleeve cuffs; subtle purple tipping and top-stitch",
+      "Chest wordmark from the official vector artwork; SmashPro.app rear identification; optional POWER. PRECISION. PURPOSE. badge",
+      "Breathable, lightweight, moisture-wicking fabric; comfortable under SP-WRK-VST-002",
+      "Colourways explored: A fluorescent yellow-green, B black, C machine green",
+    ],
+    pending: conceptPending,
+  },
+  {
+    id: "SP-WRK-PNT-001", productType: "PNT", name: "SP-WRK-PNT-001 · Technician Cargo Pants", season: "Spring/Summer 2027", revision: "C01 (concept)",
+    lifecycle: "Concept Development / Supplier Quotation Pending", registeredAsOrdered: false, passportPublished: false,
+    procurementCandidate: { procurementId: workwearProcurement.id, state: "exploring_addition_quotation_pending" },
+    coordinatesWith: ["SP-WRK-SHT-001", "SP-WRK-VST-002", "SP-WRK-VST-001"],
+    recommendedSample: "Standard black configuration without a reflective band",
+    designDirection: [
+      "Supplier's existing black cargo trouser pattern retained (holster, cargo and knee construction)",
+      "Subtle purple bar-tacks and stitching; reinforced belt loops",
+      "Small official wordmark on the wearer's left cargo pocket; no third-party marks",
+      "Lightweight, durable fabric for South Carolina spring and summer",
+      "Optional lower-leg reflective band explored; not in the preferred sample",
+    ],
+    pending: conceptPending,
+  },
+];
 
 export type JourneyStatus = "completed" | "in_progress" | "pending";
 

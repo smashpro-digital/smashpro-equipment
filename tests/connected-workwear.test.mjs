@@ -45,7 +45,7 @@ test("canonical identifiers: SP-[CATEGORY]-[PRODUCT TYPE]-[SEQUENCE], WRK + VST,
   }
   assert.deepEqual(ww.workwearModels.map(m => m.id), ids);
   assert.equal(ww.workwearCategory.code, "WRK");
-  assert.deepEqual(ww.workwearCategory.productTypes.map(t => t.code), ["VST"]);
+  assert.deepEqual(ww.workwearCategory.productTypes.map(t => t.code), ["VST", "SHT", "PNT"]);
   assert.equal(ww.workwearCategory.identifierPattern, "SP-[CATEGORY]-[PRODUCT TYPE]-[SEQUENCE]");
   for (const p of projected) {
     assert.equal(p.asset.fleet_id, p.asset.id, "the public identifier is the canonical model ID");
@@ -337,4 +337,29 @@ test("Dec 9 order milestone completes no stage", () => {
     assert.ok(p.build.gates.some(g => g.id === "model-confirmation"));
     assert.ok(p.build.restrictions.some(r => /Final payment has not been made/.test(r)));
   }
+});
+
+test("SS27 concept records: provisional only, not ordered, no passport, route, card or commercial data", () => {
+  const recs = ww.workwearConceptRecords;
+  assert.deepEqual(recs.map(r => r.id), ["SP-WRK-SHT-001", "SP-WRK-PNT-001"]);
+  const vite = readFileSync("vite.config.ts", "utf8");
+  const sitemap = readFileSync("public/sitemap.xml", "utf8");
+  for (const r of recs) {
+    assert.equal(r.lifecycle, "Concept Development / Supplier Quotation Pending");
+    assert.equal(r.registeredAsOrdered, false);
+    assert.equal(r.passportPublished, false);
+    assert.equal(r.procurementCandidate.procurementId, ww.workwearProcurement.id);
+    assert.ok(ww.workwearCategory.productTypes.some(t => t.code === r.productType));
+    assert.ok(!ww.workwearModels.some(m => m.id === r.id), `${r.id} is not a collection model or landing-page card`);
+    assert.ok(!canonicalPassports.some(p => p.asset.id === r.id), `${r.id} has no passport`);
+    assert.ok(!equipment.some(e => e.fleetId === r.id), `${r.id} is not a fleet asset`);
+    const slug = r.id.toLowerCase();
+    assert.doesNotMatch(vite, new RegExp(slug));
+    assert.doesNotMatch(sitemap, new RegExp(slug));
+    const blob = JSON.stringify(r);
+    assert.doesNotMatch(blob, /\$\s?\d|USD|DDP|price|deposit|paid|golden weather|areeba|alibaba/i, "no commercial or supplier data");
+    assert.doesNotMatch(blob, /ANSI|ISEA|certified|compliant/i, "no certification claim");
+    assert.ok(existsSync(`docs/catalog/workwear/${r.id}.md`));
+  }
+  assert.equal(ww.workwearProcurement.lines.length, 2, "concepts are not procurement lines");
 });
