@@ -7,6 +7,9 @@ const editorialRules = readFileSync(new URL('../docs/media-equipment/shelleyes-s
 const routing = readFileSync(new URL('../src/app/App.tsx', import.meta.url), 'utf8');
 const buildConfig = readFileSync(new URL('../vite.config.ts', import.meta.url), 'utf8');
 const passportHtml = readFileSync(new URL('../shelleyes-s7p-evaluation.html', import.meta.url), 'utf8');
+const legacy = readFileSync(new URL('../shelleyes-s7p-field-study.html', import.meta.url), 'utf8');
+// Guard labeled identifier values; this is not a general-purpose secret scanner.
+const privateDevice = /\b(?:imei|imsi|iccid|eid|(?:device[ _-]?|camera[ _-]?)?serial(?:[ _-]?(?:number|no))?|activation[ _-]?code)["']?\s*[:=]\s*["']?(?=[a-z0-9-]*\d)[a-z0-9][a-z0-9-]{5,}/i;
 
 test('research reference is visibly distinct from assigned fleet and passport IDs', () => {
   assert.match(source, /SP-MED-S7P-EVAL-26/);
@@ -42,10 +45,25 @@ test('public lifecycle attributes dispatch to the supplier and awaits delivery',
 test('public text does not disclose private commercial or shipment details', () => {
   const privateCommercial = /\$\s?\d+(?:\.\d{2})?|\bSEL\d+[A-Z]\d+\b|Payoneer|[\w.+-]+@shelleyes\.com/i;
   const privateShipment = /\b(?:\d[ -]?){11,21}\d\b|\b\d{3}[- ]\d{3}[- ]\d{4}\b|\b\d+\s+(?:[A-Za-z]+\s+){1,4}(?:Ln|Lane|Street|St|Rd|Road|Ave|Avenue)\b/i;
-  for (const publicContent of [source, passportHtml, editorialRules]) {
+  for (const publicContent of [source, passportHtml, editorialRules, legacy]) {
     assert.doesNotMatch(publicContent, privateCommercial);
     assert.doesNotMatch(publicContent, privateShipment);
+    assert.doesNotMatch(publicContent, privateDevice);
   }
+});
+
+test('labeled device identifiers are rejected without blocking status placeholders', () => {
+  // Deliberately synthetic values, not supplier or inventory data.
+  for (const value of [
+    'device_serial: SYN-123ABC', '"cameraSerial":"SYN-456ABC"',
+    'activation_code = "TEST-9876"', 'serialNumber: SYN-12AB34',
+    'IMEI: 123456789012345', 'ICCID: 12345678901234567890',
+    '"IMSI":"123456789012345"', 'EID: 12345678901234567890123456789012',
+  ]) assert.match(value, privateDevice);
+  for (const value of [
+    'serial/IMEI control', 'serial: pending', 'Device serial number: Not assigned',
+    'SP-MED-S7P-EVAL-26', 'RTMP is not yet tested',
+  ]) assert.doesNotMatch(value, privateDevice);
 });
 
 test('no field testing, commissioning or operational readiness is claimed', () => {
@@ -63,9 +81,9 @@ test('streaming claim follows the manufacturer integration documentation', () =>
 
 test('equipment passport points to the standalone WordPress case study', () => {
   assert.match(source, /https:\/\/smashpro\.app\/smashpro-live-view-contractor-camera-case-study\//);
-  const legacy = readFileSync(new URL('../shelleyes-s7p-field-study.html', import.meta.url), 'utf8');
-  assert.match(legacy, /http-equiv="refresh"/);
-  assert.match(legacy, /rel="canonical" href="https:\/\/smashpro\.app\/smashpro-live-view-contractor-camera-case-study\//);
+  const target = 'https://smashpro.app/smashpro-live-view-contractor-camera-case-study/';
+  assert.deepEqual([...legacy.matchAll(/<meta\s+http-equiv="refresh"\s+content="([^"]+)"\s*\/?>/gi)].map(m => m[1]), ['0; url=' + target]);
+  assert.deepEqual([...legacy.matchAll(/<link\s+rel="canonical"\s+href="([^"]+)"\s*\/?>/gi)].map(m => m[1]), [target]);
 });
 
 test('both study routes have physical production HTML entries', () => {
