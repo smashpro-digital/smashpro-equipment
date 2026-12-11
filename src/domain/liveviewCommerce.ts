@@ -251,6 +251,12 @@ function hasRecordedAssetApproval(asset: ApprovedAsset): boolean {
 
 export function partnerRecordErrors(p: PartnerRecord): string[] {
   const errors: string[] = [];
+  if (!Object.prototype.hasOwnProperty.call(partnerStatusLabels, p.status)) errors.push(`${p.id}: unknown partner status`);
+  // Evaluation records are internal public pages, never arbitrary supplier redirects.
+  if (p.caseStudyHref !== undefined && (typeof p.caseStudyHref !== "string" ||
+      !/^\/(?![\/\\])/.test(p.caseStudyHref) || /[\\\s\u0000-\u001f\u007f]/.test(p.caseStudyHref))) {
+    errors.push(`${p.id}: evaluation link must be a root-relative site path`);
+  }
   if (p.status === "confirmed" && !hasConfirmedAgreement(p)) errors.push(`${p.id}: confirmed partner without agreement reference`);
   if (p.sponsorship && !hasApprovedSponsorship(p)) errors.push(`${p.id}: sponsorship requires a confirmed partner and approval`);
   if (p.approvedLogo && (p.approvedLogo.kind !== "logo" || !hasRecordedAssetApproval(p.approvedLogo))) errors.push(`${p.id}: logo without brand approval`);
