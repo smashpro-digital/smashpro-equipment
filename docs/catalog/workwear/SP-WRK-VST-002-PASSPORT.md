@@ -28,7 +28,7 @@ This is the owner's design selection, **not** factory approval. The latest revis
 ## Media classification
 | Media | Class |
 | --- | --- |
-| `images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp` (+ `-concept-front-view-2026-12-10` and `-concept-rear-view-2026-12-10`) | **Conceptual presentation (AI-derived)** made from the owner-selected render. The AI wordmarks, historical title and edition badge were removed (2026-12-10). Brand patches are shown **blank** until the official SmashPro vector master is applied. Not a supplier photo, factory proof or manufactured product. Hex values are not approved colours. The original owner-selected renders are kept for traceability in `source-renders/`, which is never published. |
+| `images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp` (+ `-concept-front-view-2026-12-10` and `-concept-rear-view-2026-12-10`) | **Conceptual presentation (AI-derived)** made from the owner-selected render. The AI wordmarks, historical title and edition badge were removed (2026-12-10). On 2026-12-10 the official SmashPro rounded badge vector master (`SmashPro_Rounded-Badge_2026-07-24_vector.pdf`) was placed digitally on the front chest and rear upper logo patches. Patch size, placement and construction are not production specifications. Not a supplier photo, factory proof or manufactured product. Hex values are not approved colours. The original owner-selected renders are kept for traceability in `source-renders/`, which is never published. |
 | Supplier reference photos | Not provided |
 | Factory proofs, production, QC, receiving | None yet |
 

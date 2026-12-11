@@ -59,7 +59,6 @@ export type WorkwearModel = {
   publicPath: string;
 };
 
-const conceptAltBlank = "Concept only. Brand patches shown blank. Not a supplier photo, factory proof or manufactured product.";
 const conceptAltApplied =
   "Concept only. Brand patches carry the official SmashPro rounded badge vector, placed digitally. Not a supplier photo, factory proof or manufactured product.";
 
@@ -112,20 +111,20 @@ export const workwearModels: WorkwearModel[] = [
       label: "Company-issued · technician fleet standard",
       detail: "Standard company-issued workwear for SmashPro technicians. Intended for future technician fleet expansion; issue quantities are not set.",
     },
-    brandPatches: "blank",
+    brandPatches: "applied",
     colourway: "Fluorescent yellow-green primary · purple accents · black edging · reflective silver",
     capabilities: ["Technician ID window", "Body camera mount", "Radio + shoulder mic", "Front and side pockets", "Rear MOLLE panel"],
     image: {
       url: "/equipment/images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp",
       width: 1400,
       height: 900,
-      alt: `Conceptual presentation of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAltBlank}`,
+      alt: `Conceptual presentation of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAltApplied}`,
     },
     frontView: {
       url: "/equipment/images/sp-wrk-vst-002-concept-front-view-2026-12-10.webp",
       width: 470,
       height: 590,
-      alt: `Front view of the fluorescent yellow-green and purple Technician Standard vest. ${conceptAltBlank}`,
+      alt: `Front view of the fluorescent yellow-green and purple Technician Standard vest. ${conceptAltApplied}`,
     },
     publicPath: "/workwear/sp-wrk-vst-002/",
   },
