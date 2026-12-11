@@ -19,7 +19,7 @@
 1. Save the written permission (email reply or licence) to the private library; note its date and scope.
 2. Copy the derivatives from the private library to `images/manufacturers/<manufacturer>/`.
 3. In the registry set `usage.status: "approved"`, `usage.approvalReference` (for example `Written approval, 2026-12-05, email`), `usage.scope`, `publicPath: "/equipment/images/manufacturers/<manufacturer>"` and `variants`.
-4. Update the "pending" file-name test only if the permission covers that asset. Run `npm run validate`.
+4. Run `npm run validate`. The manufacturer-file regression derives its exact allowed derivative paths from the approved registry; do not relax its rules to publish an asset. Missing declared derivatives and unregistered files under `images/manufacturers/` fail validation. Keep the pending-original hash guard and independently verify actual derivative bytes, permission scope and public build artifacts before release.
 
 ## Current Shelleyes holdings (2026-12-02)
 
