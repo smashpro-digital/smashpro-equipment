@@ -408,3 +408,25 @@ test("asset kind, stage and real calendar approval date are required before publ
     assert.match(renderToStaticMarkup(createElement(LiveViewProductGrid, { products: [product] })), /<img/);
   }
 });
+
+test("evaluation records reject nonlocal links and unrecognized partner status", () => {
+  const partner = { ...liveViewPartners[0] };
+  for (const caseStudyHref of ["//external.example/path", "/\\external.example", "https://external.example", "javascript:alert(1)", "/x\n", " /equipment/x", "/x\\y", null, 42, ""]) {
+    const invalid = { ...partner, caseStudyHref };
+    assert.ok(lv.partnerRecordErrors(invalid).length, String(caseStudyHref));
+    const html = renderToStaticMarkup(createElement(PartnerCard, { partner: invalid }));
+    assert.match(html, /Relationship unverified/);
+    assert.doesNotMatch(html, /<a /);
+  }
+  for (const status of ["constructor", "toString", "__proto__", "unknown", "", null, undefined, 42]) {
+    const invalid = { ...partner, status };
+    assert.ok(lv.partnerRecordErrors(invalid).length, String(status));
+    const html = renderToStaticMarkup(createElement(PartnerCard, { partner: invalid }));
+    assert.match(html, /Relationship unverified/);
+    assert.doesNotMatch(html, /<a /);
+  }
+  for (const caseStudyHref of [partner.caseStudyHref, "/equipment/x?mode=preview#evidence", undefined]) {
+    assert.deepEqual(lv.partnerRecordErrors({ ...partner, caseStudyHref }), []);
+  }
+  assert.match(renderToStaticMarkup(createElement(PartnerCard, { partner })), /href="\/equipment\/shelleyes-s7p-evaluation.html"/);
+});
