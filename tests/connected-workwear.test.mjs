@@ -198,7 +198,7 @@ test("media: conceptual presentation with front and rear views, AI lettering rem
     const media = p.records.filter(r => r.kind === "media");
     assert.deepEqual(media.map(r => r.title), ["Conceptual presentation · front and rear", "Front view · conceptual render", "Rear view · conceptual render"]);
     assert.match(media[0].detail, /AI-generated wordmarks, historical title and edition badge were removed/);
-    assert.match(media[0].detail, /brand patches are shown blank until the official SmashPro vector master is applied/);
+    assert.match(media[0].detail, /official SmashPro rounded badge vector master \(2026-07-24\) was then placed digitally/);
     assert.equal(p.asset.hero_media_id, media[0].id);
     for (const m of media) {
       assert.equal(m.media_kind, "concept");
