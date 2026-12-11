@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { join, relative, sep } from 'node:path';
 import { test } from 'node:test';
 import ts from 'typescript';
 
@@ -59,16 +59,58 @@ test('pending original bytes are recognized regardless of filename', () => {
   assert.equal(hasPendingHash(Buffer.from('unrelated public asset'), pendingHashes), false);
 });
 
-test('pending manufacturer files are not committed to this public repository', () => {
-  const pendingHashes = new Set(entries.filter(({ body }) => !/status: "approved"/.test(body)).map(({ body }) => body.match(/sha256: "([0-9a-f]{64})"/)[1]));
-  const files = walk(root).filter((p) => /\.(png|jpe?g|webp|svg|gif|pdf)$/i.test(p));
-  const offenders = files.filter((p) => /shelleyes|s7p|s7-plus|s7plus/i.test(p.split('/').pop()));
-  assert.deepEqual(offenders, [], 'manufacturer media must stay in private storage until approved');
-  assert.ok(pendingHashes.size > 0);
-  // The name rule alone misses a byte-identical original copied under an unrelated filename.
-  const pendingOriginals = files.filter((p) => hasPendingHash(readFileSync(p), pendingHashes));
+function mediaFileDifferences(files, expected) {
+  const found = new Set(files);
+  return {
+    unexpected: files.filter((file) =>
+      (/^images\/manufacturers\//i.test(file)
+        || (/\.(png|jpe?g|webp|svg|gif|pdf)$/i.test(file) && /shelleyes|s7p|s7-plus|s7plus/i.test(file.split('/').pop())))
+      && !expected.has(file)),
+    missing: [...expected].filter((file) => !found.has(file)),
+  };
+}
+
+test('manufacturer file boundary permits only registered approved derivatives', () => {
+  const approved = new Set(['images/manufacturers/shelleyes/camera-480.webp', 'images/manufacturers/shelleyes/camera-480.jpg']);
+  assert.deepEqual(mediaFileDifferences([], new Set()), { unexpected: [], missing: [] });
+  assert.deepEqual(mediaFileDifferences([...approved], approved), { unexpected: [], missing: [] });
+  assert.deepEqual(mediaFileDifferences([...approved, 'images/manufacturers/shelleyes/unapproved.webp'], approved).unexpected,
+    ['images/manufacturers/shelleyes/unapproved.webp']);
+  assert.deepEqual(mediaFileDifferences(['images/s7plus.jpg'], new Set()).unexpected, ['images/s7plus.jpg']);
+  assert.deepEqual(mediaFileDifferences([...approved].slice(0, 1), approved).missing, ['images/manufacturers/shelleyes/camera-480.jpg']);
+  assert.deepEqual(mediaFileDifferences(['images/manufacturers/shelleyes/renamed.bin'], new Set()).unexpected,
+    ['images/manufacturers/shelleyes/renamed.bin']);
+  assert.deepEqual(mediaFileDifferences(['images/other-camera.jpg'], new Set()), { unexpected: [], missing: [] });
+});
+
+test('pending manufacturer files are not committed to this public repository', async () => {
+  const { outputText } = ts.transpileModule(library, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
+  });
+  const { manufacturerMedia, isPubliclyDisplayable } = await import('data:text/javascript;base64,' + Buffer.from(outputText).toString('base64'));
+  const expected = new Set();
+  const pendingHashes = new Set();
+  for (const asset of manufacturerMedia) {
+    if (asset.usage.status !== 'approved') {
+      pendingHashes.add(asset.sha256);
+      continue;
+    }
+    assert.ok(isPubliclyDisplayable(asset), 'approved asset must pass the public media gate: ' + asset.id);
+    for (const variant of asset.variants) {
+      for (const name of [variant.webp, variant.fallback]) {
+        expected.add(asset.publicPath.slice('/equipment/'.length) + '/' + name);
+      }
+    }
+  }
+  const files = walk(root);
+  const relativeFiles = files.map((p) => relative(root, p).split(sep).join('/'));
+  const { unexpected, missing } = mediaFileDifferences(relativeFiles, expected);
+  assert.deepEqual(unexpected, [], 'unregistered manufacturer files must stay private');
+  assert.deepEqual(missing, [], 'every approved derivative must exist');
+  // Keep the original-byte guard even when another asset has been approved.
+  const pendingOriginals = files.filter((p) => /\.(png|jpe?g|webp|svg|gif|pdf)$/i.test(p)
+    && hasPendingHash(readFileSync(p), pendingHashes));
   assert.deepEqual(pendingOriginals, [], 'pending manufacturer original bytes must stay private even when renamed');
-  assert.ok(!existsSync(join(root, 'images/manufacturers/shelleyes')));
 });
 
 test('library holds no private contacts, message identifiers, prices or shipment details', () => {
