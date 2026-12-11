@@ -18,9 +18,9 @@ export const mzigoFinalPayment = {
 };
 
 export const mzigoPublicLocation = {
-  label: "Pacific crossing · Panama next",
+  label: "Savannah confirmed destination · ETA Dec 3",
   verification: "Supplier shipment evidence plus public vessel-route context; not cargo-specific live tracking",
-  observedAt: "2026-11-15",
+  observedAt: "2026-12-01",
   evidenceHref: "#shipping-evidence",
 };
 
@@ -36,7 +36,7 @@ export const mzigoLifecycle: FleetLifecycleStage[] = [
   { id: "container-loading", label: "Container Loading", status: "pending", progress: 0, href: "#mzigo-archive-export-journey" },
   { id: "vessel-assignment", label: "Vessel Assignment", status: "complete", progress: 100, href: "#shipping-evidence" },
   { id: "ocean-departure", label: "Ocean Departure", status: "complete", progress: 100, href: "#mzigo-archive-export-journey" },
-  { id: "ocean-tracking", label: "Ocean Transit", status: "current", progress: 70, href: "#mzigo-archive-export-journey" },
+  { id: "ocean-tracking", label: "Ocean Transit", status: "current", progress: 90, href: "#mzigo-archive-export-journey" },
   { id: "us-arrival", label: "U.S. Arrival", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
   { id: "customs", label: "Customs", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
   { id: "delivery", label: "Delivery", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
@@ -48,4 +48,4 @@ const currentIndex = mzigoLifecycle.findIndex(stage => stage.status === "current
 export const mzigoCurrentStage = mzigoLifecycle[currentIndex].label;
 export const mzigoNextStage = mzigoLifecycle[currentIndex + 1].label;
 export const mzigoStatusLabel = `Shipped · ${mzigoCurrentStage.toLowerCase()}`;
-export const mzigoStatusDetail = "Supplier-confirmed shipment QDOH26100023 departed October 23, 2026 and remains in ocean transit aboard the supplier-provided vessel/voyage context NUE TALOS 1289-045E. Public vessel observations through November 15 support completion of the East Asia rotation and a Pacific crossing toward Panama/Colón. The supplier ETA remains November 28; newer public schedules indicate an evolving Savannah window around November 28 to December 2, but Savannah is not cargo-confirmed. Container loading remains pending because port-loading evidence was unavailable. Export inspection, container/B/L, U.S. arrival, customs, delivery, commissioning and field validation remain pending until shipment-specific evidence is received.";
+export const mzigoStatusDetail = "Supplier confirmation on December 1 identifies Port Savannah as the U.S. destination, December 3 as the current port ETA, TALOS/1289E/QDOH26100023 as the supplied B/L & container reference string, and door-to-door delivery service to Hopkins, South Carolina. U.S. Arrival remains pending because ETA is not arrival evidence. Estimated discharge/cargo-ready timing, customs clearance status, local South Carolina delivery carrier, last-mile tracking and delivery-appointment requirements remain pending. The supplied reference string is preserved verbatim and is not decomposed into a conventional container number without documentary confirmation.";

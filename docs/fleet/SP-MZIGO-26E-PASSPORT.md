@@ -2,8 +2,8 @@
 
 > **SmashPro Fleet Equipment Passport**  
 > Version: 1.4<br>
-> Status: Shipped / Ocean Transit — Pacific Crossing<br>
-> Last Updated: 2026-11-16
+> Status: Shipped / Ocean Transit — Savannah Confirmed Destination<br>
+> Last Updated: 2026-12-01
 
 ---
 
@@ -277,7 +277,7 @@ SP-ARDHI-26 is intended for loading, digging, grading, and material placement. S
 
 # Shipping / Readiness
 
-Current public state: **Shipped / Ocean Transit — Pacific Crossing**
+Current public state: **Shipped / Ocean Transit — Savannah Confirmed Destination**
 
 Completed or visually documented:
 
@@ -305,7 +305,7 @@ Open milestones requiring separate confirmation:
 - Customs release
 - Fleet commissioning
 
-Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Supplier-reported Qingdao warehouse staging is current; freight booking and all sea-transit, receipt and commissioning gates remain pending.
+Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Historical Qingdao staging has been superseded by supplier-confirmed ocean shipment. Savannah is now the supplier-confirmed destination port with a December 3 ETA and door-to-door delivery service; actual U.S. arrival, discharge, customs, final-mile delivery and commissioning remain pending.
 
 ---
 
@@ -358,6 +358,45 @@ U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pendi
 
 ---
 
+# November 27–28, 2026 Caribbean / Savannah Update
+
+Public vessel observations show **TALOS / 1289-045E** completed the Panama leg and departed **Colón on November 27**. On November 28 the vessel is underway in the Caribbean and is broadcasting **Savannah** as its destination.
+
+This materially strengthens the voyage-level Savannah evidence, but it does **not** establish that SP-MZIGO-26E's individual crate will discharge there. The container number and bill of lading remain unavailable, so U.S. cargo arrival stays pending until shipment-specific evidence is received.
+
+Current vessel schedules support a Savannah arrival window around **December 1–3, 2026**. The original supplier ETA of November 28 remains preserved as historical supplier evidence rather than a current arrival promise.
+
+**Current Passport journey:** Ocean Transit · Caribbean / Savannah Next.
+
+---
+
+# December 1, 2026 Supplier Destination Confirmation
+
+The supplier now confirms **Port Savannah** as the U.S. destination and **December 3, 2026** as the current port ETA. The supplier also identifies the shipment as **door-to-door delivery** to Hopkins, South Carolina.
+
+The supplier supplied the reference string **TALOS/1289E/QDOH26100023** under the label “B/L & container ref.” Preserve that string verbatim. It is not decomposed or represented as a conventional physical container number until documentary evidence establishes the individual identifiers.
+
+This confirmation promotes Savannah from vessel-schedule context to **supplier-confirmed destination port**. It does **not** complete the U.S. Arrival milestone because December 3 remains an ETA rather than an arrival event.
+
+Still pending from the shipping chain:
+
+- estimated discharge time and cargo-ready time
+- customs clearance status
+- local South Carolina delivery carrier
+- last-mile tracking number
+- delivery appointment requirement
+- actual U.S. arrival and discharge evidence
+
+---
+
+## December 2, 2026 — vessel offshore Savannah (voyage context only)
+
+Public AIS observations for TALOS (IMO 9728930, voyage 1289-045E) indicate anchorage offshore of Tybee Island on December 1 at 17:45 UTC; the December 2 08:00 UTC observation places the vessel in the same offshore area. This is vessel-level evidence, not crate geolocation or confirmed terminal arrival. The supplier's December 3 port ETA is retained as supplier-reported. A GPA-derived export schedule published December 1 lists estimated Garden City berthing December 3 at 19:00 ET, while Flexport's Evergreen schedule lists December 4. Schedule estimates are not actual berth or discharge events. The vessel is near Savannah; cargo-specific arrival, discharge, customs release, local transport, delivery and commissioning remain unconfirmed. No newer Kylin/Moreen message was found in connected Gmail during this review; the existing December 1 supplier record is retained.
+
+Public voyage sources: [Skypace AIS](https://skypace.com/vessels/talos), [Econdb vessel observation](https://www.econdb.com/maritime/vessels/249769000/TALOS/), [GPA-derived schedule](https://www.seawayexport.com/sailing-schedules/carriers/evergreen), [Flexport carrier schedule](https://atlas.flexport.com/vessel/imo%3A9728930/mmsi%3A249769000/name%3Atalos). Observed/reviewed December 2, 2026.
+
+Keep SP-MZIGO-26E / SPP-2026-0002 as the physical asset and passport, distinct from SP-MTC-001 platform and SP-MZIGO-27E commercial catalog. Do not advance cargo gates or publish private shipment identifiers from this observation.
+
 # Maintenance Log
 
 | Hours | Service |
@@ -371,7 +410,7 @@ U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pendi
 | Field | Status |
 |------|--------|
 | Fleet Status | 🟢 Paid in Full |
-| Operational Status | Qingdao export staging (supplier-reported) |
+| Operational Status | Ocean transit · Savannah confirmed destination · ETA Dec. 3 |
 | Service Hours | 0 / Pre-commissioning |
 | Fleet Classification | Founders Fleet Asset |
 | Fleet Priority | Tier 1 |
