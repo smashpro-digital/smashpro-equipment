@@ -171,7 +171,7 @@ test('public media gate rejects malformed approvals and unsafe image paths', asy
   const base = {
     kind: 'product',
     alt: 'Example camera', caption: 'Manufacturer camera', attribution: 'Example manufacturer',
-    usage: { status: 'approved', approvalReference: 'written approval', scope: 'web' },
+    usage: { status: 'approved', approvalReference: 'written approval', scope: 'web', publicWebApproved: true },
     publicPath: '/equipment/images/manufacturers/example',
     variants: [{ width: 480, height: 320, webp: 'camera-480.webp', fallback: 'camera-480.jpg' }],
   };
@@ -188,6 +188,12 @@ test('public media gate rejects malformed approvals and unsafe image paths', asy
     [{ usage: { ...base.usage, status: 'pending-written-approval' } }, false],
     [{ usage: { ...base.usage, approvalReference: ' ' } }, false],
     [{ usage: { ...base.usage, scope: ' ' } }, false],
+    [{ usage: { status: 'approved', approvalReference: 'written approval', scope: 'print only' } }, false],
+    [{ usage: { status: 'approved', approvalReference: 'written approval', scope: 'social only' } }, false],
+    [{ usage: { ...base.usage, publicWebApproved: undefined } }, false],
+    [{ usage: { ...base.usage, publicWebApproved: false } }, false],
+    [{ usage: { ...base.usage, publicWebApproved: 'true' } }, false],
+    [{ usage: { ...base.usage, publicWebApproved: 1 } }, false],
     [{ publicPath: 'https://example.com' }, false],
     [{ publicPath: '//example.com' }, false],
     [{ publicPath: '/equipment/images/manufacturers/../private' }, false],
