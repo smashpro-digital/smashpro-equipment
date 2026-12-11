@@ -42,7 +42,7 @@ export default function WorkwearPage() {
           <h1 id="workwear-title">{workwearCollection.heading}</h1>
           <p className="workwear-hero__lede">{workwearCollection.summary}</p>
           <p className="workwear-hero__notice" role="note">
-            <strong>Prototype development.</strong> Both models are in design review. Images are conceptual presentations derived from owner-selected renders, with brand patches shown blank until the official vector master is applied. They are not supplier photographs or manufactured product.
+            <strong>Prototype development.</strong> Both models are in design review. Images are conceptual presentations derived from owner-selected renders, with the official SmashPro badge vector placed digitally on the Founders Edition brand patches; the Technician Standard patches stay blank until artwork is approved. They are not supplier photographs or manufactured product.
           </p>
         </div>
       </section>

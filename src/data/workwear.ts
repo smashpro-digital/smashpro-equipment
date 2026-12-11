@@ -51,13 +51,17 @@ export type WorkwearModel = {
   colourway: string;
   capabilities: string[];
   image: { url: string; width: number; height: number; alt: string };
-  /** Front-view crop of the conceptual presentation, used on the collection page (no render text, brand patches blank). */
+  /** "applied": official SmashPro badge vector composited onto the patch panels; "blank": patch panels left blank. */
+  brandPatches: "applied" | "blank";
+  /** Front-view crop of the conceptual presentation, used on the collection page (no AI render text). */
   frontView: { url: string; width: number; height: number; alt: string };
   /** Relative to the /equipment deployment base. */
   publicPath: string;
 };
 
-const conceptAlt = "Concept only. Brand patches shown blank. Not a supplier photo, factory proof or manufactured product.";
+const conceptAltBlank = "Concept only. Brand patches shown blank. Not a supplier photo, factory proof or manufactured product.";
+const conceptAltApplied =
+  "Concept only. Brand patches carry the official SmashPro rounded badge vector, placed digitally. Not a supplier photo, factory proof or manufactured product.";
 
 export const workwearModels: WorkwearModel[] = [
   {
@@ -76,19 +80,20 @@ export const workwearModels: WorkwearModel[] = [
       detail: "Exclusive to the SmashPro founder. One unit is planned. Not a technician uniform, retail product or fleet ordering option.",
       plannedUnits: 1,
     },
+    brandPatches: "applied",
     colourway: "Purple primary · machine-green accents · black MOLLE · reflective silver",
     capabilities: ["Body camera mount", "Radio + shoulder mic", "Front and rear MOLLE", "Three front utility pouches", "Rear zippered pouch"],
     image: {
       url: "/equipment/images/sp-wrk-vst-001-concept-presentation-2026-12-10.webp",
       width: 1400,
       height: 900,
-      alt: `Conceptual presentation of the purple and machine-green Founders Edition MOLLE vest, front and rear views. ${conceptAlt}`,
+      alt: `Conceptual presentation of the purple and machine-green Founders Edition MOLLE vest, front and rear views. ${conceptAltApplied}`,
     },
     frontView: {
       url: "/equipment/images/sp-wrk-vst-001-concept-front-view-2026-12-10.webp",
       width: 360,
       height: 515,
-      alt: `Front view of the purple and machine-green Founders Edition MOLLE vest. ${conceptAlt}`,
+      alt: `Front view of the purple and machine-green Founders Edition MOLLE vest. ${conceptAltApplied}`,
     },
     publicPath: "/workwear/sp-wrk-vst-001/",
   },
@@ -107,19 +112,20 @@ export const workwearModels: WorkwearModel[] = [
       label: "Company-issued · technician fleet standard",
       detail: "Standard company-issued workwear for SmashPro technicians. Intended for future technician fleet expansion; issue quantities are not set.",
     },
+    brandPatches: "blank",
     colourway: "Fluorescent yellow-green primary · purple accents · black edging · reflective silver",
     capabilities: ["Technician ID window", "Body camera mount", "Radio + shoulder mic", "Front and side pockets", "Rear MOLLE panel"],
     image: {
       url: "/equipment/images/sp-wrk-vst-002-concept-presentation-2026-12-10.webp",
       width: 1400,
       height: 900,
-      alt: `Conceptual presentation of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAlt}`,
+      alt: `Conceptual presentation of the fluorescent yellow-green and purple Technician Standard vest, front and rear views. ${conceptAltBlank}`,
     },
     frontView: {
       url: "/equipment/images/sp-wrk-vst-002-concept-front-view-2026-12-10.webp",
       width: 470,
       height: 590,
-      alt: `Front view of the fluorescent yellow-green and purple Technician Standard vest. ${conceptAlt}`,
+      alt: `Front view of the fluorescent yellow-green and purple Technician Standard vest. ${conceptAltBlank}`,
     },
     publicPath: "/workwear/sp-wrk-vst-002/",
   },

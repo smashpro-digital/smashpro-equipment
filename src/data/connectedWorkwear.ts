@@ -20,8 +20,12 @@ export { workwearProcurement } from "./workwearProcurement";
 
 export const workwearPublicState = "Prototype ordered / design review pending";
 
-const MOCKUP_SOURCE =
-  "Derived from the owner-selected AI conceptual render supplied 2026-12-08. Its AI-generated wordmarks, historical title and edition badge were removed on 2026-12-10, and the brand patches are shown blank until the official SmashPro vector master is applied. Not a supplier photo, not a factory proof and not manufactured product. Colour values and device depictions in the render are not approved production specifications.";
+const PATCHES_BLANK = "the brand patches are shown blank until the official SmashPro vector master is applied";
+const PATCHES_APPLIED =
+  "the official SmashPro rounded badge vector master (2026-07-24) was then placed digitally on the front and rear brand patches; patch size, placement and construction are not production specifications";
+
+const mockupSource = (model: WorkwearModel) =>
+  `Derived from the owner-selected AI conceptual render supplied 2026-12-08. Its AI-generated wordmarks, historical title and edition badge were removed on 2026-12-10, and ${model.brandPatches === "applied" ? PATCHES_APPLIED : PATCHES_BLANK}. Not a supplier photo, not a factory proof and not manufactured product. Colour values and device depictions in the render are not approved production specifications.`;
 
 type Spec = [group: string, title: string, value: string, state: PassportRecord["evidence_state"]];
 
@@ -216,9 +220,9 @@ function build(m: Model): CanonicalPassport {
   const hq = { source_ref: `digital-hq:equipment-procurement/${workwearProcurement.id}`, source_visibility: "private" as const };
   const view = (side: "front" | "rear") => m.model.image.url.replace("concept-presentation", `concept-${side}-view`);
   const records: PassportRecord[] = [
-    rec({ id: `${p}-concept-render`, kind: "media", title: "Conceptual presentation · front and rear", detail: MOCKUP_SOURCE, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.model.image.url, alt: m.model.image.alt, width: m.model.image.width, height: m.model.image.height, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
-    rec({ id: `${p}-concept-front`, kind: "media", title: "Front view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("front"), alt: `Front view of the ${m.model.designation} vest. Concept only.`, ...m.views.front, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
-    rec({ id: `${p}-concept-rear`, kind: "media", title: "Rear view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${MOCKUP_SOURCE}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("rear"), alt: `Rear view of the ${m.model.designation} vest. Concept only.`, ...m.views.rear, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-render`, kind: "media", title: "Conceptual presentation · front and rear", detail: mockupSource(m.model), evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: m.model.image.url, alt: m.model.image.alt, width: m.model.image.width, height: m.model.image.height, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-front`, kind: "media", title: "Front view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${mockupSource(m.model)}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("front"), alt: `Front view of the ${m.model.designation} vest. Concept only.`, ...m.views.front, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
+    rec({ id: `${p}-concept-rear`, kind: "media", title: "Rear view · conceptual render", detail: `Front or rear crop of the conceptual presentation. ${mockupSource(m.model)}`, evidence_state: "concept", source_type: "smashpro", media_kind: "concept", media_type: "image", url: view("rear"), alt: `Rear view of the ${m.model.designation} vest. Concept only.`, ...m.views.rear, occurred_at: "2026-12-10", evidence_classification: "conceptual_render" }),
     ...(m.supplierReference ? [rec({ id: `${p}-supplier-reference`, kind: "document", document_kind: "supplier_reference", title: m.supplierReference.title, detail: m.supplierReference.detail, evidence_state: "requested", source_type: "supplier", ...hq })] : []),
     rec({ id: `${p}-spec-identifier`, kind: "specification", group_id: "identity", group_label: groupLabels.identity, title: "Official product identifier", value: `${a} · owner-approved 2026-12-10`, detail: "The model identifier names the product design. Issued garments receive their own serials.", evidence_state: "review_pending", source_type: "smashpro" }),
     rec({ id: `${p}-spec-history-id`, kind: "specification", group_id: "identity", group_label: groupLabels.identity, title: "Historical development reference", value: `${m.model.developmentReference} · retained for procurement traceability only · not a public product identifier`, detail: "The proposed WWR catalog codes are retired.", evidence_state: "superseded", source_type: "smashpro" }),
@@ -288,7 +292,7 @@ function build(m: Model): CanonicalPassport {
         journey: { eyebrow: "Manufacturing journey", title: "Two samples, one shared procurement", description: `Both Workwear models are linked prototype lines in one shared procurement. Package costs are not divided between the models. The shared journey is presented once on the Workwear collection page.` },
         specifications: { eyebrow: "Specifications", title: "Construction, mounting, devices and care", description: "Pending values are listed as pending rather than estimated." },
         fieldTests: { eyebrow: "Fitment and field evaluation", title: "Planned after receipt", description: "Every check is planned. None has been performed." },
-        media: { eyebrow: "Media", title: "Concept renders, then evidence", description: "Only conceptual presentations derived from the owner-selected renders exist, front and rear, with brand patches shown blank. Supplier references, proofs, production, QC and receiving media will be added and labelled when they exist." },
+        media: { eyebrow: "Media", title: "Concept renders, then evidence", description: `Only conceptual presentations derived from the owner-selected renders exist, front and rear, ${m.model.brandPatches === "applied" ? "with the official SmashPro badge placed digitally on the brand patches" : "with brand patches shown blank"}. Supplier references, proofs, production, QC and receiving media will be added and labelled when they exist.` },
         documents: { eyebrow: "Documents", title: "Pending records", description: "No document is published yet." },
         history: { eyebrow: "Development history", title: "Dated events", description: "Events are recorded as reported. Private correspondence stays in Digital HQ." },
       },
@@ -300,7 +304,7 @@ function build(m: Model): CanonicalPassport {
         "Not cleared for operational use. Body camera streaming and radio integration are not operational.",
         "Concept renders are not supplier photographs, factory proofs or manufactured product.",
       ],
-      hero_caption: "Conceptual presentation · brand patches blank · not manufactured product",
+      hero_caption: `Conceptual presentation · ${m.model.brandPatches === "applied" ? "official badge placed digitally" : "brand patches blank"} · not manufactured product`,
       hero_eyebrow: `SmashPro Workwear · ${m.model.designation}`,
     },
     records,
