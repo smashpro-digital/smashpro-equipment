@@ -3,6 +3,7 @@ import { ButtonLink } from "../components/ButtonLink";
 import { PageFrame } from "../components/PageFrame";
 import { PageMetadata } from "../components/PageMetadata";
 import {
+  workwearCampaign,
   workwearCategory,
   workwearCollection,
   workwearEcosystem,
@@ -118,6 +119,27 @@ export default function WorkwearPage() {
               </dl>
             </section>
           </div>
+        </div>
+      </section>
+
+      <section className="section shell workwear-campaign" id="ss27-workwear" aria-labelledby="workwear-campaign-title">
+        <figure className="workwear-campaign__poster">
+          <img src={workwearCampaign.image.url} width={workwearCampaign.image.width} height={workwearCampaign.image.height} alt={workwearCampaign.image.alt} loading="lazy" decoding="async" />
+        </figure>
+        <div className="workwear-campaign__copy">
+          <p className="eyebrow">{workwearCampaign.eyebrow}</p>
+          <h2 id="workwear-campaign-title">{workwearCampaign.title}</h2>
+          <p className="workwear-campaign__lede">{workwearCampaign.summary}</p>
+          <ul className="workwear-campaign__pieces">
+            {workwearCampaign.pieces.map((piece) => (
+              <li key={piece.id}>
+                <span className="workwear-campaign__id">{piece.id}</span>
+                {"publicPath" in piece ? <Link to={piece.publicPath}>{piece.name}</Link> : <strong>{piece.name}</strong>}
+                <small>{piece.state}</small>
+              </li>
+            ))}
+          </ul>
+          <p className="workwear-campaign__disclosure" role="note">{workwearCampaign.disclosure}</p>
         </div>
       </section>
 

@@ -384,3 +384,18 @@ test("Dec 9 order milestone completes no stage", () => {
     assert.ok(p.build.restrictions.some(r => /Final payment has not been made/.test(r)));
   }
 });
+
+test("SS27 campaign poster: present, labelled concept, no safety claim, only VST-001 linked", () => {
+  const { workwearCampaign } = ww;
+  assert.ok(existsSync(workwearCampaign.image.url.replace("/equipment/", "")), workwearCampaign.image.url);
+  assert.match(workwearCampaign.image.alt, /Concept only/);
+  assert.match(workwearCampaign.disclosure, /AI-generated/);
+  assert.match(workwearCampaign.disclosure, /No high-visibility or safety standard is claimed/);
+  assert.deepEqual(workwearCampaign.pieces.filter(p => "publicPath" in p).map(p => p.id), ["SP-WRK-VST-001"]);
+});
+
+test("SS27 campaign poster renders on the Workwear collection page", () => {
+  const html = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(WorkwearPage)));
+  assert.match(html, /sp-wrk-ss27-workwear-poster-2026-12-10\.webp/);
+  assert.match(html, /Built for the field\./);
+});

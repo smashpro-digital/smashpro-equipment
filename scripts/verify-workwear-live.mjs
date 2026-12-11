@@ -9,6 +9,7 @@ import assert from 'node:assert/strict';
 const origin = process.argv[2] ?? 'https://smashpro.app';
 const routes = ['/equipment/workwear/', '/equipment/workwear/sp-wrk-vst-001/', '/equipment/workwear/sp-wrk-vst-002/'];
 const images = [
+  '/equipment/images/sp-wrk-ss27-workwear-poster-2026-12-10.webp',
   ...['001', '002'].flatMap(n => ['presentation', 'front-view', 'rear-view'].map(kind => `/equipment/images/sp-wrk-vst-${n}-concept-${kind}-2026-12-10.webp`)),
 ];
 

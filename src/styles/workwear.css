@@ -31,5 +31,15 @@
 .workwear-ecosystem__grid h3{margin:0 0 .5rem;font-size:1rem}
 .workwear-ecosystem__grid p{margin:0 0 .8rem;color:#cbd3cd;font-size:.9rem}
 .workwear-ecosystem__grid small{color:var(--muted);font-size:.72rem}
+.workwear-campaign{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:3rem;align-items:center}
+.workwear-campaign__poster{margin:0;background:#0a0a0b;border:1px solid var(--line)}
+.workwear-campaign__poster img{display:block;width:100%;height:auto}
+.workwear-campaign__copy h2{margin:.2rem 0 1rem;font-size:clamp(2.2rem,5vw,4rem);line-height:.95;letter-spacing:-.04em;text-transform:uppercase}
+.workwear-campaign__lede{max-width:520px;color:#cbd3cd;font-size:1.05rem}
+.workwear-campaign__pieces{margin:1.6rem 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.workwear-campaign__pieces li{display:grid;grid-template-columns:9.5rem 1fr auto;gap:1rem;align-items:baseline;padding:.95rem 0;border-bottom:1px solid var(--line)}
+.workwear-campaign__id{color:var(--green);font-size:.75rem;font-weight:900;letter-spacing:.1em}
+.workwear-campaign__pieces small{color:var(--muted);font-size:.68rem;font-weight:900;letter-spacing:.08em;text-transform:uppercase}
+.workwear-campaign__disclosure{margin:0;padding:.8rem 1rem;border:1px solid rgba(160,110,255,.45);background:#130f1c;color:#ddd3f2;font-size:.82rem}
 @media(max-width:1024px){.workwear-ecosystem__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:768px){.workwear-hero{padding:36px 0 40px}.workwear-journey__list,.workwear-ecosystem__grid{grid-template-columns:1fr}.workwear-id-list>div{grid-template-columns:1fr;gap:.3rem}.workwear-feature__visual img{max-height:none}.workwear-model-row{flex-direction:column}}
+@media(max-width:768px){.workwear-hero{padding:36px 0 40px}.workwear-journey__list,.workwear-ecosystem__grid,.workwear-campaign{grid-template-columns:1fr}.workwear-campaign{gap:1.6rem}.workwear-campaign__pieces li{grid-template-columns:1fr;gap:.25rem}.workwear-id-list>div{grid-template-columns:1fr;gap:.3rem}.workwear-feature__visual img{max-height:none}.workwear-model-row{flex-direction:column}}
