@@ -48,6 +48,8 @@ export type ManufacturerMediaAsset = {
     /** What the permission covers once approved, or what is still needed. */
     scope: string;
     approvalReference?: string;
+    /** Explicit written permission for public SmashPro web use; other channels are not implied. */
+    publicWebApproved?: boolean;
   };
   /** Public URL prefix, e.g. "/equipment/images/manufacturers/shelleyes/x". Set only after approval. */
   publicPath?: string;
@@ -147,7 +149,7 @@ export const manufacturerMedia: readonly ManufacturerMediaAsset[] = [
 /** Assets that may appear on a public page. */
 export function isPubliclyDisplayable(asset: ManufacturerMediaAsset): boolean {
   if (!asset || !["logo", "product", "packaging"].includes(asset.kind)
-    || !asset.usage || asset.usage.status !== "approved"
+    || !asset.usage || asset.usage.status !== "approved" || asset.usage.publicWebApproved !== true
     || typeof asset.alt !== "string" || !asset.alt.trim()
     || typeof asset.caption !== "string" || !asset.caption.trim()
     || typeof asset.attribution !== "string" || !asset.attribution.trim()
