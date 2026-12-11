@@ -186,3 +186,27 @@ export const workwearEcosystem = [
   { system: "Workwear", role: "Physical equipment mounting and wearable integration", state: "Prototype ordered · design review pending" },
   { system: "Digital HQ", role: "Asset management and operational coordination", state: "Private procurement record active" },
 ] as const;
+
+/** SS27 full-body workwear concept poster shown on the collection page. Concept only:
+ * the photograph is AI-generated; its AI lettering was removed and the official SmashPro
+ * rounded badge vector master was placed digitally on the vest and pocket patches. */
+export const workwearCampaign = {
+  id: "ss27-workwear-poster",
+  eyebrow: "Spring / Summer 2027 · concept",
+  title: "Built for the field.",
+  summary:
+    "The full SS27 field kit: technician polo, cargo pants and the Founders Edition vest, worn together with a body camera and radio.",
+  image: {
+    url: "/equipment/images/sp-wrk-ss27-workwear-poster-2026-12-10.webp",
+    width: 1200,
+    height: 1800,
+    alt: "SmashPro Workwear Spring/Summer 2027 concept poster: a field technician in a machine-green polo, black cargo pants and the purple Founders Edition vest with body camera and radio. Concept only.",
+  },
+  pieces: [
+    { id: "SP-WRK-SHT-001", name: "Technician Polo", state: "Planned · not ordered" },
+    { id: "SP-WRK-PNT-001", name: "Cargo Pants", state: "Planned · not ordered" },
+    { id: "SP-WRK-VST-001", name: "Founders Edition Vest", state: "Prototype ordered", publicPath: "/workwear/sp-wrk-vst-001/" },
+  ],
+  disclosure:
+    "Concept poster. The photograph is AI-generated and is not a supplier photo, factory proof or manufactured product. The official SmashPro badge was placed digitally on the patches. The polo and cargo pants are planned; nothing has been ordered for them. No high-visibility or safety standard is claimed.",
+} as const;
