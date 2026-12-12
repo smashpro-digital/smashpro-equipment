@@ -153,14 +153,14 @@ test('missing official assets and external domains are documented separately', (
   for (const host of ['shelleyes.com', 'www.hologram.io', 'cdn.sanity.io', 'smashpro.app']) assert.ok(domains.includes(host), host);
 });
 
-test('manufacturer presentation retains supplier-reported dispatch and no readiness claim', () => {
-  assert.match(page, /Purchased · Dispatch reported · Awaiting delivery/);
-  assert.match(page, /carrier possession remains unverified/i);
+test('manufacturer presentation retains receipt, limited telemetry and no readiness claim', () => {
+  assert.match(page, /Received · Intake pending · Telemetry in testing/);
+  assert.match(page, /Historical carrier scans were not independently verified/i);
   assert.match(page, /clarified on December 7.*consolidated international air freight/i);
   assert.match(page, /FedEx handoff follows US customs clearance/i);
-  assert.match(page, /supplier-reported international shipment are recorded; carrier possession is unverified/i);
-  assert.doesNotMatch(page, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
-  assert.match(page, /not been received, commissioned, deployed or field-tested/i);
+  assert.match(page, /Video, audio, location and remote commands remain off at the integration gateway/i);
+  assert.match(page, /not been commissioned, deployed or field-tested/i);
+  assert.doesNotMatch(page, /awaiting delivery|delivery is pending|not yet received|not yet here|testing has not begun/i);
 });
 
 test('public media gate rejects malformed approvals and unsafe image paths', async () => {
