@@ -20,26 +20,28 @@ test('research reference is visibly distinct from assigned fleet and passport ID
   assert.match(editorialRules, /SP-MED-CAM-001.*AKASO/);
 });
 
-test('unit awaiting delivery keeps its existing identity and is not given a fleet or passport ID early', () => {
+test('received unit pending intake keeps its existing identity and is not given a fleet or passport ID early', () => {
   assert.doesNotMatch(source, /SP-MED-CAM-0\d\d|SPP-\d{4}-\d{4}/);
   assert.match(source, /allocated at intake/);
   const entries = readdirSync(new URL('..', import.meta.url)).filter((name) => /shelleyes|s7p/i.test(name) && name.endsWith('.html'));
   assert.deepEqual(entries.sort(), ['shelleyes-s7p-evaluation.html', 'shelleyes-s7p-field-study.html']);
 });
 
-test('public lifecycle attributes dispatch to the supplier and awaits delivery', () => {
-  assert.match(source, /Purchased · Dispatch reported · Awaiting delivery/);
-  assert.match(source, /Purchased \/ Dispatch reported/);
-  assert.match(source, /Awaiting delivery/);
-  assert.match(source, /FedEx/);
-  assert.match(source, /USPS/);
+test('public lifecycle records receipt and limited telemetry without inferring shipment scans or readiness', () => {
+  assert.match(source, /Received · Intake pending · Telemetry in testing/);
+  assert.match(source, /Received \/ Intake pending/);
+  assert.match(source, /December 11, 2026/);
+  assert.match(source, /First cellular connection and physical telemetry received in Digital HQ/);
+  assert.match(source, /Historical carrier scans were not independently verified/);
   assert.match(source, /360-degree metal clip/);
-  assert.doesNotMatch(source, /Pre-purchase|pre-acquisition|Questions before acquisition|has not purchased/i);
-  assert.doesNotMatch(passportHtml, /pre-purchase|No camera has been acquired/i);
-  assert.match(passportHtml, /supplier reports dispatch/i);
-  assert.match(source, /Carrier possession remains unverified/i);
-  assert.doesNotMatch(source, /Handed to carrier|With carrier|In transit|Supplier confirmed handoff/i);
-  assert.doesNotMatch(passportHtml, /in transit|purchased and dispatched/i);
+  assert.match(source, /Video, audio, location and remote commands remain off/);
+  assert.match(source, /interruptions occurred, and reported battery, storage and signal accuracy are not yet validated/i);
+  for (const publicContent of [source, passportHtml, editorialRules]) {
+    assert.doesNotMatch(publicContent, /awaiting delivery|delivery is pending|not yet received|not yet here|testing has not begun/i);
+  }
+  assert.match(passportHtml, /received; intake pending/i);
+  assert.match(passportHtml, /telemetry in testing/i);
+  assert.match(editorialRules, /Do not claim current online status/);
 });
 
 test('public text does not disclose private commercial or shipment details', () => {
@@ -67,11 +69,12 @@ test('labeled device identifiers are rejected without blocking status placeholde
 });
 
 test('no field testing, commissioning or operational readiness is claimed', () => {
-  assert.match(source, /not been received, commissioned, deployed or field-tested/i);
+  assert.match(source, /not been commissioned, deployed or field-tested/i);
   assert.match(source, /not currently offered for sale or deployment/i);
   assert.match(source, /manufacturer-reported/i);
   assert.doesNotMatch(source, /\b(field-proven|field-ready|operational(ly)? ready|commissioned and|in service)\b/i);
-  for (const result of source.matchAll(/result: '([^']+)'/g)) assert.equal(result[1], 'Not tested');
+  const results = [...source.matchAll(/result: '([^']+)'/g)].map(m => m[1]);
+  assert.deepEqual(results, ['Not tested', 'In testing', 'Not tested', 'Not tested', 'Not tested', 'Not tested']);
 });
 
 test('streaming claim follows the manufacturer integration documentation', () => {
