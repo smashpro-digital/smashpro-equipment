@@ -51,7 +51,7 @@ function StudyNav({ current }: { current: 'passport' | 'study' }) {
 function StageNotice() {
   return <div className="s7p-stage" role="status">
     <span className="s7p-stage__dot" aria-hidden="true" />
-    <div><strong>Received · Intake pending · Telemetry in testing</strong><p>SmashPro received the evaluation unit and recorded first physical telemetry in Digital HQ on December 11, 2026. It has not been commissioned, deployed or field-tested. Video, audio, location and remote commands remain off.</p></div>
+    <div><strong>Received · Intake pending · Telemetry in testing</strong><p>SmashPro received the evaluation unit and recorded first physical telemetry in Digital HQ on December 11, 2026. It has not been commissioned, deployed or field-tested. Video, audio, location and remote commands remain off at the integration gateway.</p></div>
   </div>;
 }
 
