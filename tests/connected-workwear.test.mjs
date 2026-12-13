@@ -305,7 +305,7 @@ test("release state: owner-approved release committed; public requires a dated o
   assert.match(deploy, /workwear_release:[\s\S]*?default: false/);
   assert.match(deploy, /release-source\/scripts\/verify-workwear-release\.mjs "\$\{\{ inputs\.workwear_release \}\}" dist/);
   assert.match(deploy, /npm run rehearse:workwear/);
-  assert.match(deploy, /local-dir: \.\/dist\//);
+  assert.match(deploy, /equipment_sftp\.py release --site dist /);
   assert.doesNotMatch(deploy, /dist-workwear-rehearsal/);
   assert.match(readFileSync(".gitignore", "utf8"), /^dist-workwear-rehearsal\/$/m);
 });

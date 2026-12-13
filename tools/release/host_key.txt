@@ -1,0 +1,2 @@
+SHA256:cMXih8p4/Pt16pwZfA6hBCDQQbrxY14wSP3AV7IBB4o
+RSA 4096, port 2222. The same key as in smashpro-home-services. Change it only in a reviewed pull request, after confirming the new key with the hosting company.

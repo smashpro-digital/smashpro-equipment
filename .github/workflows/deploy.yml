@@ -5,8 +5,18 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+  # By hand: check is read only and may run from a branch. release and rollback run from main only. See tools/release/README.md.
   workflow_dispatch:
     inputs:
+      mode:
+        description: 'check (read only), release or rollback'
+        type: choice
+        options: [check, release, rollback]
+        default: check
+      rollback_run:
+        description: 'rollback: the run ID to undo (the number in its address)'
+        type: string
+        default: ''
       shipment_release:
         description: 'Shipment-specific release: require live shipment evidence in addition to local safeguards'
         type: boolean
@@ -26,6 +36,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: production-equipment-showroom
@@ -34,6 +45,7 @@ concurrency:
 jobs:
   validate:
     name: Validate production build
+    if: inputs.mode != 'rollback'
     runs-on: ubuntu-latest
     steps:
       - name: Check out showroom source
@@ -45,6 +57,11 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      # First, so a pull request with an exposed photo fails within a minute.
+      - name: Refuse photos and videos that contain a location
+        run: python3 tools/release/media_location.py images public docs deploy project_sources
+      - name: Verify the guarded SFTP release
+        run: pip install -q paramiko==3.5.1 && python3 tools/release/tests/equipment-sftp-release.test.py
       - name: Install locked dependencies
         run: npm ci
       - name: Run TypeScript checks
@@ -97,8 +114,13 @@ jobs:
   deploy:
     name: Deploy static showroom to production
     needs: validate
-    if: github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch' && (inputs.mode == 'check' || (inputs.mode == 'release' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-latest
+    # SFTP only. The SFTP_* secrets win once they exist; until then the same account's stored FTP_* values are used,
+    # over SFTP. FTP_PORT is for plain FTP and is never used.
+    env:
+      SFTP_HOST: ${{ secrets.SFTP_HOST || secrets.FTP_SERVER }}
+      SFTP_USERNAME: ${{ secrets.SFTP_USERNAME || secrets.FTP_USERNAME }}
     environment:
       name: production
       url: https://smashpro.app/equipment/
@@ -131,30 +153,48 @@ jobs:
       - name: Require authorized public catalog for AKASO activation
         if: inputs.akaso_release
         run: node --experimental-strip-types release-source/scripts/verify-akaso-catalog.mjs
-      - name: Verify required deployment settings
+      - name: Install the SFTP client
+        run: pip install -q paramiko==3.5.1
+      - name: Check the live site and save the files this release replaces
         env:
-          FTP_SERVER: ${{ secrets.FTP_SERVER }}
-          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
-          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
-          FTP_PORT: ${{ secrets.FTP_PORT }}
-        run: |
-          missing=0
-          for name in FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PORT; do
-            if [ -z "${!name}" ]; then
-              echo "::error title=Missing deployment secret::GitHub secret $name is required for the equipment showroom deployment."
-              missing=1
-            fi
-          done
-          exit "$missing"
-      - name: Deploy generated output incrementally
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: python3 release-source/tools/release/equipment_sftp.py check --site dist --snapshot snapshot
+      # This repository is public, so anyone can download this. Files with a location are never in it.
+      - name: Keep the saved files for rollback
+        uses: actions/upload-artifact@v4
         with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          port: ${{ secrets.FTP_PORT }}
-          protocol: ftp
-          local-dir: ./dist/
-          server-dir: /public_html/smashpro.app/equipment/
-          state-name: .ftp-deploy-sync-state-v2.json
-          dangerous-clean-slate: false
+          name: equipment-rollback
+          path: snapshot/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Release the site over SFTP
+        if: inputs.mode == 'release'
+        env:
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: python3 release-source/tools/release/equipment_sftp.py release --site dist --snapshot snapshot
+
+  rollback:
+    name: Roll back one release
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'rollback' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+      url: https://smashpro.app/equipment/
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get the files saved by that release
+        uses: actions/download-artifact@v4
+        with:
+          name: equipment-rollback
+          path: snapshot
+          run-id: ${{ inputs.rollback_run }}
+          github-token: ${{ github.token }}
+      - name: Put them back over SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST || secrets.FTP_SERVER }}
+          SFTP_USERNAME: ${{ secrets.SFTP_USERNAME || secrets.FTP_USERNAME }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD || secrets.FTP_PASSWORD }}
+        run: pip install -q paramiko==3.5.1 && python3 tools/release/equipment_sftp.py rollback --snapshot snapshot

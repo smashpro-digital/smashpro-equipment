@@ -15,12 +15,14 @@ test('offline artifact policy retains actual evidence guards without a shipment 
 test('frontend deployment keeps mandatory safeguards without depending on shipment monitoring', () => {
   const workflow = readFileSync('.github/workflows/deploy.yml', 'utf8');
   assert.match(workflow, /needs: validate/);
-  assert.match(workflow, /if: github.ref == 'refs\/heads\/main' && github.event_name == 'workflow_dispatch'/);
+  assert.match(workflow, /if: github.event_name == 'workflow_dispatch' && \(inputs.mode == 'check' \|\| \(inputs.mode == 'release' && github.ref == 'refs\/heads\/main'\)\)/);
+  assert.match(workflow, /if: inputs.mode == 'release'\s+env:\s+SFTP_PASSWORD: .*\s+run: python3 release-source\/tools\/release\/equipment_sftp.py release/);
   assert.match(workflow, /if: inputs.shipment_release\s+run: node --experimental-strip-types release-source\/scripts\/verify-ardhi-release.mjs/);
   assert.match(workflow, /if: inputs.akaso_release\s+run: node --experimental-strip-types release-source\/scripts\/verify-akaso-catalog.mjs/);
   assert.match(workflow, /run: node --experimental-strip-types release-source\/scripts\/verify-ardhi-artifact.mjs/);
-  for (const check of ['npm run typecheck','npm test','npm run build','npm run validate:index','FTP_SERVER FTP_USERNAME FTP_PASSWORD FTP_PORT','server-dir: /public_html/smashpro.app/equipment/','dangerous-clean-slate: false']) assert.ok(workflow.includes(check), check);
+  for (const check of ['npm run typecheck','npm test','npm run build','npm run validate:index','media_location.py images public docs','equipment_sftp.py check --site dist','equipment_sftp.py rollback']) assert.ok(workflow.includes(check), check);
   assert.ok(!workflow.includes('continue-on-error'), 'Do not blanket-ignore validation failures');
+  assert.ok(!/FTP-Deploy-Action|protocol: ftp|secrets\.FTP_PORT/.test(workflow), 'SFTP only');
   assert.ok(!workflow.includes('needs: shipment'));
   const monitor = readFileSync('.github/workflows/shipment-health.yml', 'utf8');
   assert.match(monitor, /schedule:/);
