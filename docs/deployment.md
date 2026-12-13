@@ -1,12 +1,14 @@
 # Equipment deployment runbook
 
+> **Since 2026-12-13 releases use SFTP only.** Modes, rollback, server identity and secrets: [tools/release/README.md](../tools/release/README.md). Run the workflow with `mode=release`; the default only checks. Dated sections below that mention FTP describe earlier releases. The separate MZIGO-27E workflow is gone: its page is part of every normal build.
+
 ## Hosting and required dependencies
 
-The React/Vite multi-page website is published to **https://smashpro.app/equipment/** by the existing FTP workflow, with `dist/` as the only payload and `/public_html/smashpro.app/equipment/` as the fixed destination. `vite.config.ts` sets the `/equipment/` base and physical HTML entrypoints. Hosting does not require a Railway process. Incremental deployment keeps `dangerous-clean-slate: false` and the existing FTP sync-state filename.
+The React/Vite multi-page website is published to **https://smashpro.app/equipment/** by a manual SFTP workflow, with `dist/` as the only payload and `/public_html/smashpro.app/equipment/` as the fixed destination. `vite.config.ts` sets the `/equipment/` base and physical HTML entrypoints. Hosting does not require a Railway process. Incremental deployment keeps the earlier sync-state filename and never touches files it did not upload.
 
 | Classification | Dependencies and purpose |
 | --- | --- |
-| Required build/publish | Source and Git LFS assets; Node 22 and locked npm dependencies; TypeScript/tests/build; public-index and protected-artifact checks; reviewed local ARDHI evidence/photo hash; GitHub artifact transfer; four FTP secrets; fixed production directory and environment controls |
+| Required build/publish | Source and Git LFS assets; Node 22 and locked npm dependencies; TypeScript/tests/build; public-index and protected-artifact checks; reviewed local ARDHI evidence/photo hash; GitHub artifact transfer; hosting sign-in and pinned server key; fixed production directory and environment controls |
 | Optional runtime | Railway-hosted ARDHI shipment API, consumed only by the passport's shipment feature; Digital HQ affiliate projection for the approval-gated AKASO card; feature-specific public document/catalog and WordPress build-content reads |
 | Independent infrastructure | Railway account/plan, worker operation, shipment persistent volume and provider integrations; other applications' deployment pipelines and administrative APIs |
 
@@ -29,7 +31,7 @@ The owner clarified on October 13 that optional Railway outages must not block u
 
 ## Pipeline and retained safeguards
 
-`.github/workflows/deploy.yml` retains required typecheck, tests, Vite build, public-index validation, protected pages/media, LFS video size, artifact upload/download, main-only manual production deployment and production environment controls. All four secret checks remain mandatory: `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_PORT`. Their names were verified present on October 13; the workflow still checks actual nonempty availability before every upload and never logs values.
+`.github/workflows/deploy.yml` retains required typecheck, tests, Vite build, public-index validation, protected pages/media, LFS video size, artifact upload/download, main-only manual production deployment and production environment controls. The release tool checks that host, user name and password are present before it connects, and never logs values.
 
 The split preserves the original rules:
 
@@ -45,8 +47,8 @@ Do not blanket-ignore failures or set `continue-on-error` on required checks. Fo
 
 1. Start a dedicated branch from current main; preserve unrelated checkouts. Run tests, build and `git diff --check`; open a PR and pass required checks before a conventional merge.
 2. Inspect current production and preserve the last successful artifact/commit for rollback. Verify live HTML and its referenced assets match that artifact. Confirm the fixed destination and secret names.
-3. Run **Actions > Build and Deploy Equipment Showroom > Run workflow** on main. Select the feature-specific inputs required by this release. For this AKASO activation: `akaso_release=true`, `shipment_release=false`.
-4. Confirm both validation and FTP upload succeed. A successful build or merge alone does not publish the website.
+3. Run **Actions > Build and Deploy Equipment Showroom > Run workflow** on main with `mode=check`, read the result, then again with `mode=release`. Select the feature-specific inputs required by this release. For this AKASO activation: `akaso_release=true`, `shipment_release=false`.
+4. Confirm both validation and the SFTP release succeed. A successful build or merge alone does not publish the website.
 5. Inspect the actual live page and asset URLs, including compressed browser responses. If normal HTML is stale, compare `Age`, `Last-Modified`, ETag and bundle names; revalidate only the Equipment HTML URL with no-cache request headers and verify a fresh normal-URL browser session. A query-busted result alone is not acceptance. Verify affected functionality, public approval boundaries and mobile/desktop layout. Capture 390px and 1440px production evidence.
 6. Record commit, PR, workflow run, artifact/rollback evidence and live acceptance. Keep outages in independent monitoring visible and honestly reported.
 
@@ -56,7 +58,7 @@ The last successful pre-AKASO frontend release is `b80a2d0875d9999df569e429811d6
 
 For a code rollback, revert the AKASO application commit `24505c3` in a reviewed PR **while retaining this pipeline correction**, pass checks, merge, and dispatch the current workflow with `akaso_release=false`. This rebuilds the prior application source; do not describe it as restoring byte-identical artifact output. The current workflow still checks the original protected media and local arrival evidence and deploys incrementally to the same directory. Do not revert the workflow correction merely to roll back application content.
 
-If byte-identical artifact restoration is needed, use the retained artifact with the existing approved bounded FTP release procedure, verifying the reviewed file allowlist and hashes. Do not delete unrelated remote files or restore databases/volumes. Withdraw an affiliate placement only through its existing authenticated HQ controls if withdrawal is intended; reverting a renderer does not change canonical affiliate approvals.
+If byte-identical artifact restoration is needed, run the workflow with `mode=rollback` and the run ID of the release to undo. Do not delete unrelated remote files or restore databases/volumes. Withdraw an affiliate placement only through its existing authenticated HQ controls if withdrawal is intended; reverting a renderer does not change canonical affiliate approvals.
 
 ## October 13 correction receipt
 
