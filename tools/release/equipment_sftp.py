@@ -43,7 +43,7 @@ def connect():
 
 def read(s, path):
     try:
-        with s.open(remote(path), 'rb') as f: return f.read()
+        with s.open(remote(path), 'rb') as f: f.prefetch(s.stat(remote(path)).st_size); return f.read()   # without it every 32 KB waits for an answer
     except FileNotFoundError: return None
 
 def folders(s, path):
@@ -60,7 +60,7 @@ def write(s, path, data):
     try: mode = stat.S_IMODE(s.stat(remote(path)).st_mode)
     except FileNotFoundError: mode = 0o644
     try:
-        with s.open(part, 'wb') as f: f.write(data)
+        with s.open(part, 'wb') as f: f.set_pipelined(True); f.write(data)
         s.chmod(part, mode); s.posix_rename(part, remote(path))
     except Exception:
         try: s.remove(part)
