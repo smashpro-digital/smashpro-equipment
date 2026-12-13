@@ -7,7 +7,10 @@ import pathlib, re, struct, sys
 
 MEDIA = {'.jpg', '.jpeg', '.png', '.webp', '.heic', '.heif', '.avif', '.tif', '.tiff', '.gif', '.mp4', '.mov', '.m4v', '.pdf', '.ai', '.svg'}
 TEXT = re.compile(rb'GPSL(?:at|ong)itude\s*[=>]\s*["\']?\s*[-+]?\d', re.I)   # XMP
-VIDEO = re.compile(rb'\xa9xyz....[-+]\d|com\.apple\.quicktime\.location\.ISO6709.{0,400}?[-+]\d{2}\.\d+[-+]\d', re.S)
+# The location box of a video, the one of a QuickTime file, and the text track of a drone.
+VIDEO = re.compile(rb'\xa9xyz....[-+]\d|com\.apple\.quicktime\.location\.ISO6709.{0,400}?[-+]\d{2}\.\d+[-+]\d|\[latitude ?: ?[-+]?\d', re.S)
+LOCI = re.compile(rb'loci\0{4}..[^\0]{0,200}\0[\0-\x02](.{8})', re.S)   # 3GPP box: name, role, longitude, latitude
+GOPRO = re.compile(rb'GPS[59][l?].{3}(.{8})', re.S)   # telemetry: latitude, longitude
 
 def entries(d, base, at, e):
     n, = struct.unpack_from(e + 'H', d, base + at)
@@ -33,7 +36,7 @@ def has_location(d):
         while at >= 0:
             if tiff(d, at): return True
             at = d.find(head, at + 4)
-    return bool(TEXT.search(d) or VIDEO.search(d))
+    return bool(TEXT.search(d) or VIDEO.search(d) or any(any(m[1]) for p in (LOCI, GOPRO) for m in p.finditer(d)))
 
 def is_media(path): return pathlib.PurePosixPath(path).suffix.lower() in MEDIA
 
