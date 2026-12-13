@@ -14,6 +14,15 @@ The React/Vite multi-page website is published to **https://smashpro.app/equipme
 
 A particular release can require its feature's live acceptance contract: use `akaso_release=true` for AKASO activation and `shipment_release=true` for shipment-specific changes. This does not make those services prerequisites of unrelated frontend releases. Never modify data or synthesize successful responses to satisfy a release check.
 
+## Stored builds
+
+| Stored on GitHub | When | Kept |
+|---|---|---|
+| `equipment-showroom-dist` (the full build, about 730 MB) | Manual runs only, to pass it to the deploy job | 1 day |
+| `equipment-rollback` (the files a release replaced) | Every check and release | 90 days |
+
+Pull requests and merges build and test the site but store nothing. To get an earlier build, check out its commit and run `npm ci && npm run build`. The free plan stores 500 MB for private repositories, so do not raise these limits without checking the cost.
+
 ## Why the old shipment gate existed
 
 Commit `cd51634` (September 12, PR #43) introduced the global healthy-shipment preflight while connecting the ARDHI passport to public HQ shipment evidence. It also made production upload manual on main. Commit `3ad7065` (PR #50) tightened that check for confirmed ocean transit. Commit `8017688` later reconciled the manufacturer-confirmed port arrival with the separate historical ocean-transit response.

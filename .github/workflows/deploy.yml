@@ -103,13 +103,16 @@ jobs:
             missing=1
           fi
           exit "$missing"
+      # Only a manual run hands the build to the deploy job, and only for a day: it is about 730 MB, more than a private
+      # repository may store for free. Any commit can be built again. The files for a rollback are kept separately.
       - name: Upload validated showroom artifact
+        if: github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@v4
         with:
           name: equipment-showroom-dist
           path: dist/
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 1
 
   deploy:
     name: Deploy static showroom to production
