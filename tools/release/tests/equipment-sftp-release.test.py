@@ -112,6 +112,8 @@ sys.path.insert(0, str(REPO / 'tools/release')); from media_location import has_
 ok(has_location(jpeg(exif(11))) and has_location(jpeg(exif(11, '>'))), 'finds a location in a photo, in both byte orders')
 ok(has_location(EXPOSED) and not has_location(CLEAN), 'and in a second picture stored inside it, but not in empty fields')
 ok(has_location(jpeg(exif(None), tail=MOTION)) and has_location(MOTION), 'and in the short video inside a motion photo, or a video')
+loci = lambda point: b'loci\0\0\0\0\x15\xc7\0\0' + point + b'\0\0\0\0earth\0'; gopro = lambda point: b'GPS5l\x14\0\x01' + point + b'\0' * 12
+ok(all(has_location(f(b'\0\x0b\x1c\x71\0\x0b\x1c\x71')) and not has_location(f(b'\0' * 8)) for f in (loci, gopro)) and has_location(b'[latitude: 11.1111] [longitude: -11.1111]'), 'and in other video boxes, action camera telemetry and drone text, but not when it is empty')
 ok(has_location(b'RIFF....WEBPEXIF' + exif(11)) and has_location(b'<x:xmpmeta exif:GPSLatitude="11,1.1N"/>') and not has_location(b'GPSLatitude=""'), 'and in WebP and XMP')
 gate = lambda: subprocess.run([sys.executable, str(REPO / 'tools/release/media_location.py'), str(build)], capture_output=True, text=True)
 g = gate(); ok(g.returncode == 1 and 'new.jpg' in g.stdout and '1 with a location' in g.stdout, 'the repository check fails and names the file'); (build / 'images/new.jpg').unlink(); ok(gate().returncode == 0, 'and passes without it')
