@@ -98,6 +98,8 @@ def plan(s, site):
     live, bad = {}, []
     for p in changed + gone:
         live[p] = read(s, p); d = digest(live[p]); new = files.get(p)
+        # The earlier FTP releases changed the line ends of some text files. The text is the same, so that is not a foreign change.
+        if d not in (None, new, was.get(p)) and digest(live[p].replace(b'\r\n', b'\n')) == was.get(p): d = was[p]
         state = 'already as released' if d == new else 'absent' if d is None else 'as expected' if d == was.get(p) else 'DIFFERENT'
         print(f"{'delete' if p in gone else 'upload' if p in was else 'add'} {p}: live file {state}"); bad += [p] * (state == 'DIFFERENT')
     print(f'{len(files)} files in the site, {len(changed)} to upload, {len(gone)} to delete')
