@@ -17,9 +17,9 @@ import { mzigoMediaAnchor } from "../domain/mzigoArchive";
 
 const recordSections = [
   { title: "Engineering", detail: "Component-level observations link to the dated factory archive. Ratings remain qualified by their source.", href: "#engineering" },
-  { title: "Procurement", detail: "The public record confirms the deposit and current payment stage without publishing private amounts or terms.", href: "#history" },
+  { title: "Procurement", detail: "The public record confirms the deposit and completed final payment without publishing private amounts or terms.", href: "#history" },
   { title: "Factory Updates", detail: "Dated factory evidence preserves assembly, finish, revisions, QC status and build approval.", href: "#mzigo-build-story" },
-  { title: "Shipping", detail: "Crating is photographed and Qingdao staging is supplier-reported. Booking, sailing, delivery and commissioning await separate evidence.", href: "#shipping-evidence" },
+  { title: "Shipping", detail: "Crating is photographed and departure is supplier-confirmed. Unloading, customs, delivery and commissioning await separate evidence.", href: "#shipping-evidence" },
   { title: "Maintenance", detail: "The machine remains pre-commissioning with no completed maintenance events.", href: "#service" },
   { title: "Documents, Downloads and Manuals", detail: "Public documents appear only after their source and public status are verified.", href: "#documents" },
   { title: "Service Notes", detail: "Operational notes will be added to the unit record after commissioning and documented work.", href: "#service" },

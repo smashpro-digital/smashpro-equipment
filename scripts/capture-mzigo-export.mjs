@@ -43,7 +43,7 @@ try {
       await page.screenshot({ path: `${out}/${asset}-${width}.png`, fullPage: true });
       if (asset === 'mzigo' && phase === 'after') {
         await page.locator('#export-evidence').screenshot({ path: `${out}/mzigo-evidence-${width}.png` });
-        assert.match(record.text, /Paid in full.*Qingdao export staging/i);
+        assert.match(record.text, /Paid in full.*Ocean Transit/i);
         assert.match(record.text, /750 kg/); assert.match(record.text, /500 kg/);
         assert.match(record.text, /QLUP202609010001/);
         assert.doesNotMatch(record.text, /Final Payment Pending|SP-MZIGO-27E.*production started/i);

@@ -24,7 +24,7 @@ export function MzigoExportEvidence() {
       <li>Machine moved onto an export skid; wheel blocking and crate-wall assembly photographed.</li>
       <li>Spare wheel and packaged accessories placed in the dump bed.</li>
       <li>Wooden crate closed at the photographed 15:26 timestamp on October 6. That original remains private because its warehouse address/contact label is visible.</li>
-      <li>Supplier reported Qingdao warehouse staging on October 7; awaiting freight booking and sailing evidence.</li>
-    </ol><p><a href="#mzigo-archive-export-journey">Explore the dated photographs and skid videos in Export Journey →</a></p><p>Container, bill of lading, vessel, voyage, departure, ETA, destination port, customs and last-mile carrier remain unconfirmed. No sea departure or delivery is inferred from a crate or warehouse report.</p></div>
+      <li>Supplier reported Qingdao warehouse staging on October 7, then confirmed departure on October 23.</li>
+    </ol><p><a href="#mzigo-archive-export-journey">Explore the dated photographs and skid videos in Export Journey →</a></p><p>Container and bill-of-lading documents, unloading, customs release and the local carrier remain unconfirmed. These October photographs do not prove vessel loading or delivery; the current position is in the Journey section.</p></div>
   </section>;
 }

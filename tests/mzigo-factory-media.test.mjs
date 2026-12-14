@@ -139,7 +139,10 @@ test('ocean-transit lifecycle has one current stage and does not advance arrival
   assert.ok(mzigoLifecycle.filter(s => s.status === 'pending').every(s => s.progress === 0));
   assert.deepEqual(mzigo.factoryUpdate.timeline.slice(6), mzigoLifecycle.map(s => ({label:s.label,status:s.status === 'complete' ? 'completed' : s.status === 'current' ? 'current' : 'upcoming'})));
   assert.equal(mzigoShippingEvidenceSlots.find(s => s.id === 'final-payment').status, 'Complete');
-  assert.ok(mzigoShippingEvidenceSlots.filter(s => !['final-payment','packing-crating','port-milestones'].includes(s.id)).every(s => s.status === 'Pending'));
+  const slot = id => mzigoShippingEvidenceSlots.find(s => s.id === id).status;
+  for (const id of ['factory-departure','freight-booking']) assert.equal(slot(id), 'Supplier-confirmed', id);
+  assert.equal(slot('vessel-ocean'), 'In progress');
+  for (const id of ['final-tie-down','shipping-inspection','commercial-invoice','carrier-container','customs-delivery','commissioning']) assert.equal(slot(id), 'Pending', id);
   for (const id of ['commercial-invoice','packing-crating','factory-departure','freight-booking','carrier-container','port-milestones','vessel-ocean','customs-delivery','commissioning','final-tie-down','shipping-inspection']) assert.ok(mzigoShippingEvidenceSlots.some(s => s.id === id));
   assert.ok(mzigo.factoryUpdate.images.every(m => /2026-09-(14|15)/.test(m.src)));
 });
@@ -159,6 +162,15 @@ test('complete payment cannot coexist with stale payment copy in rendered or exp
   assert.equal(mzigo.timeline.find(e => e.id === 'mzigo-final-payment').occurredAt, '2026-10-01');
   assert.ok(mzigo.timeline.some(e => e.id === 'mzigo-deposit'));
   assert.ok(mzigo.timeline.some(e => e.id === 'mzigo-build-approved' && e.occurredAt === '2026-09-15'));
+});
+
+test('MZIGO page never contradicts its journey and publishes no shipment reference', () => {
+  const { MzigoPassport } = load('src/components/MzigoPassport.tsx');
+  const html = renderToStaticMarkup(React.createElement(MzigoPassport, {item:mzigo}));
+  assert.doesNotMatch(html, /awaiting freight booking|Booking, sailing|Pacific crossing|Panama|booking, vessel loading and sailing remain pending/i);
+  assert.equal((html.match(/None of these checks has been done/g) || []).length, 1);
+  for (const text of [html, JSON.stringify(mzigo), ...['src/data/mzigoPassport.ts','src/data/mzigoPlatform.ts','src/components/MzigoPassport.tsx','docs/fleet/SP-MZIGO-26E-PASSPORT.md','docs/fleet/SP-MZIGO-26E-PROCUREMENT.md','docs/fleet/SP-MZIGO-26E-ARRIVAL-COMMISSIONING.md'].map(p => readFileSync(p,'utf8'))])
+    assert.doesNotMatch(text, /\bQDOH\d+|\b1289-?0?\d*E\b/);
 });
 
 test('procurement preserves the deposit and separates machine cost, processing fee and evidence source', () => {
@@ -195,8 +207,8 @@ test('shared journey uses asset-specific evidence and computes lifecycle positio
   const { FleetPassportJourney, PassportReadingStatus } = load('src/components/FleetPassportJourney.tsx');
   const { mzigoLifecycle, mzigoPublicLocation, mzigoStatusDetail } = load('src/data/mzigoPassport.ts');
   const html = renderToStaticMarkup(React.createElement(FleetPassportJourney, { assetId:mzigo.fleetId, stages:mzigoLifecycle, location:mzigoPublicLocation, description:mzigoStatusDetail, metrics:[] }));
-  assert.match(html, /Supplier shipment evidence plus public vessel-route context; not cargo-specific live tracking/);
-  assert.match(html, /2026-11-15/);
+  assert.match(html, /unloading of this machine is not confirmed/);
+  assert.match(html, /2026-12-04/);
   assert.match(html, /12 \/ 17/);
   assert.match(html, /href="#shipping-evidence"/);
   assert.doesNotMatch(html, /EVER MAX|SP-ARDHI-26|latitude|longitude/);

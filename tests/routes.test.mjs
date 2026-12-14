@@ -199,7 +199,7 @@ test("both fleet passports retain identity sections and the current Mzigo eviden
     .forEach(heading => assert.ok(mzigoPassport.includes(`# ${heading}`), heading));
   assert.match(mzigoPassport, /\*\*SP-MZIGO-26E\*\*/);
   assert.match(mzigoPassport, /do \*\*not\*\* by themselves prove/);
-  assert.match(mzigoPassport, /Shipped \/ Ocean Transit — Pacific Crossing/);
+  assert.match(mzigoPassport, /Shipped \/ Ocean Transit — Vessel at Savannah, cargo release pending/);
 });
 
 test("SP-MZIGO-26E retains historical payload beside physical plate evidence", () => {

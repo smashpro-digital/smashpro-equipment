@@ -2,8 +2,8 @@
 
 > **SmashPro Fleet Equipment Passport**  
 > Version: 1.4<br>
-> Status: Shipped / Ocean Transit — Pacific Crossing<br>
-> Last Updated: 2026-11-16
+> Status: Shipped / Ocean Transit — Vessel at Savannah, cargo release pending<br>
+> Last Updated: 2026-12-14
 
 ---
 
@@ -277,7 +277,7 @@ SP-ARDHI-26 is intended for loading, digging, grading, and material placement. S
 
 # Shipping / Readiness
 
-Current public state: **Shipped / Ocean Transit — Pacific Crossing**
+Current public state: **Shipped / Ocean Transit — Vessel at Savannah, cargo release pending**
 
 Completed or visually documented:
 
@@ -289,23 +289,23 @@ Completed or visually documented:
 - Custom branding / identity graphics
 - Hydraulic dump-bed actuation evidence
 - Powered front-light evidence
+- Final payment
+- Wooden crate
+- Supplier-confirmed freight booking, factory handoff, vessel assignment and ocean departure
 
 Open milestones requiring separate confirmation:
 
 - Final tie-down hardware installation/evidence
 - Final shipping-preparation inspection
-- Crate completion
-- Factory departure
-- Freight booking and freight/tracking identifiers
-- Export packing and loading
 - Export inspection
-- Port delivery and vessel booking
-- Ocean departure and tracking
-- U.S. delivery
+- Container loading
+- Carrier and container documents
+- U.S. arrival and unloading of this machine
 - Customs release
+- U.S. delivery
 - Fleet commissioning
 
-Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Supplier-reported Qingdao warehouse staging is current; freight booking and all sea-transit, receipt and commissioning gates remain pending.
+Prepared evidence slots retain separate gates for final-payment evidence, the final commercial invoice, packing and crating photographs, factory departure, freight booking, carrier and container identifiers, port milestones, cargo-linked vessel information, ocean transit, customs release, delivery, commissioning and field validation. The October 1 payment record completes Final Payment. Packing and crate completion are now photographed. Freight booking and ocean departure are supplier-confirmed. U.S. arrival, customs, receipt and commissioning remain pending.
 
 ---
 
@@ -327,17 +327,16 @@ Prepared evidence slots retain separate gates for final-payment evidence, the fi
 - ✅ Tie-Down Anchors Installed
 - ✅ Build Approved by SmashPro
 - ✅ Final Payment Complete — October 1, 2026
-- 🟢 Qingdao Export Staging — Current (supplier-reported)
+- ✅ Qingdao Export Staging — supplier-reported October 7
 - ⬜ Final Tie-Down Verification
 - ⬜ Final Shipping-Preparation Inspection
 - ✅ Wooden Crate — photographed October 6
 - ⬜ Export Inspection
-- ⬜ Factory Departure
-- ⬜ Freight Booking
+- ✅ Factory Departure — supplier-confirmed
+- ✅ Freight Booking — supplier-confirmed
 - ⬜ Container Loading
-- 🟢 Qingdao warehouse staging — reported October 7; sea departure unconfirmed
-- ⬜ Ocean Departure
-- ⬜ Ocean Tracking
+- ✅ Ocean Departure — October 23, supplier-confirmed
+- 🟢 Ocean Transit — Current; vessel at Savannah December 3
 - ⬜ U.S. Arrival
 - ⬜ Customs
 - ⬜ Delivery
@@ -348,13 +347,27 @@ Prepared evidence slots retain separate gates for final-payment evidence, the fi
 
 # October 23–November 16, 2026 Shipping Update
 
-Supplier confirmation records shipment **QDOH26100023** as shipped on **October 23, 2026**. Supplier-provided vessel/voyage context is **NUE TALOS / 1289-045E**. The supplier ETA remains **November 28, 2026**.
+Supplier confirmation records the shipment as sent on **October 23, 2026**. The shipment and voyage references are kept in private records. The supplier ETA at that time was **November 28, 2026**.
 
 Public vessel observations through November 15 support completion of the East Asia port rotation and a Pacific crossing toward **Panama/Colón**. Newer public schedules indicate an evolving Savannah window around **November 28–December 2**. Savannah remains schedule-supported rather than cargo-confirmed because the container number and bill of lading have not yet been supplied.
 
 Lifecycle evidence now supports Packing Preparation, Wooden Crate, Qingdao Export Staging, Freight Booked, Factory Handoff, Vessel Assignment and Ocean Departure as complete. **Ocean Transit** is current. Container Loading remains pending because the supplier reported that port-loading photography/evidence was unavailable. Export Inspection also remains pending until documentary evidence is received.
 
 U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pending.
+
+---
+
+# December 1–7, 2026 Savannah Update
+
+| Date | Report | Source | What it proves |
+|---|---|---|---|
+| December 1 | Savannah is the destination port; delivery continues to South Carolina | Supplier | Destination. The port ETA given was December 3 |
+| December 3 | The vessel berthed at Savannah | Public port report, checked December 4 | Position of the vessel only |
+| December 7 | A truck was waiting at the port for unloading | Supplier, private correspondence | A supplier report; not independently verified |
+
+**Ocean Transit stays current and U.S. Arrival stays pending.** U.S. Arrival needs a discharge or arrival record for this cargo, or physical receipt by SmashPro. The position of the vessel is not enough.
+
+No supplier delivery estimate is published. Shipment references, addresses and correspondence stay in private records. Preparation for receipt: [arrival and commissioning form](SP-MZIGO-26E-ARRIVAL-COMMISSIONING.md).
 
 ---
 
@@ -371,7 +384,7 @@ U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pendi
 | Field | Status |
 |------|--------|
 | Fleet Status | 🟢 Paid in Full |
-| Operational Status | Qingdao export staging (supplier-reported) |
+| Operational Status | Ocean transit; vessel at Savannah, cargo release pending |
 | Service Hours | 0 / Pre-commissioning |
 | Fleet Classification | Founders Fleet Asset |
 | Fleet Priority | Tier 1 |
@@ -398,8 +411,8 @@ Digital HQ, Equipment Registry, Fleet Registry and SPGo must reference SP-MTC-00
 
 # SP-MZIGO Roadmap
 
-1. Final payment completed October 1, 2026; preserve payment evidence in the procurement record. Qingdao export staging is current (supplier-reported).
-2. Record crating, export inspection, container loading, port delivery and ocean movement only as evidence arrives.
+1. Final payment completed October 1, 2026; preserve payment evidence in the procurement record. Ocean departure is supplier-confirmed.
+2. Record U.S. arrival, customs release and delivery only as evidence for this cargo arrives.
 3. Complete arrival inspection, commissioning and field validation.
 4. Use field results to engineer rated recovery, hitch, fender, lighting, wheel, tire, electrical and fleet-technology packages.
 5. Evaluate SP-MZIGO-27E as a future fleet asset informed by the Founders Edition. No future build is currently claimed.
@@ -412,7 +425,9 @@ The canonical [procurement record](SP-MZIGO-26E-PROCUREMENT.md) retains the prio
 
 # October 6–7, 2026 Identity and Export Evidence
 
-**Current: Paid in full · Qingdao export staging.** Final payment remains the existing October 1 milestone. October 6 timestamps document identity, accessories, skid preparation and completed crating. On October 7 the supplier statement relayed by the user said, “The machine is already in the warehouse at Qingdao Port.” This is a supplier report, not independent geolocation or evidence of sea departure.
+> Dated record. Later sections above supersede its status.
+
+**Status on October 7: Paid in full · Qingdao export staging.** Final payment remains the existing October 1 milestone. October 6 timestamps document identity, accessories, skid preparation and completed crating. On October 7 the supplier statement relayed by the user said, “The machine is already in the warehouse at Qingdao Port.” This is a supplier report, not independent geolocation or evidence of sea departure.
 
 The physical KYLIN plate reads **K600**, serial **QLUP202609010001**, load **750 kg**, vehicle weight **320 kg**, production year **2026**. Every value was visually checked against the original photograph. The plate is the strongest physical-unit rating evidence currently available. The earlier 500 kg / approximately 1,100 lb supplier description remains in history; the reason for the difference is unknown. Neither rating is a field load test or commissioning clearance.
 
@@ -422,4 +437,4 @@ The existing Export Journey archive now holds 14 photos and two additional skid 
 
 Packing sequence: accessories and plate recorded → machine positioned on skid → wheel blocking/crate walls → spare/accessory loadout → completed wooden crate → supplier-reported Qingdao warehouse staging. The two clips were received October 7; their capture dates are unknown. No duplicates were found in this batch.
 
-Freight booking, container, B/L, vessel/voyage, departure, ETA, destination port, customs, last-mile carrier, delivery, commissioning and field validation remain pending. The document-service integration is unchanged; photographed paperwork does not substitute for a complete downloadable manufacturer manual or shipping document.
+At October 7, freight booking, container, B/L, vessel/voyage, departure, ETA, destination port, customs, last-mile carrier, delivery, commissioning and field validation were pending. The document-service integration is unchanged; photographed paperwork does not substitute for a complete downloadable manufacturer manual or shipping document.

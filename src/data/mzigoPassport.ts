@@ -18,11 +18,14 @@ export const mzigoFinalPayment = {
 };
 
 export const mzigoPublicLocation = {
-  label: "Pacific crossing · Panama next",
-  verification: "Supplier shipment evidence plus public vessel-route context; not cargo-specific live tracking",
-  observedAt: "2026-11-15",
+  label: "Savannah, Georgia · vessel at port, cargo release pending",
+  verification: "Public port report for the vessel; unloading of this machine is not confirmed",
+  observedAt: "2026-12-04",
   evidenceHref: "#shipping-evidence",
 };
+
+/** Date of the newest report used in mzigoStatusDetail. */
+export const mzigoStatusAsOf = "2026-12-07";
 
 export const mzigoLifecycle: FleetLifecycleStage[] = [
   { id: "build-approved", label: "Build Approved", status: "complete", progress: 100, href: "#history-mzigo-build-approved" },
@@ -48,4 +51,7 @@ const currentIndex = mzigoLifecycle.findIndex(stage => stage.status === "current
 export const mzigoCurrentStage = mzigoLifecycle[currentIndex].label;
 export const mzigoNextStage = mzigoLifecycle[currentIndex + 1].label;
 export const mzigoStatusLabel = `Shipped · ${mzigoCurrentStage.toLowerCase()}`;
-export const mzigoStatusDetail = "Supplier-confirmed shipment QDOH26100023 departed October 23, 2026 and remains in ocean transit aboard the supplier-provided vessel/voyage context NUE TALOS 1289-045E. Public vessel observations through November 15 support completion of the East Asia rotation and a Pacific crossing toward Panama/Colón. The supplier ETA remains November 28; newer public schedules indicate an evolving Savannah window around November 28 to December 2, but Savannah is not cargo-confirmed. Container loading remains pending because port-loading evidence was unavailable. Export inspection, container/B/L, U.S. arrival, customs, delivery, commissioning and field validation remain pending until shipment-specific evidence is received.";
+// Vessel position is voyage context. It never completes U.S. Arrival: that stage needs a
+// discharge or arrival record for this cargo, or physical receipt by SmashPro.
+// Shipment references stay in private records and must not appear in public source.
+export const mzigoStatusDetail = "The supplier confirmed departure on October 23, 2026 and named Savannah, Georgia as the destination port, with delivery onward to South Carolina. A public port report shows the vessel reached Savannah on December 3. On December 7 the supplier reported that a truck was waiting at the port for unloading; this is not independently verified. Unloading of this machine, customs release, local delivery, commissioning and field validation are not confirmed and remain pending. Export inspection and container loading have no document yet.";

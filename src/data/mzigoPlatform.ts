@@ -1,4 +1,4 @@
-import { mzigoFinalPayment } from "./mzigoPassport";
+import { mzigoFinalPayment, mzigoLifecycle } from "./mzigoPassport";
 import type { EvidenceCategory, GalleryImage, MediaPublicationChannel } from "../types/equipment";
 
 export const mzigoEvidenceCategories: Array<{ id: EvidenceCategory; label: string }> = [
@@ -55,19 +55,38 @@ export const mzigoFinalConfiguration = [
   { label: "Securement hardware", value: "Bilateral tie-down / rope anchors", evidence: "Factory-installed transport hardware; no recovery rating claimed" },
 ];
 
+// Shipping steps read their status from the one lifecycle record, so the evidence
+// queue cannot contradict the journey shown on the same page.
+const shippingStatus = (stageId: string) => {
+  const stage = mzigoLifecycle.find(entry => entry.id === stageId);
+  if (!stage) throw new Error(`Unknown MZIGO lifecycle stage: ${stageId}`);
+  return stage.status === "pending" ? "Pending" : stage.status === "current" ? "In progress" : "Supplier-confirmed";
+};
+
 export const mzigoShippingEvidenceSlots = [
   { id: "final-payment", title: "Final payment evidence", status: mzigoFinalPayment.status === "complete" ? "Complete" : "Pending", evidence: mzigoFinalPayment.summary, advance: "Closes Final Payment only; no shipping milestone is completed by payment." },
   { id: "final-tie-down", title: "Final tie-down hardware installation/evidence", status: "Pending", evidence: "Final installation confirmation and dated shipping securement photographs", advance: "Earlier anchor photographs do not complete final shipping securement verification." },
   { id: "shipping-inspection", title: "Final shipping-preparation inspection", status: "Pending", evidence: "Dated final inspection record", advance: "Build approval does not complete the shipping-preparation inspection." },
   { id: "commercial-invoice", title: "Final commercial invoice", status: "Pending", evidence: "Final supplier invoice suitable for the private procurement record", advance: "Supports export documentation without publishing confidential terms." },
   { id: "packing-crating", title: "Packing and wooden crate", status: "Photographed", evidence: "October 6 skid, accessory loadout and crate assembly photographs; completed crate original retained privately for its contact label", advance: "Wooden crate complete; signed packing list and shipping inspection remain pending." },
-  { id: "factory-departure", title: "Factory departure", status: "Pending", evidence: "Dated handoff or transport record", advance: "Records physical departure from the factory." },
-  { id: "freight-booking", title: "Freight booking", status: "Pending", evidence: "Forwarder or carrier booking record", advance: "Records booking without implying loading or departure." },
-  { id: "carrier-container", title: "Carrier and container identifiers", status: "Pending", evidence: "Public-safe carrier, booking, container or bill-of-lading references", advance: "Identifiers remain empty until verified and approved for display." },
+  { id: "factory-departure", title: "Factory departure", status: shippingStatus("factory-departure"), evidence: "Supplier shipment confirmation; a dated transport document is still to be received", advance: "Records physical departure from the factory." },
+  { id: "freight-booking", title: "Freight booking", status: shippingStatus("freight-booking"), evidence: "Supplier shipment confirmation; the booking document is still to be received", advance: "Records booking without implying loading or departure." },
+  { id: "carrier-container", title: "Carrier and container identifiers", status: "Pending", evidence: "Carrier, container and bill-of-lading documents", advance: "Shipment references are kept in private records and are not displayed here." },
   { id: "port-milestones", title: "Qingdao warehouse / port staging", status: "Supplier-reported", evidence: "Supplier statement received October 7: machine already at the warehouse at Qingdao Port", advance: "Export staging only; no terminal clearance, container assignment, vessel loading or sailing inferred." },
-  { id: "vessel-ocean", title: "Vessel and ocean transit", status: "Pending", evidence: "Cargo-linked vessel/voyage evidence and documented departure", advance: "Vessel context alone does not prove cargo loading or departure." },
+  { id: "vessel-ocean", title: "Vessel and ocean transit", status: shippingStatus("ocean-tracking"), evidence: "Supplier-confirmed departure on October 23; public port report of the vessel at Savannah on December 3", advance: "A vessel at port does not prove that this machine was unloaded." },
   { id: "customs-delivery", title: "Customs and delivery", status: "Pending", evidence: "Import release, inland handoff and signed delivery evidence", advance: "Keeps customs and delivery as separate evidence gates." },
   { id: "commissioning", title: "Commissioning and field validation", status: "Pending", evidence: "Arrival inspection, commissioning checklist and later field records", advance: "No operational readiness or field performance is claimed before completion." },
+];
+
+// Planned checks only. A result is added when the check is done and documented.
+// The full form is docs/fleet/SP-MZIGO-26E-ARRIVAL-COMMISSIONING.md.
+export const mzigoReadinessChecks = [
+  { id: "receiving", title: "Receiving", detail: "Crate condition photographed before opening, packed weight confirmed for unloading, and contents compared with the October packing photographs." },
+  { id: "identity", title: "Identity", detail: "Manufacturer plate, QR panel and fleet number compared with this passport." },
+  { id: "electrical", title: "Battery and charging", detail: "Battery condition, wiring, charger label and first charge checked against manufacturer instructions." },
+  { id: "controls", title: "Controls and stopping", detail: "Remote pairing, emergency stop, loss-of-signal behavior, steering and braking checked without a load." },
+  { id: "hydraulics", title: "Hydraulics", detail: "Hoses, fluid level and leaks checked, then the empty dump bed raised and lowered." },
+  { id: "load", title: "Load and field validation", detail: "Loaded tests begin only after the rating difference between the plate and the earlier supplier value is settled with the manufacturer." },
 ];
 
 export const mzigoOptionGroups = [
