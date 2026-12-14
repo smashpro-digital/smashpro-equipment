@@ -19,17 +19,21 @@ async function get(path) {
   return response;
 }
 
-let entry;
+// The shell loads more than one module script (shared global bundle + app entry), so
+// collect every module script on every route, then follow their chunk imports.
+const entries = new Set();
 for (const route of routes) {
   const html = await (await get(route)).text();
   assert.match(html, /<div id="root"/, `${route} is not the showroom shell`);
-  entry ??= html.match(/<script[^>]+type="module"[^>]+src="([^"]+)"/)?.[1];
+  for (const m of html.matchAll(/<script[^>]+type="module"[^>]+src="([^"]+)"/g)) entries.add(m[1]);
 }
-assert.ok(entry, 'Showroom entry script not found');
-const scripts = [entry];
-const entryCode = await (await get(entry)).text();
-for (const chunk of entryCode.matchAll(/["'](\/equipment\/assets\/[^"']+\.js|\.\/[^"']+\.js)["']/g)) {
-  scripts.push(new URL(chunk[1], new URL(entry, origin)).pathname);
+assert.ok(entries.size, 'Showroom entry script not found');
+const scripts = [...entries];
+for (const entry of entries) {
+  const entryCode = await (await get(entry)).text();
+  for (const chunk of entryCode.matchAll(/["'](\/equipment\/assets\/[^"']+\.js|\.\/[^"']+\.js)["']/g)) {
+    scripts.push(new URL(chunk[1], new URL(entry, origin)).pathname);
+  }
 }
 let code = '';
 for (const script of [...new Set(scripts)]) code += await (await get(script)).text();
