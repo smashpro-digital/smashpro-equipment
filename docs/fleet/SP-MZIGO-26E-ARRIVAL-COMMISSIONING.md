@@ -1,6 +1,6 @@
 # SP-MZIGO-26E arrival and commissioning form
 
-**Status on December 14, 2026: prepared, nothing done.** The machine has not been received. Every result below is empty on purpose. Fill in a line only when the check was made, with the date, the person and a photo or document.
+**Status on December 15, 2026: customs cleared in Savannah, delivery pending.** The machine has not been received. Every result below is empty on purpose. Fill in a line only when the check was made, with the date, the person and a photo or document.
 
 This file is public. Keep addresses, shipment references, carrier contacts and phone numbers in private records.
 
@@ -12,8 +12,8 @@ This file is public. Keep addresses, shipment references, carrier contacts and p
 | Truck type and unloading method | "Door-to-door" does not say who unloads | |
 | Rated capacity of the unloading equipment, and its operator | Must exceed the packed gross weight at the reach needed | |
 | Firm, level place for the crate | | |
-| Discharge or arrival record for this cargo | Required before U.S. Arrival is marked complete | |
-| Customs release | Separate from arrival | |
+| Discharge or arrival record for this cargo | Required before U.S. Arrival is marked complete | SmashPro-confirmed 2026-12-15 (record private) |
+| Customs release | Separate from arrival | Cleared, SmashPro-confirmed 2026-12-15 (record private) |
 
 **Owner decision if SmashPro must unload:** hire a qualified unloading service, or use equipment with a documented rating for this weight. Decide this before accepting the appointment.
 

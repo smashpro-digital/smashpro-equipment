@@ -219,5 +219,5 @@ test("ARDHI's grapple references match the commissioned state and keep dated his
   }
   assert.match(postDelivery.summary, /approved for commissioning on November 16, 2026/);
   assert.match(postDelivery.summary, /fully commissioned with fitment verified on SP-ARDHI-26 per owner confirmation recorded December 9, 2026/);
-  assert.match(flagship, /'Fleet Status', 'Approved for commissioning · grapple commissioned Dec 9'/);
+  assert.match(flagship, /'Fleet Status', 'Ready for customer work · grapple commissioned'/);
 });

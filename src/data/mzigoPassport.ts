@@ -18,14 +18,14 @@ export const mzigoFinalPayment = {
 };
 
 export const mzigoPublicLocation = {
-  label: "Savannah, Georgia · vessel at port, cargo release pending",
-  verification: "Public port report for the vessel; unloading of this machine is not confirmed",
-  observedAt: "2026-12-04",
-  evidenceHref: "#shipping-evidence",
+  label: "Savannah, GA · Customs Cleared · Delivery Pending",
+  verification: "SmashPro-confirmed shipment state; carrier, tracking and delivery appointment not yet assigned",
+  observedAt: "2026-12-15",
+  evidenceHref: "#history-mzigo-customs-cleared",
 };
 
 /** Date of the newest report used in mzigoStatusDetail. */
-export const mzigoStatusAsOf = "2026-12-07";
+export const mzigoStatusAsOf = "2026-12-15";
 
 export const mzigoLifecycle: FleetLifecycleStage[] = [
   { id: "build-approved", label: "Build Approved", status: "complete", progress: 100, href: "#history-mzigo-build-approved" },
@@ -39,10 +39,10 @@ export const mzigoLifecycle: FleetLifecycleStage[] = [
   { id: "container-loading", label: "Container Loading", status: "pending", progress: 0, href: "#mzigo-archive-export-journey" },
   { id: "vessel-assignment", label: "Vessel Assignment", status: "complete", progress: 100, href: "#shipping-evidence" },
   { id: "ocean-departure", label: "Ocean Departure", status: "complete", progress: 100, href: "#mzigo-archive-export-journey" },
-  { id: "ocean-tracking", label: "Ocean Transit", status: "current", progress: 70, href: "#mzigo-archive-export-journey" },
-  { id: "us-arrival", label: "U.S. Arrival", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
-  { id: "customs", label: "Customs", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
-  { id: "delivery", label: "Delivery", status: "pending", progress: 0, href: "#mzigo-archive-delivery" },
+  { id: "ocean-tracking", label: "Ocean Transit", status: "complete", progress: 100, href: "#mzigo-archive-export-journey" },
+  { id: "us-arrival", label: "U.S. Arrival", status: "complete", progress: 100, href: "#mzigo-archive-delivery" },
+  { id: "customs", label: "Customs", status: "complete", progress: 100, href: "#mzigo-archive-delivery" },
+  { id: "delivery", label: "Delivery", status: "current", progress: 10, href: "#mzigo-archive-delivery" },
   { id: "commissioning", label: "Commissioning", status: "pending", progress: 0, href: "#service" },
   { id: "field-validation", label: "Field Validation", status: "pending", progress: 0, href: "#service" },
 ];
@@ -50,8 +50,9 @@ export const mzigoLifecycle: FleetLifecycleStage[] = [
 const currentIndex = mzigoLifecycle.findIndex(stage => stage.status === "current");
 export const mzigoCurrentStage = mzigoLifecycle[currentIndex].label;
 export const mzigoNextStage = mzigoLifecycle[currentIndex + 1].label;
-export const mzigoStatusLabel = `Shipped · ${mzigoCurrentStage.toLowerCase()}`;
-// Vessel position is voyage context. It never completes U.S. Arrival: that stage needs a
-// discharge or arrival record for this cargo, or physical receipt by SmashPro.
+export const mzigoStatusLabel = "Savannah, GA · Customs Cleared · Delivery Pending";
+// Vessel position is voyage context. It never completes U.S. Arrival on its own: U.S. Arrival and
+// Customs are complete on SmashPro's December 15 confirmation. Do not infer a carrier, tracking,
+// delivery appointment or departure from Savannah until SmashPro records one.
 // Shipment references stay in private records and must not appear in public source.
-export const mzigoStatusDetail = "The supplier confirmed departure on October 23, 2026 and named Savannah, Georgia as the destination port, with delivery onward to South Carolina. A public port report shows the vessel reached Savannah on December 3. On December 7 the supplier reported that a truck was waiting at the port for unloading; this is not independently verified. Unloading of this machine, customs release, local delivery, commissioning and field validation are not confirmed and remain pending. Export inspection and container loading have no document yet.";
+export const mzigoStatusDetail = "SP-MZIGO-26E is in Savannah, Georgia. Ocean transit and U.S. arrival are complete, and the machine has cleared U.S. customs (SmashPro-confirmed December 15, 2026). Delivery to South Carolina is pending: no carrier, tracking number or delivery appointment has been assigned yet. Commissioning and field validation follow delivery. Export inspection and container loading have no document yet.";

@@ -70,7 +70,7 @@ export const equipment: Equipment[] = [
     passportExplanation: "YF380 is retained as the manufacturer's model designation for service parts and documentation. SP-ARDHI-26 is the permanent SmashPro fleet identity.",
     partners: [{ id: "ardhi-infront-factory-build", brand: "Shandong Infront Machinery Group Co., Ltd.", category: "Factory / Build", relationship: "Factory / Build Partner", description: "Original manufacturer and factory-build support for the YF380 platform configured as SP-ARDHI-26.", status: "completed", storyUrl: "#history-production-complete" }],
     lifecycleMilestones: [
-      { id: "commissioning", label: "Commissioning", status: "upcoming", photos: [], videos: [] },
+      { id: "commissioning", label: "Commissioning", status: "completed", date: "2026-12-02", photos: [], videos: [] },
       { id: "first-startup", label: "First Startup", status: "upcoming", photos: [], videos: [] },
       { id: "first-job", label: "First Job", status: "upcoming", photos: [], videos: [] },
       { id: "10-hours", label: "10 Hours", status: "upcoming", photos: [], videos: [] },
@@ -114,6 +114,7 @@ export const equipment: Equipment[] = [
       { id: "ardhi-yfe380-operator-instruction-manual-202609", title: "Operator Manual", description: "Manufacturer-provided operating and safety manual covering machine components, controls, preparation, attachments, driving, storage, maintenance, specifications, and support.", source: "Shandong Infront Machinery Group", revision: "Manufacturer", verificationStatus: "verified", dateReceived: "September 2026", downloadName: "SP-ARDHI-26-YFE380-Operator-Instruction-Manual.pdf", kind: "manual", url: "/equipment/documents/sp-ardhi-26/yfe380-operator-instruction-manual.pdf", publicDisplay: true },
     ], serviceHistory: [],
     timeline: [
+      { id: "ardhi-commissioned-20261202", occurredAt: "2026-12-02", kind: "status", title: "Commissioned · ready for customer work", detail: "Owner-confirmed: SP-ARDHI-26 is fully commissioned and ready to receive work. Rental availability has not been announced.", publicDisplay: true },
       { id: "ardhi-inspection-passed-20261116", occurredAt: "2026-11-16", kind: "status", title: "Inspection passed · commissioning approved", detail: "Owner-reported fleet milestone: SP-ARDHI-26 passed inspection and is approved for commissioning. The general-purpose bucket and pallet forks are tested, and the November 8 thrown track has been reinstalled with the repair reported complete. The 42-inch grapple has verified hydraulic connection and jaw operation while its quick-attach mechanical locking remains on a separate hold. Approval authorizes commissioning; completion sign-offs continue per the public checklist.", publicDisplay: true },
       ardhiDeliveryEvent,
       ardhiUnboxingEvent,
@@ -146,7 +147,7 @@ export const equipment: Equipment[] = [
     capabilities: ["Earthmoving and grading", "Loading and unloading", "Pallet handling", "Tight-access work", "Attachment-powered work"],
     capabilityIds: ["compact_access", "material_handling", "grading", "lifting", "landscape", "cleanup", "pallet_handling"], attachmentIds: ["bucket", "pallet_forks"],
     idealUses: ["Landscape installation", "Property cleanup", "Residential access", "Material staging", "Site preparation"],
-    restrictions: ["Inspection passed and commissioning approved November 16, 2026 (owner-reported). Commissioning completion sign-offs and operational release remain tracked in the public commissioning checklist.", "Rental availability has not been announced.", "Operator eligibility, transport, site access, and attachment approval must be confirmed before use."],
+    restrictions: ["Fully commissioned and ready for customer work (owner-confirmed December 2, 2026). Each job gets its own estimate.", "Rental availability has not been announced.", "Operator eligibility, transport, site access, and attachment approval must be confirmed before use."],
     gallery: [
       ...ardhiDeliveryPhotos,
       ...ardhiUnboxingPhotos,
@@ -221,6 +222,7 @@ export const equipment: Equipment[] = [
       { id: "mzigo-nameplate", occurredAt: "2026-10-06", kind: "status", title: "Physical manufacturer identity documented", detail: "KYLIN plate confirms K600, serial QLUP202609010001, 750 kg rated load, 320 kg vehicle weight and production year 2026. Earlier supplier-stated 500 kg remains historical; the reason for the difference is not documented. Plate evidence is not field validation.", publicDisplay: true },
       { id: "mzigo-packing", occurredAt: "2026-10-06", kind: "status", milestone: "export-crate", title: "Accessories and export crating documented", detail: "Timestamped photographs document the controller, chargers/plugs, paperwork, toolkit, spare wheel, skid and crate assembly. The closed-crate original is retained privately because its warehouse contact label is visible. Crate completion does not establish export inspection, customs clearance or vessel loading.", publicDisplay: true },
       { id: "mzigo-qingdao-staging", occurredAt: "2026-10-07", kind: "status", title: "Qingdao warehouse staging reported", detail: "Supplier communication relayed with the October 7 evidence batch states that the machine is already in the warehouse at Qingdao Port. This is supplier-reported export staging, not independently geolocated photography or confirmed sea departure. Freight booking and sailing evidence remain pending.", publicDisplay: true },
+      { id: "mzigo-customs-cleared", occurredAt: "2026-12-15", kind: "status", milestone: "customs-released", title: "U.S. arrival and customs clearance confirmed", detail: "SmashPro confirmed on December 15, 2026 that SP-MZIGO-26E has arrived in Savannah, Georgia and cleared U.S. customs. The date is the confirmation date, not the release time. Carrier, tracking and delivery appointment are pending; no delivery date is scheduled.", publicDisplay: true },
       { id: "mzigo-current", occurredAt: mzigoStatusAsOf, kind: "status", title: "Current status", detail: `${mzigoStatusLabel}. ${mzigoStatusDetail}`, publicDisplay: true },
     ], media: [],
     scores: { documentation: 0, maintenance: 0 }, valuation: { currency: "USD", status: "pending" },

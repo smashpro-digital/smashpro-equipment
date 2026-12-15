@@ -1,9 +1,9 @@
 # SP-MZIGO-26E Equipment Passport
 
 > **SmashPro Fleet Equipment Passport**  
-> Version: 1.4<br>
-> Status: Shipped / Ocean Transit — Vessel at Savannah, cargo release pending<br>
-> Last Updated: 2026-12-14
+> Version: 1.5<br>
+> Status: Savannah, GA · Customs Cleared · Delivery Pending<br>
+> Last Updated: 2026-12-15
 
 ---
 
@@ -277,7 +277,7 @@ SP-ARDHI-26 is intended for loading, digging, grading, and material placement. S
 
 # Shipping / Readiness
 
-Current public state: **Shipped / Ocean Transit — Vessel at Savannah, cargo release pending**
+Current public state: **Savannah, GA · Customs Cleared · Delivery Pending**
 
 Completed or visually documented:
 
@@ -336,16 +336,16 @@ Prepared evidence slots retain separate gates for final-payment evidence, the fi
 - ✅ Freight Booking — supplier-confirmed
 - ⬜ Container Loading
 - ✅ Ocean Departure — October 23, supplier-confirmed
-- 🟢 Ocean Transit — Current; vessel at Savannah December 3
-- ⬜ U.S. Arrival
-- ⬜ Customs
-- ⬜ Delivery
+- ✅ Ocean Transit — complete
+- ✅ U.S. Arrival — Savannah, Georgia; SmashPro-confirmed December 15
+- ✅ Customs — cleared; SmashPro-confirmed December 15
+- 🟢 Delivery — Current; carrier, tracking and appointment pending
 - ⬜ Fleet Commissioning
 - ⬜ Field Validation
 
 ---
 
-# October 23–November 16, 2026 Shipping Update
+# October 23–November 16, 2026 Shipping Update (historical)
 
 Supplier confirmation records the shipment as sent on **October 23, 2026**. The shipment and voyage references are kept in private records. The supplier ETA at that time was **November 28, 2026**.
 
@@ -357,7 +357,7 @@ U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pendi
 
 ---
 
-# December 1–7, 2026 Savannah Update
+# December 1–7, 2026 Savannah Update (historical)
 
 | Date | Report | Source | What it proves |
 |---|---|---|---|
@@ -365,9 +365,28 @@ U.S. Arrival, Customs, Delivery, Commissioning and Field Validation remain pendi
 | December 3 | The vessel berthed at Savannah | Public port report, checked December 4 | Position of the vessel only |
 | December 7 | A truck was waiting at the port for unloading | Supplier, private correspondence | A supplier report; not independently verified |
 
-**Ocean Transit stays current and U.S. Arrival stays pending.** U.S. Arrival needs a discharge or arrival record for this cargo, or physical receipt by SmashPro. The position of the vessel is not enough.
+At that time Ocean Transit stayed current and U.S. Arrival stayed pending, because the position of the vessel alone did not establish arrival of this cargo. The December 15 update below supersedes this state.
 
 No supplier delivery estimate is published. Shipment references, addresses and correspondence stay in private records. Preparation for receipt: [arrival and commissioning form](SP-MZIGO-26E-ARRIVAL-COMMISSIONING.md).
+
+---
+
+# December 15, 2026 Customs Update
+
+| Field | State |
+|---|---|
+| Location | Savannah, Georgia |
+| Ocean transit | Complete |
+| U.S. arrival | Complete |
+| Customs | Cleared |
+| Delivery | Pending |
+| Carrier | Not yet assigned |
+| Tracking | Pending |
+| Delivery appointment | Pending |
+| Commissioning | Pending |
+| Field validation | Pending |
+
+Source: SmashPro confirmation of the shipment state, December 15, 2026. Customs documents stay in private records. No carrier, departure from Savannah or delivery date is recorded or inferred. The machine has not been received, so no arrival inspection, hours or commissioning result exists.
 
 ---
 
