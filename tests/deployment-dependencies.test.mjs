@@ -34,7 +34,7 @@ test('frontend deployment keeps mandatory safeguards without depending on shipme
 test('scoped delivery gate rejects missing/changed photos and conflicting public status', async () => {
   const { verifyDeliveryArtifact } = await import('../scripts/verify-ardhi-delivery.mjs');
   // Real reviewed source photographs; this gate is repeated on the built artifact.
-  const snapshot = { equipment: [{ fleet_id: 'SP-ARDHI-26', status_label: 'Inspection passed / Commissioning approved' }] };
+  const snapshot = { equipment: [{ fleet_id: 'SP-ARDHI-26', status_label: 'Commissioned / Ready for customer work' }] };
   const read = path => path === 'equipment-index.json' ? Buffer.from(JSON.stringify(snapshot)) : readFileSync(path);
   assert.equal(verifyDeliveryArtifact(read).photos, 5);
   assert.throws(() => verifyDeliveryArtifact(path => path.endsWith('.jpg') ? Buffer.from('changed') : read(path)));

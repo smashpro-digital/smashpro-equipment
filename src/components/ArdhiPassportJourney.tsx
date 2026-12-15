@@ -314,10 +314,10 @@ const history: HistoryRecord[] = [
   { id: "customs-release", date: "Pending", title: "Released from Customs", status: "future", narrative: "Separate customs-release evidence and date remain unverified; final delivery is documented below." },
   { id: "warehouse-transfer", date: "Pending", title: "Transferred to Warehouse", status: "future", narrative: "Separate warehouse-transfer evidence and date remain unverified; final delivery is documented below." },
   { id: "delivery-scheduled", date: "Pending", title: "Delivery Scheduled", status: "future", narrative: "Scheduling evidence was not supplied. Actual final-mile delivery was completed October 26, 2026." },
-  { id: "future-5", date: ardhiDelivery.date, title: ardhiDeliveryEvent.title, status: "documented", confidence: "Verified delivery", narrative: ardhiDeliveryEvent.detail!, supplier: `${ardhiDelivery.carrier} / PRO ${ardhiDelivery.pro} / ${ardhiDelivery.origin}`, outcome: "Receiving inspection pending. Not operational or rental-ready.", mediaChapter: "delivery", mediaLabel: "View delivery media status" },
+  { id: "future-5", date: ardhiDelivery.date, title: ardhiDeliveryEvent.title, status: "documented", confidence: "Verified delivery", narrative: ardhiDeliveryEvent.detail!, supplier: `${ardhiDelivery.carrier} / PRO ${ardhiDelivery.pro} / ${ardhiDelivery.origin}`, outcome: "Receiving inspection was pending at delivery; inspection passed November 16, 2026.", mediaChapter: "delivery", mediaLabel: "View delivery media status" },
   { id: "unboxing-20261026", date: "2026-10-26", title: ardhiUnboxingEvent.title, status: "documented", confidence: "Photographed", narrative: ardhiUnboxingEvent.detail!, mediaChapter: "delivery", mediaLabel: "View crate disassembly photographs" },
-  { id: firstStartObservation.id, date: firstStartObservation.date, title: firstStartObservation.title, status: "current", confidence: "Owner report", narrative: firstStartObservation.summary, outcome: "Not commissioned; no confirmed engine defect. Inspection and resolution pending." },
-  ...commissioningObservations.map((record): HistoryRecord => ({ id: record.id, date: record.date, title: record.title, status: 'current', confidence: 'Owner report - evidence pending', narrative: record.summary, outcome: 'Service attention required. Not commissioned, operational or rental-ready.' })),
+  { id: firstStartObservation.id, date: firstStartObservation.date, title: firstStartObservation.title, status: "current", confidence: "Owner report", narrative: firstStartObservation.summary, outcome: "Historical observation from before commissioning; no confirmed engine defect." },
+  ...commissioningObservations.map((record): HistoryRecord => ({ id: record.id, date: record.date, title: record.title, status: 'current', confidence: 'Owner report - evidence pending', narrative: record.summary, outcome: 'Historical observation from before commissioning.' })),
   ...["Ocean Departure", "Cross Pacific", "USA Arrival", "Customs", "Released", "Delivery", "Commissioning", "First Startup", "First Fuel", "First Attachment", "First Job", "10 Hours", "50 Hours", "100 Hours", "Annual Inspection"].map(
     (title, index): HistoryRecord => ({
       id: `future-${index}`,
@@ -532,10 +532,10 @@ export function ArdhiPassportJourney({ item }: { item: Equipment }) {
             Fleet Asset <span>#001</span>
           </h1>
           <p>
-            Inspection passed <b>/</b> Commissioning approved · November 16, 2026
+            Commissioned <b>/</b> Ready for customer work
           </p>
           <p className="flagship-hero-description">{postDelivery.summary}</p>
-          <div className="ardhi-production-actions"><a href="#mission-dashboard">View Asset Status</a><a href="#journey">Explore Journey</a></div>
+          <div className="ardhi-production-actions"><a href="/book/?service=brush-vegetation-cleanup">Request an Estimate</a><a href="#mission-dashboard">View Asset Status</a><a href="#journey">Explore Journey</a></div>
       </PassportHero>
       <ArdhiMissionDashboard />
       <nav className="passport-rail" aria-label="Equipment passport chapters"><div className="shell">
@@ -559,7 +559,7 @@ export function ArdhiPassportJourney({ item }: { item: Equipment }) {
               <h3>Operational Record</h3>
               <dl>
                 <div><dt>Current owner</dt><dd>SmashPro Fleet</dd></div>
-                <div><dt>Commissioning</dt><dd>Approved November 16, 2026 (owner-reported) · completion sign-offs pending</dd></div>
+                <div><dt>Commissioning</dt><dd>Fully commissioned · owner-confirmed December 2, 2026</dd></div>
                 <div><dt>Service hours</dt><dd>Roughly five hours reported · meter not verified</dd></div>
               </dl>
             </section>

@@ -7,15 +7,15 @@ import { commissioningChecks, firstJob, firstJobPresentation, futureAttachments,
 
 export function ArdhiMissionDashboard() {
   const fields = [
-    ['Current Mission', 'Commissioning completion & field work'], ['Current Lifecycle', 'Inspection passed / commissioning approved'],
-    ['Current Chapter', 'Commissioning sign-offs'], ['Service Hours', '~5 reported · meter not verified'],
-    ['Fleet Status', 'Approved for commissioning · grapple commissioned Dec 9'], ['Next Event', 'Commissioning completion sign-offs'],
-    ['Current Evidence', 'Owner report November 16 / media review pending'], ['Current Location', 'Delivery complete / location withheld'],
+    ['Current Mission', 'Customer work & field studies'], ['Current Lifecycle', 'Commissioned / in service'],
+    ['Current Chapter', 'Taking customer jobs'], ['Service Hours', '~5 reported · meter not verified'],
+    ['Fleet Status', 'Ready for customer work · grapple commissioned'], ['Next Event', 'Customer jobs by estimate'],
+    ['Current Evidence', 'Owner confirmation December 2 / media review pending'], ['Current Location', 'Delivery complete / location withheld'],
   ];
   return <section className="shell flagship-dashboard" id="mission-dashboard" aria-labelledby="mission-dashboard-title">
     <header><div><p className="eyebrow">Fleet Asset 001 / Mission Control</p><h2 id="mission-dashboard-title">SP-ARDHI-26</h2></div><p><span className="flagship-status-dot" aria-hidden="true" /> {ardhiDelivery.status}</p></header>
     <dl>{fields.map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-    <footer><span>Delivered October 26; field evaluation reported October 31; inspection passed and commissioning approved November 16 (owner-reported); 42-inch grapple fully commissioned and fitment verified December 9 (owner confirmation)</span><a href="#inspections">View current chapter ↗</a></footer>
+    <footer><span>Delivered October 26; field evaluation reported October 31; inspection passed November 16; fully commissioned, owner-confirmed December 2; 42-inch grapple fully commissioned and fitment verified December 9 (owner confirmation)</span><a href="#inspections">View current chapter ↗</a></footer>
   </section>;
 }
 
@@ -24,7 +24,7 @@ export function ArdhiMissionProfile({ item }: { item: Equipment }) {
   return <>
     <div className="flagship-profile"><div><p className="eyebrow">Mission Profile</p><h3>Built to move the work forward.</h3><p>{item.overview}</p></div><div className="flagship-profile-grid">{missionProfile.slice(0, 4).map(field => <article key={field.title}><span aria-hidden="true">{field.icon}</span><h4>{field.title}</h4><p>{field.text}</p></article>)}</div></div>
     <details className="flagship-disclosure"><summary>Customers, attachments & future opportunities</summary><div className="flagship-profile-grid">{missionProfile.slice(4).map(field => <article key={field.title}><span aria-hidden="true">{field.icon}</span><h4>{field.title}</h4><p>{field.text}</p></article>)}</div></details>
-    <div className="flagship-capabilities" id="capabilities"><h3>Current capabilities</h3><p>Installed / factory supplied. Field readiness follows delivery and commissioning.</p><ul aria-label="Installed configuration">{installed.map(label => <li key={label}><span aria-hidden="true">✓</span> {label}</li>)}</ul><h4>Future attachments</h4><ul className="is-future" aria-label="Future attachments">{futureAttachments.map(label => { const installed = item.attachments.some(attachment => attachment.status === 'installed' && attachment.name.toLowerCase().replace('landscape ', '') === label.toLowerCase()); return <li key={label} className={installed ? 'is-installed' : undefined}>{label}<small>{installed ? 'Installed' : 'Not installed'}</small></li>; })}</ul><p className="flagship-note">Future fitment, hydraulic compatibility and installation remain to be verified.</p></div>
+    <div className="flagship-capabilities" id="capabilities"><h3>Current capabilities</h3><p>Installed and factory supplied.</p><ul aria-label="Installed configuration">{installed.map(label => <li key={label}><span aria-hidden="true">✓</span> {label}</li>)}</ul><h4>Future attachments</h4><ul className="is-future" aria-label="Future attachments">{futureAttachments.map(label => { const installed = item.attachments.some(attachment => attachment.status === 'installed' && attachment.name.toLowerCase().replace('landscape ', '') === label.toLowerCase()); return <li key={label} className={installed ? 'is-installed' : undefined}>{label}<small>{installed ? 'Installed' : 'Not installed'}</small></li>; })}</ul><p className="flagship-note">Future fitment, hydraulic compatibility and installation remain to be verified.</p></div>
   </>;
 }
 
@@ -32,8 +32,8 @@ export function ArdhiMissionTimeline({ expo = false }: { expo?: boolean }) {
   const timeline = expo ? sponsorRoadmap : missionTimeline;
   const complete = timeline.filter(step => step.state === 'complete').length;
   return <section className="shell flagship-roadmap" aria-labelledby="mission-timeline-title">
-    <header><p className="eyebrow">Factory floor → first job → lifetime record</p><h2 id="mission-timeline-title">Mission Timeline</h2><p>Delivery and field evaluation are complete. Inspection passed and commissioning was approved November 16, 2026 (owner-reported); completion sign-offs remain tracked per check.</p></header>
-    <div className="flagship-progress" role="progressbar" aria-label="Documented mission milestones" aria-valuemin={0} aria-valuemax={timeline.length} aria-valuenow={complete} aria-valuetext={`${complete} of ${timeline.length} milestones complete; commissioning completion sign-offs pending`}><span style={{ '--mission-progress': `${complete / timeline.length * 100}%` } as CSSProperties} /></div>
+    <header><p className="eyebrow">Factory floor → first job → lifetime record</p><h2 id="mission-timeline-title">Mission Timeline</h2><p>Delivery and field evaluation are complete. Inspection passed November 16, 2026, and ARDHI is fully commissioned (owner-confirmed December 2, 2026).</p></header>
+    <div className="flagship-progress" role="progressbar" aria-label="Documented mission milestones" aria-valuemin={0} aria-valuemax={timeline.length} aria-valuenow={complete} aria-valuetext={`${complete} of ${timeline.length} milestones complete; commissioned`}><span style={{ '--mission-progress': `${complete / timeline.length * 100}%` } as CSSProperties} /></div>
     <ol>{timeline.map((step, i) => <li key={step.title} className={`is-${step.state}`} aria-current={step.state === 'current' ? 'step' : undefined}><span>{String(i + 1).padStart(2, '0')}</span><a href={step.href}>{step.title}</a><small>{step.detail}</small></li>)}</ol>
     <p className="flagship-note">{expo ? 'Future milestones are ambitions, not booked jobs, awarded contracts or connected automation. Each invites a scoped contribution.' : 'Hours are record milestones, not manufacturer service intervals. Follow the operator manual for maintenance.'}</p>
   </section>;
@@ -51,7 +51,7 @@ export function ArdhiServiceRecord() {
     <div id="night-ops"><h3>Night Ops development</h3><div className="flagship-profile-grid">{postDelivery.nightOps.map(stage => <article key={stage.title}><p className="eyebrow">{stage.status}</p><h4>{stage.title}</h4><p>{stage.summary}</p></article>)}</div></div>
     <h3>Inspection follow-up</h3><p>{postDelivery.maintenanceSummary}</p><p>{serviceAttention}</p>
     <h3>Attachments and upgrades</h3><p>{postDelivery.upgradeSummary}</p>
-    <div className="flagship-first-job"><div><p className="eyebrow">{job.title}</p><h3>{job.mission}</h3></div><dl><div><dt>Estimated</dt><dd>{job.estimate}</dd></div></dl><p>Becomes Project 001 when commissioning and the completed job have public supporting evidence.</p></div>
+    <div className="flagship-first-job"><div><p className="eyebrow">{job.title}</p><h3>{job.mission}</h3></div><dl><div><dt>Estimated</dt><dd>{job.estimate}</dd></div></dl><p>Becomes Project 001 when the completed job has public supporting evidence.</p></div>
     <h3>Service record</h3><p>Future public entries will retain reviewed hours and supporting evidence. Technician identities, costs and private notes remain protected.</p>
     <div className="flagship-service-grid" role="table" aria-label="Service record"><div role="row" className="flagship-service-head">{columns.map(title => <strong role="columnheader" key={title}>{title}</strong>)}</div>{verifiedServices.map(entry => <div role="row" key={entry.id}>{[String(entry.hours), entry.date, entry.photos.map(photo => <a key={photo.href} href={photo.href}>{photo.title}</a>), entry.parts.join(', '), entry.attachments.join(', '), entry.warranty].map((value, i) => <div role="cell" key={columns[i]}><span className="flagship-mobile-label" aria-hidden="true">{columns[i]}</span>{value}</div>)}</div>)}</div>
     {!verifiedServices.length && <p className="flagship-empty">No maintenance entries have been published. This read-only record does not submit service work.</p>}

@@ -13,7 +13,7 @@ await server.close();
 const passport = domain.projectPassportPublicRecord(records.canonicalPassports.find(p => p.asset.id === 'SP-ARDHI-26'));
 
 test('verified delivery advances receipt only and preserves manufacturer and vessel history', () => {
-  assert.equal(passport.asset.status_label, 'Inspection passed / Commissioning approved');
+  assert.equal(passport.asset.status_label, 'Commissioned / Ready for customer work');
   assert.equal(passport.asset.current_lifecycle_stage, 'receiving_inspection');
   assert.equal(delivery.ardhiDelivery.date, '2026-10-26');
   assert.equal(delivery.ardhiDelivery.pro, 'IACO468333');
@@ -29,7 +29,7 @@ test('verified delivery advances receipt only and preserves manufacturer and ves
   for (const id of ['ardhi-manufacturer-port-arrival', 'ardhi-ocean-departure-reported', 'ardhi-factory-build', 'ardhi-export-customs-released']) assert.ok(passport.records.some(r => r.id === id), id);
   assert.deepEqual(flagship.commissioningChecks.filter(c => flagship.verifiedEvidence(c.evidence).length).map(c => c.id), ['delivery', 'crate-opened']);
   for (const id of ['accessories','engine-oil','hydraulic-fluid','first-start','first-drive','attachment-test']) assert.equal(flagship.commissioningChecks.find(c => c.id === id).evidence.length, 0);
-  assert.equal(flagship.firstJobPresentation(flagship.firstJob, flagship.commissioningChecks).mission, 'Awaiting Commissioning');
+  assert.equal(flagship.firstJobPresentation(flagship.firstJob, flagship.commissioningChecks).mission, 'Ready for customer jobs');
   assert.equal(domain.lifecycleStageStatus(passport, 'arrival'), 'complete');
   assert.equal(domain.lifecycleStageStatus(passport, 'receiving_inspection'), 'current');
   assert.equal(domain.lifecycleStageStatus(passport, 'commissioning'), 'pending');
@@ -136,7 +136,7 @@ test('later owner reports append without clearing service attention or approving
     assert.equal(record.stage_id, 'receiving_inspection'); assert.equal(record.fieldEvidence, false);
     assert.deepEqual(record.evidence_ids, []);
   }
-  assert.deepEqual(flagship.commissioningReadiness, {commissioned:false, operational:false, rentalReady:false});
+  assert.deepEqual(flagship.commissioningReadiness, {commissioned:true, operational:true, rentalReady:false});
   assert.match(flagship.commissioningObservations[0].summary, /started successfully/);
   assert.match(flagship.commissioningObservations[1].summary, /level and quantity remain unverified/);
   assert.match(flagship.commissioningObservations[3].summary, /has not been repaired/);

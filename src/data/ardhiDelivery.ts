@@ -10,7 +10,7 @@ export const ardhiDelivery = {
   status: postDelivery.status,
   carrier: 'R+L Carriers', pro: 'IACO468333', origin: 'CONVOY USA-SAVANNAH',
   cratedWeight: 'Approximately 950 kg',
-  summary: 'ARDHI arrived October 26, 2026. Delivery, crate opening, receiving checks and field evaluation are documented. Inspection passed and commissioning was approved November 16, 2026 (owner-reported); completion sign-offs continue per the commissioning checklist.',
+  summary: 'ARDHI arrived October 26, 2026. Delivery, crate opening, receiving checks and field evaluation are documented. Inspection passed November 16, 2026, and ARDHI is fully commissioned (owner-confirmed December 2, 2026).',
   evidence: 'Carrier confirmation and photographs of the wooden shipping crate on the ground, confirmed by the owner on October 26, 2026. Delivery photographs are published below; the carrier confirmation document remains unpublished.',
 } as const;
 
@@ -43,20 +43,20 @@ export const ardhiUnboxingEvent: TimelineEvent = {
 export const ardhiDeliveryVideos: EquipmentVideo[] = [];
 export const ardhiMediaSlots = [
   { id: 'unboxing', title: 'Unboxing video', detail: 'Video pending. Crate opening and panel removal are documented in the photo gallery.' },
-  { id: 'first-start', title: 'First startup', detail: 'Video pending. Startup and later restart are operator-reported; commissioning was approved November 16, 2026 with completion sign-offs pending.' },
+  { id: 'first-start', title: 'First startup', detail: 'Video pending. Startup and later restart are operator-reported; ARDHI is fully commissioned (owner-confirmed December 2, 2026).' },
 ] as const;
 
-export const ardhiDeliveryStages = [
+export const ardhiDeliveryStages: { title: string; state: 'complete' | 'current' | 'pending'; detail: string; href: string }[] = [
   { title: 'Factory', state: 'complete', detail: 'Build and testing documented', href: '#history-production-complete' },
   { title: 'Ocean', state: 'complete', detail: 'Historical port-arrival evidence retained', href: '#history-port-arrival' },
   { title: 'Delivery', state: 'complete', detail: 'October 26, 2026 · R+L Carriers', href: '#history-future-5' },
   { title: 'Receiving inspection', state: 'complete', detail: 'Inspection passed November 16, 2026 (owner-reported)', href: '#commissioning-crate-inspection' },
-  { title: 'Commissioning', state: 'current', detail: 'Approved November 16, 2026 · sign-offs pending', href: '#service' },
+  { title: 'Commissioning', state: 'complete', detail: 'Owner-confirmed December 2, 2026', href: '#service' },
 ] as const;
 
 export const ardhiFirstStartEvent: TimelineEvent = {
   id: firstStartObservation.id, occurredAt: firstStartObservation.date, kind: 'status',
-  title: firstStartObservation.title, detail: `${firstStartObservation.source}: ${firstStartObservation.summary} Not commissioned; no confirmed engine defect.`, publicDisplay: true,
+  title: firstStartObservation.title, detail: `${firstStartObservation.source}: ${firstStartObservation.summary} Historical observation from before commissioning; no confirmed engine defect.`, publicDisplay: true,
 };
 export const ardhiMediaCollections = [
   { id: 'delivery', title: 'Delivery', slots: ['R+L delivery confirmation document - AWAITING MEDIA', 'Freight crate photographs - published below', 'Delivery video - AWAITING MEDIA'], mediaIds: ardhiDeliveryPhotos.map(p => p.id!) },
@@ -68,4 +68,4 @@ export const ardhiMediaCollections = [
   { id: 'attachments', title: 'Attachments', slots: ['Fitment inspection', 'Attachment testing'], mediaIds: [] },
 ];
 
-export const ardhiCommissioningEvents: TimelineEvent[] = commissioningObservations.map(record => ({ id: record.id, occurredAt: record.date, kind: 'status', title: record.title, detail: `${record.source}: ${record.summary} Not commissioned, operational or rental-ready.`, publicDisplay: true }));
+export const ardhiCommissioningEvents: TimelineEvent[] = commissioningObservations.map(record => ({ id: record.id, occurredAt: record.date, kind: 'status', title: record.title, detail: `${record.source}: ${record.summary} Historical observation from before commissioning.`, publicDisplay: true }));

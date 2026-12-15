@@ -19,7 +19,7 @@ for (const width of [390, 768, 1440]) test(`delivery, history, media and keyboar
   await expect(page.locator('#watch-ardhi iframe')).toHaveCount(0);
   await expect(page.locator('#check-in')).toHaveAttribute('href', '/k/ARDHI26-K01/');
   await expect(page.locator('#commissioning-first-start')).toContainText('Milestone reached');
-  await expect(page.locator('#inspections')).toContainText('Completion sign-offs tracked per check');
+  await expect(page.locator('#inspections')).toContainText('Fully commissioned, owner-confirmed December 2, 2026');
   await expect(page.getByRole('heading', {name: 'Engine subsequently started - owner report'}).first()).toBeVisible();
   await expect(page.locator('[aria-label="October 26 historical observations"]')).toContainText('has not been repaired');
   await expect(page.locator('#commissioning-delivery')).toContainText('Passed');
@@ -63,7 +63,7 @@ for (const width of [390, 1440]) test(`production inspections, anchors and publi
   await page.goto('/equipment/sp-ardhi-26.html#check-in');
   await expect(page.locator('#check-in')).toHaveAttribute('href', '/k/ARDHI26-K01/');
   await expect(page.locator('#first-start-observation')).toContainText('Diagnosis is unknown');
-  await expect(page.locator('#inspections')).toContainText('Not commissioned, operational or rental-ready');
+  await expect(page.locator('#inspections')).toContainText('Rental availability has not been announced');
   await expect(page.locator('#inspections input, #inspections form, #maintenance input')).toHaveCount(0);
   await expect(page.locator('.ardhi-production-hero button')).toHaveCount(0);
   await expect(page.locator('.ardhi-production-hero')).not.toContainText('Expo');
