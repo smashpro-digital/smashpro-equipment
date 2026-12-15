@@ -26,8 +26,8 @@ export const commissioningObservations = [
   { id: 'ardhi-safety-accessories-owner-report-20261026', title: 'Lights, horn and attachments - owner observations', summary: 'Headlights and horn reportedly worked. Bucket removed; pallet forks assembled and attached; attachments visually inspected. Full safety, attachment locking, load and functional acceptance remain unverified.' },
   { id: 'ardhi-track-observation-owner-report-20261026', title: 'Left rubber track hole reported', summary: 'A hole was observed in the left rubber track. Condition is undiagnosed and the track has not been repaired. Supporting photographs and qualified review are pending.' },
 ].map(record => ({ ...record, date: '2026-10-26', source: 'Owner report', evidenceState: 'pending' as const }));
-export const commissioningLifecycle = 'Inspection passed November 16, 2026 / Commissioning approved / Completion sign-offs tracked per check';
-export const commissioningReadiness = { commissioned: false, operational: false, rentalReady: false } as const;
+export const commissioningLifecycle = 'Inspection passed November 16, 2026 / Fully commissioned, owner-confirmed December 2, 2026';
+export const commissioningReadiness = { commissioned: true, operational: true, rentalReady: false } as const;
 // Current public progress, separate from formal inspection acceptance. Sources:
 // ardhiPostDelivery.json (HQ-reviewed November 1 projection), the November 2
 // warranty/parts record and the November 3 owner report. Activity records what
@@ -48,7 +48,7 @@ const currentCheckProgress: Record<string, Partial<CommissioningCheck>> = {
   hydraulics: { status: 'in_progress', progressLabel: 'Field work reported · acceptance pending', notes: 'Bucket, grading and dirt work are reported, including an October 31 Dirt Day session. The owner identifies the middle lever as auxiliary-hydraulic control; manufacturer confirmation is pending and no float function is claimed.', activity: 'Roughly five operating hours reported, including a 3+ hour session (operator-reported; no verified hour-meter reading).', outstanding: 'Formal function-test acceptance, leak inspection and fluid verification; manufacturer confirmation of control functions.', date: '2026-10-31' },
   'first-drive': { status: 'in_progress', progressLabel: 'Milestone reached · moved Oct 31', notes: 'First movement and grading occurred on the October 31 Dirt Day (operator-reported). The milestone has occurred; travel-system verification is separate.', activity: 'First movement, grading and dirt work reported October 31.', outstanding: 'Travel-system verification and commissioning review.', date: '2026-10-31' },
   'attachment-test': { status: 'needs_attention', progressLabel: 'Pin repair reported · verification pending', notes: 'Bucket work and pallet-fork practice are reported. A quick-change locking pin lost its retaining screw after field use, disabling its spring return; the owner reports the repair completed with an additional screw added to both pins.', activity: 'Owner-reported pin repair on both locking pins (reported November 3; repair date not separately recorded). Replacement M6 dog-point set screws were ordered November 2.', outstanding: 'Independent retention and function verification before loaded attachment work; the replacement screw specification is not manufacturer-approved. Full pallet lifting remains undocumented.', issue: 'Quick-change pin retaining screw lost after Dirt Day; spring return was disabled.', resolution: 'Owner-reported repair with added screws on both pins (November 3 report); verification pending.', date: '2026-11-03' },
-  'passport-complete': { status: 'in_progress', date: '2026-11-16', progressLabel: 'Commissioning approved · sign-offs pending', notes: 'Inspection passed and commissioning approved November 16, 2026 (owner-reported). The thrown track is reinstalled with the repair reported complete, and the bucket and pallet forks are tested. Approval authorizes commissioning; it is not completion of every commissioning procedure. Remaining sign-offs include oil and hydraulic-fluid baselines, safety-system verification and receiving sign-offs.', activity: 'Owner-reported inspection pass and commissioning approval recorded November 16, 2026.', outstanding: 'Complete and verify the remaining per-check sign-offs, then record commissioning completion.' },
+  'passport-complete': { status: 'in_progress', date: '2026-11-16', progressLabel: 'Commissioned · some checks undocumented', notes: 'Owner confirmed December 2, 2026 that SP-ARDHI-26 is fully commissioned and ready for customer work. Earlier record: Inspection passed and commissioning approved November 16, 2026 (owner-reported). The thrown track is reinstalled with the repair reported complete, and the bucket and pallet forks are tested. Approval authorizes commissioning; it is not completion of every commissioning procedure. Checks still to document include oil and hydraulic-fluid baselines, safety-system verification and receiving sign-offs.', activity: 'Owner-reported inspection pass and commissioning approval recorded November 16, 2026; commissioning completion confirmed by the owner December 2, 2026.', outstanding: 'Document the remaining per-check evidence.' },
 };
 export const commissioningChecks: CommissioningCheck[] = [
   ['delivery', 'Freight delivery'], ['crate-inspection', 'Crate condition inspection'],
@@ -99,7 +99,7 @@ export const maintenanceBaselines: MaintenanceBaseline[] = [
 
 // Single editorial pointer for the service section; details live in the
 // commissioning checklist and Lifetime care, not repeated per section.
-export const serviceAttention = 'Updated November 16: SP-ARDHI-26 passed inspection and commissioning is approved (owner-reported). Full throttle lever travel was restored November 8; the thrown track has been reinstalled with the repair reported complete; quick-change pin hardware is installed with independent retention verification pending. See Lifetime Care for the current event history; commissioning completion sign-offs remain tracked per check.';
+export const serviceAttention = 'Updated December 2: SP-ARDHI-26 is fully commissioned and ready for customer work (owner-confirmed), after passing inspection on November 16. Full throttle lever travel was restored November 8; the thrown track has been reinstalled with the repair reported complete; quick-change pin hardware is installed with independent retention verification pending. See Lifetime Care for the current event history; individual checks still needing documentation are listed in the checklist.';
 
 export type ServiceEntry = {
   id: string; hours: number; date: string; technician: string;
@@ -108,17 +108,17 @@ export type ServiceEntry = {
 };
 export const serviceEntries: ServiceEntry[] = [];
 export type JobRecord = { status: 'planned' | 'completed'; mission: string; evidence: PublicEvidence[] };
-export const firstJob: JobRecord = { status: 'planned', mission: 'Awaiting Commissioning', evidence: [] };
+export const firstJob: JobRecord = { status: 'planned', mission: 'Ready for customer jobs', evidence: [] };
 export function firstJobPresentation(job: JobRecord, checks: CommissioningCheck[]) {
   const ready = checks.length === commissioningChecks.length && commissioningChecks.every(required => checks.some(check => check.id === required.id && check.status === 'passed' && check.approval === 'reviewed' && verifiedEvidence(check.evidence).length > 0));
   return ready && job.status === 'completed' && verifiedEvidence(job.evidence).length > 0
     ? { title: 'Project 001', mission: job.mission, estimate: 'Completed · documented' }
-    : { title: 'First Job', mission: 'Awaiting Commissioning', estimate: 'Coming Soon' };
+    : { title: 'First Job', mission: firstJob.mission, estimate: 'Taking requests' };
 }
 
 export const missionProfile = [
   { icon: '◎', title: 'Mission', text: 'Bring compact earthmoving and material handling into the SmashPro field fleet.' },
-  { icon: '↗', title: 'Primary Work', text: 'Landscape preparation, grading, loading and pallet handling after commissioning.' },
+  { icon: '↗', title: 'Primary Work', text: 'Landscape preparation, grading, loading, brush clearing and pallet handling.' },
   { icon: '◇', title: 'Business Purpose', text: 'Support repeatable property projects with one versatile attachment platform.' },
   { icon: '▱', title: 'Fleet Role', text: 'Flagship compact tracked loader. A permanent record from factory floor to first job.' },
   { icon: '⌂', title: 'Target Customers', text: 'Planned focus: homeowners, property managers and landscape project partners.' },
@@ -133,7 +133,7 @@ export const missionTimeline = [
   { title: 'Delivery', state: 'complete', detail: 'October 26, 2026', href: '#history-future-5' },
   { title: 'Receiving inspection', state: 'complete', detail: 'Inspection passed November 16, 2026 (owner-reported)', href: '#commissioning-crate-inspection' },
   { title: 'Field evaluation', state: 'complete', detail: 'October 31 operator report', href: '#field-evaluation' },
-  { title: 'Commissioning approval', state: 'current', detail: 'Approved November 16, 2026 · completion sign-offs pending', href: '#inspections' },
+  { title: 'Commissioning', state: 'complete', detail: 'Fully commissioned, owner-confirmed December 2, 2026', href: '#inspections' },
   ...['Training', 'First Job', '25 Hours', '50 Hours', '100 Hours', 'Attachments', 'Maintenance', 'Retirement'].map(title => ({ title, state: 'pending', detail: 'Future milestone', href: '#service' })),
 ];
 export const futureAttachments = ['Grapple', 'Brush Cutter', 'Auger', 'Rake', 'Snow Blade', 'Trencher'];

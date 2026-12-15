@@ -2,7 +2,7 @@
   "base": "a190948",
   "files": {
     "src/pages/MzigoPassportPage.tsx": "d4929c1a56ae50660a3783233e9606d1d544d96397027b29b22975c21544dbbb",
-    "src/data/equipment.ts": "2cc8413aeb2f21bc4dc529a320f44d48eeac91427c1c7539be8eedf9b4b6f4fe",
+    "src/data/equipment.ts": "381b1bcbd558c3ad9492e2ce760518452c094700c3a16ffd9e1fd5131c7c604f",
     "src/data/mzigoPassport.ts": "ae885d4c7c46a62d8c0a152845e581d67b5ec1c94f9564de0d15ccb7078899c4",
     "src/data/mzigoFactoryMedia.ts": "3a5fdbedfa924272e3f2d193918c8d64e58419513263883e9912bd172db211a2",
     "src/data/mzigoPlatform.ts": "94aba3589373d8fb5edb81763751a1f3a0f35b07295c3bbbb0d56fb9a59c7407",

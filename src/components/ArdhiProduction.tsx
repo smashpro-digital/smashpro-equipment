@@ -7,7 +7,7 @@ const labels = { not_started: 'Not started', in_progress: 'In progress', passed:
 
 export function ArdhiInspections() {
   return <section className="section shell ardhi-production" id="inspections" aria-labelledby="inspections-title">
-    <header><p className="eyebrow">Receiving / commissioning</p><h2 id="inspections-title">Evidence before operation.</h2><p>{commissioningLifecycle}. Not commissioned, operational or rental-ready.</p></header>
+    <header><p className="eyebrow">Receiving / commissioning</p><h2 id="inspections-title">Evidence before operation.</h2><p>{commissioningLifecycle}. Ready for customer work. Rental availability has not been announced. Checks below without documentation stay open.</p></header>
     <article className="ardhi-startup-reference" id="factory-startup-reference" aria-labelledby="factory-startup-title">
       <p className="eyebrow">Factory guidance / testing and inspection</p>
       <h3 id="factory-startup-title">{factoryStartupReference.title}</h3>
