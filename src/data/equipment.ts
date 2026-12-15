@@ -5,7 +5,7 @@ import { nyasiEquipment } from "./nyasiEquipment";
 import type { Equipment, EquipmentSpecification, FactoryUpdate, GalleryImage } from "../types/equipment";
 import { equipmentImage as image } from "../lib/equipmentAssets";
 import { mzigoFactoryUpdate, mzigoFactoryGallery } from "./mzigoFactoryMedia";
-import { mzigoObservedSpecLabels, mzigoFinalPayment, mzigoStatusLabel, mzigoStatusDetail } from "./mzigoPassport";
+import { mzigoObservedSpecLabels, mzigoFinalPayment, mzigoStatusAsOf, mzigoStatusLabel, mzigoStatusDetail } from "./mzigoPassport";
 import { standardPackageRules } from "./packageRules";
 import { ardhiPortArrivalPhoto } from "./ardhiPortArrival";
 
@@ -222,7 +222,8 @@ export const equipment: Equipment[] = [
       { id: "mzigo-nameplate", occurredAt: "2026-10-06", kind: "status", title: "Physical manufacturer identity documented", detail: "KYLIN plate confirms K600, serial QLUP202609010001, 750 kg rated load, 320 kg vehicle weight and production year 2026. Earlier supplier-stated 500 kg remains historical; the reason for the difference is not documented. Plate evidence is not field validation.", publicDisplay: true },
       { id: "mzigo-packing", occurredAt: "2026-10-06", kind: "status", milestone: "export-crate", title: "Accessories and export crating documented", detail: "Timestamped photographs document the controller, chargers/plugs, paperwork, toolkit, spare wheel, skid and crate assembly. The closed-crate original is retained privately because its warehouse contact label is visible. Crate completion does not establish export inspection, customs clearance or vessel loading.", publicDisplay: true },
       { id: "mzigo-qingdao-staging", occurredAt: "2026-10-07", kind: "status", title: "Qingdao warehouse staging reported", detail: "Supplier communication relayed with the October 7 evidence batch states that the machine is already in the warehouse at Qingdao Port. This is supplier-reported export staging, not independently geolocated photography or confirmed sea departure. Freight booking and sailing evidence remain pending.", publicDisplay: true },
-      { id: "mzigo-current", occurredAt: "2026-10-07", kind: "status", title: "Current status", detail: `${mzigoStatusLabel}. ${mzigoStatusDetail}`, publicDisplay: true },
+      { id: "mzigo-customs-cleared", occurredAt: "2026-12-15", kind: "status", milestone: "customs-released", title: "U.S. arrival and customs clearance confirmed", detail: "SmashPro confirmed on December 15, 2026 that SP-MZIGO-26E has arrived in Savannah, Georgia and cleared U.S. customs. The date is the confirmation date, not the release time. Carrier, tracking and delivery appointment are pending; no delivery date is scheduled.", publicDisplay: true },
+      { id: "mzigo-current", occurredAt: mzigoStatusAsOf, kind: "status", title: "Current status", detail: `${mzigoStatusLabel}. ${mzigoStatusDetail}`, publicDisplay: true },
     ], media: [],
     scores: { documentation: 0, maintenance: 0 }, valuation: { currency: "USD", status: "pending" },
     capabilities: ["Fully Electric", "Zero Tailpipe Emissions", "Quiet Operation", "Remote Controlled", "Built for Job Sites", "Ideal Around Homes"], idealUses: ["Landscape materials", "Property cleanup", "Construction support", "Residential-friendly hauling", "Material staging", "Indoor-capable work where site rules permit"],

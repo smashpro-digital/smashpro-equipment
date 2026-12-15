@@ -83,7 +83,7 @@ The October 1 final machine installment is USD 855.00. The separate Alibaba proc
 
 ## 9. Payment Terms
 
-Deposit paid, confirmed by the SmashPro Equipment Passport build status; its amount and date remain undocumented. Final payment completed October 1, 2026 and closes the remaining machine balance. The machine is paid in full. The October 6–7 evidence now documents packing/crating and supplier-reported Qingdao warehouse staging; freight booking and sailing remain unconfirmed.
+Deposit paid, confirmed by the SmashPro Equipment Passport build status; its amount and date remain undocumented. Final payment completed October 1, 2026 and closes the remaining machine balance. The machine is paid in full. The October 6–7 evidence documents packing/crating and supplier-reported Qingdao warehouse staging. The supplier later confirmed departure on October 23 and Savannah as the destination port.
 
 ### Payment history (append-only)
 
@@ -98,9 +98,9 @@ Evidence: [October 1 payment transcription](evidence/SP-MZIGO-26E-ALIBABA-PAYMEN
 
 | Field | Terms |
 | --- | --- |
-| Packaging | Not documented |
-| Destination | South Carolina, USA |
-| Delivery estimate | Not documented |
+| Packaging | Wooden crate, photographed October 6; packed weight and outer size not documented |
+| Destination | Port of Savannah, then delivery to South Carolina (supplier, December 1) |
+| Delivery estimate | None. Customs cleared December 15; carrier, tracking and delivery appointment pending |
 
 ## 11. Warranty
 
@@ -128,16 +128,17 @@ Not documented. Banking instructions must be independently verified with the ven
 | Quality inspection | Passed | Supplied 2026-09-15 production status |
 | SmashPro build approval | Approved | Supplied 2026-09-15 production status |
 | Final payment | Complete | 2026-10-01; invoice #I020261001784090010205 |
-| Shipping preparation | Current | Payment complete; no shipping completion inferred |
+| Shipping preparation | Complete | Crating photographed October 6; departure supplier-confirmed |
 | Final tie-down hardware installation/evidence | Pending | Earlier factory anchor detail does not close final shipping verification |
 | Final shipping-preparation inspection | Pending | Not documented |
 | Crate completion | Photographed October 6 | Completed-crate original private because of visible contact label |
-| Factory departure / freight booking | Pending | Not documented |
+| Factory departure / freight booking | Supplier-confirmed | Documents pending |
 | Export crating | Photographed October 6 | Skid, crate assembly and accessory loadout |
 | Qingdao warehouse staging | Supplier-reported October 7 | User-relayed supplier statement; not sea departure or terminal clearance |
-| Vessel booking / ocean departure | Pending | Not documented |
-| Ocean freight | Pending | Not documented |
-| U.S. delivery | Pending | Not documented |
+| Vessel booking / ocean departure | Supplier-confirmed | 2026-10-23; references in private records |
+| Ocean freight | Complete | Vessel berthed at Savannah 2026-12-03 (public port report) |
+| U.S. arrival and customs | Cleared | SmashPro-confirmed 2026-12-15 in Savannah, Georgia; documents in private records |
+| U.S. delivery | Pending | No carrier, tracking or appointment |
 
 ## 14. Future Documentation Register
 
@@ -146,8 +147,8 @@ Not documented. Banking instructions must be independently verified with the ven
 | Proforma invoice | Pending | To be added |
 | Full manufacturer specification sheet | Pending | To be added |
 | Shipping documents | Pending | To be added |
-| Bill of lading | Pending | To be added |
-| Container number | Pending | To be added |
+| Bill of lading | Pending | Document not received; supplier reference in private records |
+| Container number | Pending | Not documented; do not infer it from the supplier reference |
 | Serial number | Photographed | QLUP202609010001 on physical manufacturer plate |
 | Motor serial numbers | Pending | To be added |
 | Battery specification sheet | Pending | To be added |

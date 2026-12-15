@@ -121,26 +121,31 @@ test('archive renders chapter controls, search, enlargement, inline video and se
   assert.doesNotMatch(html, /No branding media|No hydraulics media|No completed machine media/);
 });
 
-test('ocean-transit lifecycle has one current stage and does not advance arrival without evidence', () => {
+test('customs-cleared lifecycle has one current stage and does not advance delivery without evidence', () => {
   const { mzigoLifecycle, mzigoFinalPayment, mzigoStatusLabel, mzigoCurrentStage } = load('src/data/mzigoPassport.ts');
   assert.equal(mzigo.identity.factoryModel, 'K600');
   assert.equal(mzigo.identity.operatingHours, 0);
   assert.equal(mzigoFinalPayment.status, 'complete');
-  assert.equal(mzigo.statusLabel, 'Shipped · ocean transit');
+  assert.equal(mzigo.statusLabel, 'Savannah, GA · Customs Cleared · Delivery Pending');
   assert.equal(mzigo.statusLabel, mzigoStatusLabel);
   assert.equal(mzigo.factoryUpdate.heading, mzigoStatusLabel);
   assert.ok(mzigo.overview.startsWith(mzigoStatusLabel), "Client metadata must retain the canonical payment status");
   assert.equal(mzigo.factoryUpdate.date, '2026-10-07');
-  assert.equal(mzigoCurrentStage, 'Ocean Transit');
-  assert.deepEqual(mzigoLifecycle.filter(s => s.status === 'complete').map(s => s.id), ['build-approved', 'final-payment', 'shipping-preparation', 'wooden-crate', 'port-arrival', 'freight-booking', 'factory-departure', 'vessel-assignment', 'ocean-departure']);
-  assert.deepEqual(mzigoLifecycle.filter(s => s.status === 'current').map(s => s.id), ['ocean-tracking']);
+  assert.equal(mzigoCurrentStage, 'Delivery');
+  assert.deepEqual(mzigoLifecycle.filter(s => s.status === 'complete').map(s => s.id), ['build-approved', 'final-payment', 'shipping-preparation', 'wooden-crate', 'port-arrival', 'freight-booking', 'factory-departure', 'vessel-assignment', 'ocean-departure', 'ocean-tracking', 'us-arrival', 'customs']);
+  assert.deepEqual(mzigoLifecycle.filter(s => s.status === 'current').map(s => s.id), ['delivery']);
   assert.deepEqual(mzigoLifecycle.filter(s => s.status === 'pending').slice(0, 2).map(s => s.id), ['export-inspection', 'container-loading'], 'undocumented inspection and container loading must stay pending');
-  assert.ok(mzigoLifecycle.slice(12).every(s => s.status === 'pending' && s.progress === 0), 'arrival and later stages must remain pending without evidence');
+  assert.ok(mzigoLifecycle.slice(15).every(s => s.status === 'pending' && s.progress === 0), 'commissioning and field validation must remain pending without evidence');
+  assert.doesNotMatch(mzigo.statusDetail, /carrier is|tracking number is|scheduled for|departed Savannah|left Savannah|delivered on/i, 'no carrier, tracking, appointment or departure may be inferred');
   assert.ok(mzigoLifecycle.filter(s => s.status === 'pending').every(s => s.progress === 0));
   assert.deepEqual(mzigo.factoryUpdate.timeline.slice(6), mzigoLifecycle.map(s => ({label:s.label,status:s.status === 'complete' ? 'completed' : s.status === 'current' ? 'current' : 'upcoming'})));
   assert.equal(mzigoShippingEvidenceSlots.find(s => s.id === 'final-payment').status, 'Complete');
-  assert.ok(mzigoShippingEvidenceSlots.filter(s => !['final-payment','packing-crating','port-milestones'].includes(s.id)).every(s => s.status === 'Pending'));
-  for (const id of ['commercial-invoice','packing-crating','factory-departure','freight-booking','carrier-container','port-milestones','vessel-ocean','customs-delivery','commissioning','final-tie-down','shipping-inspection']) assert.ok(mzigoShippingEvidenceSlots.some(s => s.id === id));
+  const slot = id => mzigoShippingEvidenceSlots.find(s => s.id === id).status;
+  for (const id of ['factory-departure','freight-booking']) assert.equal(slot(id), 'Supplier-confirmed', id);
+  assert.equal(slot('vessel-ocean'), 'Complete');
+  assert.equal(slot('customs-clearance'), 'Cleared');
+  for (const id of ['final-tie-down','shipping-inspection','commercial-invoice','carrier-container','delivery','commissioning']) assert.equal(slot(id), 'Pending', id);
+  for (const id of ['commercial-invoice','packing-crating','factory-departure','freight-booking','carrier-container','port-milestones','vessel-ocean','customs-clearance','delivery','commissioning','final-tie-down','shipping-inspection']) assert.ok(mzigoShippingEvidenceSlots.some(s => s.id === id));
   assert.ok(mzigo.factoryUpdate.images.every(m => /2026-09-(14|15)/.test(m.src)));
 });
 
@@ -152,13 +157,22 @@ test('complete payment cannot coexist with stale payment copy in rendered or exp
     assert.doesNotMatch(text, /final payment pending|payment pending|final payment is current|final payment is planned|payment, export, transport/i);
     assert.doesNotMatch(text, /I020261001784090010205|880\.57|855\.00|25\.57/);
   }
-  assert.match(html, /Shipped · ocean transit/);
-  assert.match(html, /Current stage Ocean Transit/);
+  assert.match(html, /Savannah, GA · Customs Cleared · Delivery Pending/);
+  assert.match(html, /Current stage Delivery/);
   assert.match(html, /is-complete[^]*?Final Payment/);
   assert.equal(mzigo.timeline.filter(e => e.id === 'mzigo-final-payment').length, 1);
   assert.equal(mzigo.timeline.find(e => e.id === 'mzigo-final-payment').occurredAt, '2026-10-01');
   assert.ok(mzigo.timeline.some(e => e.id === 'mzigo-deposit'));
   assert.ok(mzigo.timeline.some(e => e.id === 'mzigo-build-approved' && e.occurredAt === '2026-09-15'));
+});
+
+test('MZIGO page never contradicts its journey and publishes no shipment reference', () => {
+  const { MzigoPassport } = load('src/components/MzigoPassport.tsx');
+  const html = renderToStaticMarkup(React.createElement(MzigoPassport, {item:mzigo}));
+  assert.doesNotMatch(html, /awaiting freight booking|Booking, sailing|Pacific crossing|Panama|booking, vessel loading and sailing remain pending/i);
+  assert.equal((html.match(/None of these checks has been done/g) || []).length, 1);
+  for (const text of [html, JSON.stringify(mzigo), ...['src/data/mzigoPassport.ts','src/data/mzigoPlatform.ts','src/components/MzigoPassport.tsx','docs/fleet/SP-MZIGO-26E-PASSPORT.md','docs/fleet/SP-MZIGO-26E-PROCUREMENT.md','docs/fleet/SP-MZIGO-26E-ARRIVAL-COMMISSIONING.md'].map(p => readFileSync(p,'utf8'))])
+    assert.doesNotMatch(text, /\bQDOH\d+|\b1289-?0?\d*E\b/);
 });
 
 test('procurement preserves the deposit and separates machine cost, processing fee and evidence source', () => {
@@ -195,10 +209,12 @@ test('shared journey uses asset-specific evidence and computes lifecycle positio
   const { FleetPassportJourney, PassportReadingStatus } = load('src/components/FleetPassportJourney.tsx');
   const { mzigoLifecycle, mzigoPublicLocation, mzigoStatusDetail } = load('src/data/mzigoPassport.ts');
   const html = renderToStaticMarkup(React.createElement(FleetPassportJourney, { assetId:mzigo.fleetId, stages:mzigoLifecycle, location:mzigoPublicLocation, description:mzigoStatusDetail, metrics:[] }));
-  assert.match(html, /Supplier shipment evidence plus public vessel-route context; not cargo-specific live tracking/);
-  assert.match(html, /2026-11-15/);
-  assert.match(html, /12 \/ 17/);
-  assert.match(html, /href="#shipping-evidence"/);
+  assert.match(html, /Savannah, GA · Customs Cleared · Delivery Pending/);
+  assert.match(html, /carrier, tracking and delivery appointment not yet assigned/);
+  assert.match(html, /2026-12-15/);
+  assert.match(html, /15 \/ 17/);
+  assert.match(html, /href="#history-mzigo-customs-cleared"/);
+  assert.doesNotMatch(html, /Panama|Pacific|Colón/);
   assert.doesNotMatch(html, /EVER MAX|SP-ARDHI-26|latitude|longitude/);
   const advanced = mzigoLifecycle.map((stage,index) => ({...stage,status:index<5?'complete':index===5?'current':'pending'}));
   const status = renderToStaticMarkup(React.createElement(PassportReadingStatus, {assetId:mzigo.fleetId,stages:advanced}));
@@ -356,7 +372,7 @@ test('generated MZIGO record qualifies ratings while the shared ARDHI sticker re
   const render = (item, evidenceMode) => renderToStaticMarkup(React.createElement(WindowSticker, {item, evidenceMode, packages:[], scores:{documentation:0,maintenance:0}}));
   const html = render(mzigo, true);
   assert.match(html, /not an OEM certificate/);
-  assert.match(html, /Shipped · ocean transit/);
+  assert.match(html, /Savannah, GA · Customs Cleared · Delivery Pending/);
   assert.doesNotMatch(html, /K600 - verification pending/);
   assert.match(html, /750 kg/);
   assert.doesNotMatch(html, /Maintenance Score|No package currently qualified|Estimated Fleet Value/);
