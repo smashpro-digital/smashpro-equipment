@@ -41,6 +41,8 @@ test('public lifecycle records receipt and limited telemetry without inferring s
   }
   assert.match(passportHtml, /received; intake pending/i);
   assert.match(passportHtml, /telemetry in testing/i);
+  assert.match(legacy, /<meta name="description"[^>]*Evaluation unit received; formal intake pending\. Initial cellular telemetry is in testing; field validation remains pending\./i);
+  assert.doesNotMatch(legacy, /testing has not started|awaiting delivery|delivery is pending|not yet received/i);
   assert.match(editorialRules, /Do not claim current online status/);
 });
 
