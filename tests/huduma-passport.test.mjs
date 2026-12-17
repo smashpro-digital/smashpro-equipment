@@ -60,14 +60,41 @@ test('every modification and capability is proposed, never installed', () => {
   assert.match(html, /subject to engineering and fitment validation/i);
 });
 
-test('media is an identity graphic only: no dealer photograph or render shown as the vehicle', () => {
+test('primary image is a labelled proposed rendering; identity graphic is the hero fallback', () => {
   const media = p.records.filter(r => r.kind === 'media');
-  assert.deepEqual(media.map(r => r.id), ['huduma-identity-graphic']);
-  assert.equal(media[0].media_kind, 'concept');
-  assert.equal(media[0].fieldEvidence, false);
+  assert.deepEqual(media.map(r => r.id), ['huduma-concept-render-r02', 'huduma-trailer-campaign-2027-concept', 'huduma-identity-graphic']);
+  for (const r of media) {
+    assert.equal(r.media_kind, 'concept', r.id);
+    assert.equal(r.evidence_state, 'concept', r.id);
+    assert.equal(r.productionEvidence || r.factoryEvidence || r.fieldEvidence, false, r.id);
+  }
+  // Renderings say so in title, alt and detail, and never claim to be photographs or installed work.
+  for (const r of media.slice(0, 2)) {
+    assert.match(r.title, /^Proposed concept rendering/, r.id);
+    assert.match(r.alt, /rendering.*not a photograph/i, r.id);
+    assert.match(r.detail, /not a photograph|Rendering only/i, r.id);
+    assert.match(r.detail, /QR code is obscured/, r.id);
+    for (const c of r.srcset.split(', ')) assert.ok(existsSync(c.split(' ')[0].replace('/equipment/', '')), c);
+  }
+  assert.match(media[1].detail, /no partner, sponsor or supplier relationship is confirmed or implied/);
+  assert.match(media[1].detail, /trailer is planned, not acquired/);
+  assert.equal(p.asset.hero_media_id, 'huduma-concept-render-r02');
+  assert.equal(p.asset.hero_fallback_media_id, 'huduma-identity-graphic');
+  assert.match(p.build.hero_caption, /^Proposed concept rendering.*not a photograph/);
+  assert.match(html, /srcSet="\/equipment\/images\/sp-huduma-27-concept-render-r02-1536\.webp 1536w/i);
+  assert.match(html, /Proposed concept rendering · 2027 trailer campaign/);
   assert.ok(existsSync('images/sp-huduma-27-identity.svg'));
-  assert.match(readFileSync('images/sp-huduma-27-identity.svg', 'utf8'), /not a vehicle photograph or concept render/i);
-  assert.equal(row.hero_image, '/equipment/images/sp-huduma-27-identity.svg');
+  assert.equal(row.hero_image, '/equipment/images/sp-huduma-27-concept-render-r02-1536.webp');
+  assert.equal(item.cardMedia.src, row.hero_image);
+  assert.equal(item.showroomCard.imageLabel, 'Proposed rendering');
+});
+
+test('public srcset candidates pass the same URL checks as url', () => {
+  const bad = structuredClone(source);
+  bad.records.find(r => r.id === 'huduma-concept-render-r02').srcset = '/equipment/images/a.webp 960w, /private/b.webp 640w';
+  assert.equal(domain.projectPassportPublicRecord(bad).records.find(r => r.id === 'huduma-concept-render-r02').srcset, undefined);
+  const missing = structuredClone(source); missing.asset.hero_fallback_media_id = 'no-such-media';
+  assert.equal(domain.projectPassportPublicRecord(missing).asset.hero_fallback_media_id, undefined);
 });
 
 test('no financial terms, full VIN, insurance references, pickup hour or correspondence are public', () => {

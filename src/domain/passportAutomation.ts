@@ -89,6 +89,9 @@ export interface PassportRecord {
   alt?: string;
   width?: number;
   height?: number;
+  /** Responsive candidates ("/equipment/... 960w, ..."); each URL is checked like url. */
+  srcset?: string;
+  sizes?: string;
   media_kind?: MediaKind;
   document_kind?: DocumentKind;
   media_type?: "image" | "video";
@@ -131,6 +134,8 @@ export interface PassportAsset {
   asset_class: string;
   build_type: PassportBuildType;
   hero_media_id: string;
+  /** Optional media shown when the hero image fails to load. */
+  hero_fallback_media_id?: string;
   current_lifecycle_stage: string;
   status_label: string;
   status_detail: string;
@@ -181,6 +186,13 @@ export interface PassportPublicProjection {
   build: PassportBuild;
   records: PassportRecord[];
 }
+const safeSrcset = (srcset?: string) => {
+  if (!srcset) return undefined;
+  const parts = srcset.split(",").map((c) => c.trim().split(/\s+/));
+  return parts.every(([u, d], i) => parts[i].length === 2 && safeUrl(u) && /^\d+w$/.test(d))
+    ? parts.map((c) => c.join(" ")).join(", ")
+    : undefined;
+};
 const safeUrl = (url?: string) => {
   if (!url) return undefined;
   if (/^#[\w-]+$/.test(url)) return url;
@@ -248,6 +260,9 @@ export function projectPassportPublicRecord(
       asset_class: a.asset_class,
       build_type: a.build_type,
       hero_media_id: ids.has(a.hero_media_id) ? a.hero_media_id : "",
+      ...(a.hero_fallback_media_id && ids.has(a.hero_fallback_media_id)
+        ? { hero_fallback_media_id: a.hero_fallback_media_id }
+        : {}),
       current_lifecycle_stage: a.current_lifecycle_stage,
       status_label: a.status_label,
       status_detail: a.status_detail,
@@ -311,6 +326,8 @@ export function projectPassportPublicRecord(
         alt: r.alt,
         width: r.width,
         height: r.height,
+        srcset: safeSrcset(r.srcset),
+        sizes: r.sizes,
         media_kind: r.media_kind,
         document_kind: r.document_kind,
         media_type: r.media_type,
