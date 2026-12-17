@@ -17,6 +17,16 @@ const conceptRender: EquipmentHeroMedia = {
   productionEvidence: false, factoryEvidence: false, fieldEvidence: false, public: true,
 };
 
+// Fleet card image: the R02 van set in the shared showroom used by the other Field Fleet cards.
+// Owner-approved 2026-12-16. Still a rendering; the unverified QR panel is removed.
+const showroomCardImage: EquipmentHeroMedia = {
+  src: "/equipment/images/sp-huduma-27-showroom-custom-v1-1586.webp", width: 1586, height: 992,
+  srcSet: "/equipment/images/sp-huduma-27-showroom-custom-v1-1586.webp 1586w, /equipment/images/sp-huduma-27-showroom-custom-v1-960.webp 960w, /equipment/images/sp-huduma-27-showroom-custom-v1-640.webp 640w",
+  alt: "Proposed rendering of HUDUMA, a silver 2020 Honda Odyssey in purple and green SmashPro livery, in a dark green-lit workshop; not a photograph of the vehicle",
+  mediaType: "promotional_artwork", evidenceClass: "concept_or_identity_art",
+  productionEvidence: false, factoryEvidence: false, fieldEvidence: false, public: true,
+};
+
 export const hudumaIdentityGraphic: EquipmentHeroMedia = {
   src: "/equipment/images/sp-huduma-27-identity.svg", width: 1200, height: 900,
   alt: "SP-HUDUMA-27 identity graphic: HUDUMA, Mobile Service Unit 001, 2020 Honda Odyssey EX-L",
@@ -30,7 +40,7 @@ export const hudumaEquipment: Equipment = {
   showroomGroup: "field-fleet",
   showroomOrder: 5,
   showroomCard: { role: "Mobile service unit", specLabels: ["Vehicle", "Engine"], imageLabel: "Proposed rendering" },
-  cardMedia: conceptRender,
+  cardMedia: showroomCardImage,
   slug: "sp-huduma-27", publicPath: "/sp-huduma-27.html", fleetId: "SP-HUDUMA-27", name: "HUDUMA",
   category: "Mobile Service Unit 001 · 2020 Honda Odyssey EX-L", manufacturer: "Honda",
   meaning: "Swahili for “service”", slogan: "Built to Serve",
