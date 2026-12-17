@@ -48,4 +48,4 @@ Mark pickup and possession complete only after the owner confirms physical posse
 
 ## 4. Media
 
-Dealer photographs are kept privately and not reused publicly without the dealer's permission. Concept renders are labelled as concepts and never shown as completed modifications.
+Dealer photographs are kept privately and not reused publicly without the dealer's permission. The published images are proposed concept renderings (design revision R02 and the 2027 trailer campaign concept). They are labelled as renderings, with QR panels obscured, and are never shown as completed modifications or as evidence of acquisition. See the Passport document's Media section.

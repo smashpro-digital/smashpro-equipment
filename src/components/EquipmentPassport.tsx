@@ -1,4 +1,4 @@
-import type { ComponentType } from "react";
+import { useEffect, type ComponentType } from "react";
 import { Link } from "react-router-dom";
 import type { Equipment } from "../types/equipment";
 import type {
@@ -353,10 +353,13 @@ function Media({ passport: p }: Props) {
             ) : (
               <img
                 src={r.url}
+                srcSet={r.srcset}
+                sizes={r.srcset ? r.sizes : undefined}
                 alt={r.alt}
                 width={r.width}
                 height={r.height}
                 loading="lazy"
+                decoding="async"
               />
             )}
             <figcaption>
@@ -495,10 +498,29 @@ export function visiblePassportSections(p: PassportPublicProjection) {
           )),
   );
 }
+/** Swap the hero to its fallback media if it fails, including a failure before hydration. */
+function useHeroFallback(fallback?: PassportRecord) {
+  useEffect(() => {
+    const img = document.querySelector<HTMLImageElement>(".liftmate-hero > img");
+    if (!img || !fallback?.url) return;
+    const swap = () => {
+      if (img.dataset.fallback) return;
+      img.dataset.fallback = "true";
+      img.removeAttribute("srcset");
+      img.src = fallback.url!;
+      img.alt = fallback.alt ?? img.alt;
+    };
+    if (img.complete && img.naturalWidth === 0) swap();
+    img.addEventListener("error", swap);
+    return () => img.removeEventListener("error", swap);
+  }, [fallback]);
+}
 export function EquipmentPassport({ passport: p }: Props) {
   const a = p.asset,
     hero = p.records.find((r) => r.id === a.hero_media_id),
+    heroFallback = p.records.find((r) => r.id === a.hero_fallback_media_id && r.url),
     sections = visiblePassportSections(p);
+  useHeroFallback(heroFallback);
   return (
     <PageFrame>
       <SeoSchema item={documentItem(p)} />
@@ -530,6 +552,8 @@ export function EquipmentPassport({ passport: p }: Props) {
           <PassportHero
             titleId="passport-title"
             image={hero.url}
+            srcSet={hero.srcset}
+            sizes={hero.srcset ? hero.sizes : undefined}
             alt={hero.alt ?? ""}
             width={hero.width}
             height={hero.height}

@@ -89,10 +89,11 @@ Every item below is **proposed, not installed**. Nothing has been ordered or fit
 
 # Media
 
-- No vehicle photographs are published. Original dealer photographs are kept privately and are not reused without the dealer's permission.
-- The Passport uses a SmashPro identity graphic (`images/sp-huduma-27-identity.svg`), which is not a photograph or render of the vehicle.
-- The owner-selected December 15, 2026 nighttime concept render is the design target for Digital HQ issue #546. It is not yet archived. When added, it will be labelled as a concept and never shown as a completed modification.
-
+- **No vehicle photographs are published.** Original dealer photographs are kept privately and are not reused without the dealer's permission. When HUDUMA is in SmashPro's possession, its own photographs will be labelled as photographs; renderings are never presented as photographs.
+- **Primary image, proposed concept rendering R02** (`images/sp-huduma-27-concept-render-r02-{1536,960,640}.webp`): the owner-approved nighttime render (SP-HUDUMA-WIN-001, Digital HQ issue #546). It is the Passport hero, showroom card and public index image. Livery, wheels, green calipers, underglow, roof rack, light bar and roof cases are proposed or exploratory, not installed. The roof rack, light bar and roof cases are not yet on the proposed-modification list. Underglow is show-mode only, pending a legal check. People shown are illustrative.
+- **2027 trailer campaign concept** (`images/sp-huduma-27-trailer-campaign-2027-concept-{1600,960,640}.webp`): HUDUMA towing a planned small utility trailer. The trailer is planned, not acquired, and the receiver and wiring are proposed. Brand and partner check, December 17, 2026: the image shows no third-party marks other than the Honda badges on the vehicle itself. No partner, sponsor or supplier relationship is confirmed for the HUDUMA campaign, and none is implied.
+- **QR codes:** both renderings contain a "Book service" QR code that does not resolve to a verified booking link. Issue #546 requires a working booking link before a QR code is published, so the public copies obscure the QR panel. The unaltered originals are archived privately in Digital HQ.
+- **Fallback:** the SmashPro identity graphic (`images/sp-huduma-27-identity.svg`) is kept as the Passport hero fallback. It is not a photograph or render of the vehicle.
 ---
 
 # Evidence Boundaries

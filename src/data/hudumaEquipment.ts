@@ -6,7 +6,18 @@ import type { Equipment, EquipmentHeroMedia } from "../types/equipment";
 // Financial terms, the full VIN, insurance references, receipts and correspondence stay in
 // Digital HQ private records. Dealer photographs are not reused publicly without permission.
 
-const identityGraphic: EquipmentHeroMedia = {
+// Primary image: owner-approved concept rendering R02 (SP-HUDUMA-WIN-001). A rendering, not a
+// photograph: every modification shown is proposed. The QR panel is obscured until it resolves to
+// a verified booking link. The identity graphic stays as the Passport hero fallback.
+const conceptRender: EquipmentHeroMedia = {
+  src: "/equipment/images/sp-huduma-27-concept-render-r02-1536.webp", width: 1536, height: 865,
+  srcSet: "/equipment/images/sp-huduma-27-concept-render-r02-1536.webp 1536w, /equipment/images/sp-huduma-27-concept-render-r02-960.webp 960w, /equipment/images/sp-huduma-27-concept-render-r02-640.webp 640w",
+  alt: "Proposed concept rendering of HUDUMA, a silver 2020 Honda Odyssey in purple and green SmashPro livery; not a photograph of the vehicle",
+  mediaType: "promotional_artwork", evidenceClass: "concept_or_identity_art",
+  productionEvidence: false, factoryEvidence: false, fieldEvidence: false, public: true,
+};
+
+export const hudumaIdentityGraphic: EquipmentHeroMedia = {
   src: "/equipment/images/sp-huduma-27-identity.svg", width: 1200, height: 900,
   alt: "SP-HUDUMA-27 identity graphic: HUDUMA, Mobile Service Unit 001, 2020 Honda Odyssey EX-L",
   mediaType: "promotional_artwork", evidenceClass: "concept_or_identity_art",
@@ -18,14 +29,14 @@ const listing = "Lugoff Chevrolet Buick GMC listing, stock 3366A; owner-verified
 export const hudumaEquipment: Equipment = {
   showroomGroup: "field-fleet",
   showroomOrder: 5,
-  showroomCard: { role: "Mobile service unit", specLabels: ["Vehicle", "Engine"], imageLabel: "Identity graphic" },
-  cardMedia: identityGraphic,
+  showroomCard: { role: "Mobile service unit", specLabels: ["Vehicle", "Engine"], imageLabel: "Proposed rendering" },
+  cardMedia: conceptRender,
   slug: "sp-huduma-27", publicPath: "/sp-huduma-27.html", fleetId: "SP-HUDUMA-27", name: "HUDUMA",
   category: "Mobile Service Unit 001 · 2020 Honda Odyssey EX-L", manufacturer: "Honda",
   meaning: "Swahili for “service”", slogan: "Built to Serve",
   overview: "HUDUMA is SmashPro's planned Mobile Service Unit 001: a 2020 Honda Odyssey EX-L for mobile home services, trailer work and SmashPro Garage development. Pickup is scheduled for December 18, 2026; every modification is proposed, not installed.",
   capabilityStatement: "Planned mobile home-service vehicle with flexible passenger and cargo use. Acquisition scheduled; not yet in service.",
-  heroImage: identityGraphic.src, heroMedia: identityGraphic,
+  heroImage: conceptRender.src, heroMedia: conceptRender,
   status: "planned", statusLabel: "Acquisition Scheduled",
   statusDetail: "Pickup is scheduled for December 18, 2026 at Lugoff Chevrolet Buick GMC. A reservation deposit is paid; financing and insurance activation are pending. Not acquired, delivered or commissioned until physical possession is confirmed.",
   identity: { passportId: "SPP-2027-0002", model: "SP-HUDUMA-27", factoryModel: "Odyssey EX-L", edition: "Mobile Service Unit 001", finish: "Silver / gray leather", assetClass: "Mobile service minivan", powertrain: "3.5L V6, 10-speed automatic, FWD", modelYear: 2020 },
