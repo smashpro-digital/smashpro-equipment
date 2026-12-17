@@ -1,6 +1,7 @@
 import { ardhiCommissioningEvents, ardhiDelivery, ardhiFirstStartEvent, ardhiDeliveryEvent, ardhiDeliveryPhotos, ardhiUnboxingPhotos, ardhiUnboxingEvent } from "./ardhiDelivery";
 import { umbaEquipment } from "./umbaEquipment";
 import { liftmateEquipment } from "./liftmateEquipment";
+import { hudumaEquipment } from "./hudumaEquipment";
 import { nyasiEquipment } from "./nyasiEquipment";
 import type { Equipment, EquipmentSpecification, FactoryUpdate, GalleryImage } from "../types/equipment";
 import { equipmentImage as image } from "../lib/equipmentAssets";
@@ -235,6 +236,7 @@ export const equipment: Equipment[] = [
   },
   umbaEquipment,
   liftmateEquipment,
+  hudumaEquipment,
 ];
 
 export const equipmentByPath = new Map(equipment.map((item) => [item.publicPath, item]));

@@ -13,7 +13,7 @@
     "src/app/manufacturerProfileMount.tsx": "b19cc92bdc39917093da4becaf7763b21dcdb74f8d84f21bde860ecc46a41821",
     "src/app/negotiationEvidenceMedia.ts": "98be69995801689cdcc93cf5587e55bce2233f8432a1ee5d34447a78c2129829",
     "src/domain/calendarMetrics.ts": "ca79dea318947e4655c1054197c5c28d641e3bd4112b3e66650c376d7d0afac1",
-    "src/data/equipment.ts": "7b86d292b1dbfd0cfcd2be34de69ac35addb3c22ef904adb1420a938b0342af2",
+    "src/data/equipment.ts": "710392a8c50444c44160d7d26ee5e555b80caa138f442e19b27ed95ccdfb3371",
     "src/pages/EquipmentDetailPage.tsx": "93e28fc8f21032656e549621d87acab6e7558b7550f8f8b97e59ccb4cc581a58",
     "src/pages/MzigoPassportPage.tsx": "d4929c1a56ae50660a3783233e9606d1d544d96397027b29b22975c21544dbbb",
     "src/pages/ArdhiPassportPage.tsx": "539424e141749b9c4389f868912e70630781d502febe9f10a115da099fdb014b"

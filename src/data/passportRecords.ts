@@ -1,4 +1,5 @@
 import bebaDumpPassport from "./bebaDumpPassport.json";
+import hudumaPassport from "./hudumaPassport.json";
 import { connectedWorkwearPassports } from "./connectedWorkwear";
 import { commissioningObservations } from './ardhiFlagship';
 import { ardhiDelivery, ardhiDeliveryPhotos, ardhiUnboxingPhotos } from "./ardhiDelivery";
@@ -539,4 +540,5 @@ const mzigoEquipment = equipment.find(e => e.fleetId === "SP-MZIGO-26E")!;
 const mzigo = normalizeMzigo(fromEquipment(mzigoEquipment, "factory_import"), mzigoEquipment);
 // JSON is a portable, table-shaped public record; HQ persistence must use the reviewed gateway.
 const bebaDump = bebaDumpPassport as unknown as CanonicalPassport;
-export const canonicalPassports: CanonicalPassport[] = [ardhi, liftmate, mzigo, bebaDump, ...connectedWorkwearPassports];
+const huduma = hudumaPassport as unknown as CanonicalPassport;
+export const canonicalPassports: CanonicalPassport[] = [ardhi, liftmate, mzigo, bebaDump, huduma, ...connectedWorkwearPassports];
