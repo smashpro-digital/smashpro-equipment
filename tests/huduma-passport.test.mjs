@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
@@ -70,8 +71,26 @@ test('media is an identity graphic only: no dealer photograph or render shown as
 });
 
 test('no financial terms, full VIN, insurance references, pickup hour or correspondence are public', () => {
-  for (const secret of ['5FNRL6H71LB038247', 'LB038247', '038247', '$500', '500.00', 'State Farm', '10 AM', '10:00', 'drivelugoff', 'Caroline', 'Branham'])
-    assert.ok(!publicText.includes(secret), secret);
+  // Private values are checked by SHA-256 only, so this public test never contains them.
+  const privateHashes = new Set([
+    'b330f6e7b587ce4728a3b4efb1e1677bb03881158d5c378af39be1db4ca57727', '342f7be96137014a4ea45f4dbb52d7be423121f20af2d1760d953cbf80a01785',
+    '6a9ebbc9d5644e415e8558cdced61d15407633c2bbdb7e98b51501f222de332e', '15aebe143a3514d046ba2ba2236f53f3c0599dcc3a9a77ca2d312cad6e661831',
+    '2c72e5643dc8a46dd3a7f18543e8dfd997089391fcaf42979df32233df615521', '67933135042afcb5d9b1f95f05e3413ea43559c756a8a666efdd2473c4d25fb3',
+    '05c5f6ef21bb02be3db6d066c4e822e07ef75b2f85241333a7cba5dec74e2d33', 'b62a909a79f8a56ff62a17d5576711281ec7d205138211a8656c3fb066521aef',
+    '948defe6f84075f89d7c85fb17080bcf35256a38e20f3453a97a52fec57e8688',
+  ]);
+  const words = publicText.toLowerCase().split(/[^a-z0-9$.@-]+/).map(w => w.replace(/^[.@-]+|[.@-]+$/g, '')).filter(Boolean);
+  const tokens = new Set(words.flatMap((w, i) => {
+    const out = [w, ...w.split(/[@/]/)];
+    if (i + 1 < words.length) out.push(`${w} ${words[i + 1]}`);
+    for (let k = 6; k <= w.length; k++) out.push(w.slice(-k)); // VIN suffixes embedded in longer strings
+    return out;
+  }));
+  const hits = [...tokens].filter(t => privateHashes.has(createHash('sha256').update(t).digest('hex')));
+  assert.deepEqual(hits.length, 0, `${hits.length} private acquisition value(s) found in public output`);
+  assert.doesNotMatch(publicText, /\b[A-HJ-NPR-Z0-9]{17}\b/, 'no 17-character VIN');
+  assert.doesNotMatch(publicText, /\$\s?\d/, 'no dollar amounts');
+  assert.doesNotMatch(publicText, /\b\d{1,2}(:\d{2})?\s?(a\.?m\.?|p\.?m\.?)(?![a-z])/i, 'no clock times');
   assert.match(publicText, /ends 8247/);
   for (const r of source.records.filter(r => /deposit|insurance|financing/i.test(r.id))) assert.equal(r.source_visibility, 'private', r.id);
   for (const r of p.records.filter(r => /deposit|insurance|financing/i.test(r.id))) assert.equal(r.source_ref, undefined, `${r.id}: private source stripped from projection`);
