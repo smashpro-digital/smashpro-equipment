@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" role="img" aria-labelledby="title desc">
+<title id="title">SP-HUDUMA-27 Equipment Passport</title><desc id="desc">Identity graphic, not a vehicle photograph or concept render. HUDUMA, Mobile Service Unit 001, 2020 Honda Odyssey EX-L, passport SPP-2027-0002. Acquisition scheduled.</desc>
+<defs><pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="#90ca46" stroke-opacity=".09"/></pattern><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#1c2d1a"/><stop offset="1" stop-color="#080b09"/></linearGradient><radialGradient id="glow" cx=".5" cy=".5" r=".5"><stop stop-color="#91ca46" stop-opacity=".18"/><stop offset="1" stop-color="#91ca46" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="900" fill="url(#bg)"/><rect width="1200" height="900" fill="url(#grid)"/>
+<circle cx="880" cy="420" r="300" fill="url(#glow)"/>
+<g fill="none" stroke="#91ca46" stroke-width="3" opacity=".7"><circle cx="880" cy="420" r="210"/><circle cx="880" cy="420" r="150"/><circle cx="880" cy="420" r="38"/><path d="M880 270v112M880 458v112M730 420h112M918 420h112"/><path d="m774 314 79 79m54 54 79 79M986 314l-79 79m-54 54-79 79" stroke-opacity=".55"/></g>
+<g fill="#91ca46" opacity=".8"><circle cx="880" cy="210" r="7"/><circle cx="1090" cy="420" r="7"/><circle cx="880" cy="630" r="7"/><circle cx="670" cy="420" r="7"/></g>
+<text x="1120" y="850" text-anchor="end" font-family="Arial, sans-serif" fill="#91ca46" font-size="20" letter-spacing="3" opacity=".85">SP-HUDUMA-27 · IDENTITY GRAPHIC</text></svg>
