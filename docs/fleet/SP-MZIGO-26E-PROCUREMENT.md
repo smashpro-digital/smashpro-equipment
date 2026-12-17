@@ -99,8 +99,8 @@ Evidence: [October 1 payment transcription](evidence/SP-MZIGO-26E-ALIBABA-PAYMEN
 | Field | Terms |
 | --- | --- |
 | Packaging | Wooden crate, photographed October 6; packed weight and outer size not documented |
-| Destination | Port of Savannah, then delivery to South Carolina (supplier, December 1) |
-| Delivery estimate | None. Customs cleared December 15; carrier, tracking and delivery appointment pending |
+| Destination | Port of Savannah, then delivery to Hopkins, South Carolina (supplier, December 1; destination town owner-confirmed December 16) |
+| Delivery estimate | Scheduled: ABF Freight, Friday afternoon, December 18, 2026 (owner-confirmed; corroborated by Mothership's December 16 email). Customs cleared December 15. Tracking identifiers in private records |
 
 ## 11. Warranty
 
@@ -138,7 +138,7 @@ Not documented. Banking instructions must be independently verified with the ven
 | Vessel booking / ocean departure | Supplier-confirmed | 2026-10-23; references in private records |
 | Ocean freight | Complete | Vessel berthed at Savannah 2026-12-03 (public port report) |
 | U.S. arrival and customs | Cleared | SmashPro-confirmed 2026-12-15 in Savannah, Georgia; documents in private records |
-| U.S. delivery | Pending | No carrier, tracking or appointment |
+| U.S. delivery | Scheduled | ABF Freight to Hopkins, SC, Friday afternoon 2026-12-18; owner-confirmed, corroborated by Mothership email 2026-12-16; tracking in private records; not yet received |
 
 ## 14. Future Documentation Register
 

@@ -1,9 +1,9 @@
 # SP-MZIGO-26E Equipment Passport
 
 > **SmashPro Fleet Equipment Passport**  
-> Version: 1.5<br>
-> Status: Savannah, GA · Customs Cleared · Delivery Pending<br>
-> Last Updated: 2026-12-15
+> Version: 1.6<br>
+> Status: Delivery Scheduled · Friday, December 18, 2026<br>
+> Last Updated: 2026-12-16
 
 ---
 
@@ -277,7 +277,7 @@ SP-ARDHI-26 is intended for loading, digging, grading, and material placement. S
 
 # Shipping / Readiness
 
-Current public state: **Savannah, GA · Customs Cleared · Delivery Pending**
+Current public state: **Delivery Scheduled · Friday, December 18, 2026**
 
 Completed or visually documented:
 
@@ -339,7 +339,7 @@ Prepared evidence slots retain separate gates for final-payment evidence, the fi
 - ✅ Ocean Transit — complete
 - ✅ U.S. Arrival — Savannah, Georgia; SmashPro-confirmed December 15
 - ✅ Customs — cleared; SmashPro-confirmed December 15
-- 🟢 Delivery — Current; carrier, tracking and appointment pending
+- 🟢 Delivery — Current; scheduled with ABF Freight for Friday afternoon, December 18, 2026 (owner-confirmed); not yet received
 - ⬜ Fleet Commissioning
 - ⬜ Field Validation
 
@@ -371,7 +371,7 @@ No supplier delivery estimate is published. Shipment references, addresses and c
 
 ---
 
-# December 15, 2026 Customs Update
+# December 15, 2026 Customs Update (historical)
 
 | Field | State |
 |---|---|
@@ -386,7 +386,26 @@ No supplier delivery estimate is published. Shipment references, addresses and c
 | Commissioning | Pending |
 | Field validation | Pending |
 
-Source: SmashPro confirmation of the shipment state, December 15, 2026. Customs documents stay in private records. No carrier, departure from Savannah or delivery date is recorded or inferred. The machine has not been received, so no arrival inspection, hours or commissioning result exists.
+Source: SmashPro confirmation of the shipment state, December 15, 2026. Customs documents stay in private records. No carrier, departure from Savannah or delivery date is recorded or inferred. The machine has not been received, so no arrival inspection, hours or commissioning result exists. The December 16 update below adds the scheduled delivery.
+
+---
+
+# December 16, 2026 Delivery Scheduled
+
+| Field | State |
+|---|---|
+| Public status | Delivery Scheduled · Friday, December 18, 2026 |
+| Carrier | ABF Freight |
+| Destination | Hopkins, South Carolina (street address private) |
+| Delivery window | Friday afternoon, December 18, 2026; owner-confirmed. No exact hour is set |
+| Corroboration | Mothership confirmation email, December 16, 2026 (record private) |
+| Tracking identifiers | Private records only |
+| Current position | Not published; last confirmed location Savannah, Georgia (December 15) |
+| Physical delivery | Pending |
+| Commissioning | Pending |
+| Field validation | Pending |
+
+Source: owner confirmation of the delivery booking, corroborated by Mothership's December 16 confirmation email. Delivery is marked complete only when the machine is received and signed for. No inspection, hours or commissioning result exists yet.
 
 ---
 
