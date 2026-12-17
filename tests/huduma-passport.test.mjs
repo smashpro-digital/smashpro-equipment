@@ -85,7 +85,9 @@ test('primary image is a labelled proposed rendering; identity graphic is the he
   assert.match(html, /Proposed concept rendering · 2027 trailer campaign/);
   assert.ok(existsSync('images/sp-huduma-27-identity.svg'));
   assert.equal(row.hero_image, '/equipment/images/sp-huduma-27-concept-render-r02-1536.webp');
-  assert.equal(item.cardMedia.src, row.hero_image);
+  assert.equal(item.cardMedia.src, '/equipment/images/sp-huduma-27-showroom-custom-v1-1586.webp');
+  assert.match(item.cardMedia.alt, /rendering.*not a photograph/i);
+  for (const c of item.cardMedia.srcSet.split(', ')) assert.ok(existsSync(c.split(' ')[0].replace('/equipment/', '')), c);
   assert.equal(item.showroomCard.imageLabel, 'Proposed rendering');
 });
 
