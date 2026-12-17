@@ -1,6 +1,6 @@
 # SP-MZIGO-26E arrival and commissioning form
 
-**Status on December 15, 2026: customs cleared in Savannah, delivery pending.** The machine has not been received. Every result below is empty on purpose. Fill in a line only when the check was made, with the date, the person and a photo or document.
+**Status on December 16, 2026: customs cleared in Savannah; delivery by ABF Freight scheduled for Friday afternoon, December 18, 2026.** The machine has not been received. Every result below is empty on purpose. Fill in a line only when the check was made, with the date, the person and a photo or document.
 
 This file is public. Keep addresses, shipment references, carrier contacts and phone numbers in private records.
 
@@ -14,6 +14,7 @@ This file is public. Keep addresses, shipment references, carrier contacts and p
 | Firm, level place for the crate | | |
 | Discharge or arrival record for this cargo | Required before U.S. Arrival is marked complete | SmashPro-confirmed 2026-12-15 (record private) |
 | Customs release | Separate from arrival | Cleared, SmashPro-confirmed 2026-12-15 (record private) |
+| Delivery appointment | Sets when the unloading plan must be ready | ABF Freight, Friday afternoon 2026-12-18; owner-confirmed, corroborated by Mothership email 2026-12-16 (record private). No exact hour |
 
 **Owner decision if SmashPro must unload:** hire a qualified unloading service, or use equipment with a documented rating for this weight. Decide this before accepting the appointment.
 

@@ -25,6 +25,6 @@ export function MzigoExportEvidence() {
       <li>Spare wheel and packaged accessories placed in the dump bed.</li>
       <li>Wooden crate closed at the photographed 15:26 timestamp on October 6. That original remains private because its warehouse address/contact label is visible.</li>
       <li>Supplier reported Qingdao warehouse staging on October 7, then confirmed departure on October 23.</li>
-    </ol><p><a href="#mzigo-archive-export-journey">Explore the dated photographs and skid videos in Export Journey →</a></p><p>Container and bill-of-lading documents are not public, and no local carrier is assigned yet; customs clearance is recorded separately in the history. These October photographs do not prove vessel loading or delivery; the current position is in the Journey section.</p></div>
+    </ol><p><a href="#mzigo-archive-export-journey">Explore the dated photographs and skid videos in Export Journey →</a></p><p>Container and bill-of-lading documents are not public, and tracking identifiers stay private; customs clearance and the scheduled ABF Freight delivery are recorded separately in the history. These October photographs do not prove vessel loading or delivery; the current position is in the Journey section.</p></div>
   </section>;
 }
