@@ -43,17 +43,19 @@ Trailers by Premier owns the trailer until every rent-to-own payment is made or 
 
 ## Upgrade register (proposed, none installed)
 
-| Ref | Upgrade | Priority |
-|---|---|---|
-| UP-001 | Adjustable rise ball mount | Critical |
-| UP-002 | Permanent dual 7-way RV blade / 4-flat electrical socket | Critical |
-| UP-003 | Compatible trailer brake controller and necessary wiring | Critical |
-| UP-004 | Tongue-weight measurement system | High |
-| UP-005 | Safety chain and electrical cable clearance correction | High |
-| UP-006 | Trailer hitch and coupler security | High |
-| UP-007 | Four-wheel trailer TPMS | High |
+| Ref | Upgrade | Priority | Commissioning class (SP-XMAS-LDL-2026) |
+|---|---|---|---|
+| UP-001 | Adjustable rise ball mount | Critical | Essential outcome (level trailer); product optional — measure the fitted drop mount first |
+| UP-002 | Permanent dual 7-way RV blade / 4-flat electrical socket | Critical | Essential outcome (working lights); 7-way only if brakes are used |
+| UP-003 | Compatible trailer brake controller and necessary wiring | Critical | Conditional — required above 3,000 lb trailer gross or where Honda's manual requires trailer brakes |
+| UP-004 | Tongue-weight measurement system | High | Essential measurement; product optional |
+| UP-005 | Safety chain and electrical cable clearance correction | High | Essential |
+| UP-006 | Trailer hitch and coupler security | Optional | Optional (security), not a prerequisite |
+| UP-007 | Four-wheel trailer TPMS | Optional | Optional (monitoring); cold pressure check each departure is required |
 
-Hookup photographs show a drop ball mount and an apparent nose-low trailer attitude. The 4-flat-to-7-pin adapter runs lights only; it does not prove electric trailer brakes. No hitch rise has been measured.
+Cosmetic work (underglow, cabin lighting, tint, wrap, audio) is never a commissioning prerequisite.
+
+Hookup photographs show a drop ball mount and an apparent nose-low trailer attitude. The 4-flat-to-7-pin adapter runs lights only; it does not prove electric trailer brakes. No hitch rise has been measured. Owner photographs on December 18, 2026 show a drop ball mount fitted in HUDUMA's receiver; its ratings are not legible and the trailer was not coupled, so this is not a commissioning pass.
 
 ## Commissioning checks (none performed)
 

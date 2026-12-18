@@ -48,11 +48,14 @@ test('acquired under rent-to-own; never owned outright, commissioned, dispatchab
   assert.ok(!p.records.some(r => r.evidence_classification), 'no commissioned evidence');
 });
 
-test('upgrade register UP-001..UP-007 is proposed only, with critical items first', () => {
+test('upgrade register UP-001..UP-007 is proposed only and split essential / conditional / optional', () => {
   const ups = p.records.filter(r => /^beba-ut-up-/.test(r.id));
   assert.deepEqual(ups.map(r => r.title.match(/UP-00\d/)[0]), ['UP-001', 'UP-002', 'UP-003', 'UP-004', 'UP-005', 'UP-006', 'UP-007']);
   for (const r of ups.slice(0, 3)) assert.match(r.detail, /^Priority: Critical\./);
-  for (const r of ups.slice(3)) assert.match(r.detail, /^Priority: High\./);
+  for (const r of ups.slice(3, 5)) assert.match(r.detail, /^Priority: High\./);
+  for (const r of ups.slice(5)) assert.match(r.detail, /^Priority: Optional\./);
+  for (const r of ups) assert.match(r.detail, /Commissioning class: (essential|conditional|optional)/);
+  assert.ok(ups.slice(5).every(r => /not (a|a commissioning) prerequisite|is not a commissioning prerequisite/.test(r.detail)), 'cosmetic and security items never gate commissioning');
   for (const r of ups) { assert.equal(r.evidence_state, 'requested'); assert.match(r.detail, /Proposed, not installed/); }
   assert.doesNotMatch(publicText, /\d+(\.\d+)?\s?(in|inch|")\s?(of\s)?rise/i, 'no invented hitch rise measurement');
   assert.match(publicText, /does not (prove|establish) (working )?electric trailer brakes/);
