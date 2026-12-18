@@ -87,7 +87,7 @@
         "id": "hold",
         "label": "Current gate",
         "title": "Operational hold",
-        "detail": "Essential outcomes must pass before dispatch: level trailer (UP-001), working lights (UP-002), measured tongue weight (UP-004), chain and cable clearance (UP-005), plate and VIN, weighing, registration, insurance and Premier's written permission. Trailer brakes and a controller (UP-003) are required when the approved load puts trailer gross over 3,000 lb or Honda's manual requires them."
+        "detail": "Essential before dispatch: level trailer (UP-001), working lights (UP-002), trailer brakes and a controller (UP-003, required behind HUDUMA at every load), measured tongue weight (UP-004), chain and cable clearance (UP-005), plate and VIN, weighing, registration, insurance and Premier's written permission."
       },
       {
         "id": "combination",
@@ -506,7 +506,7 @@
       "asset_id": "SP-BEBA-UT-LD-26",
       "kind": "configuration",
       "title": "Proposed upgrade UP-003: Compatible trailer brake controller and necessary wiring",
-      "detail": "Priority: Critical. Commissioning class: conditional. Required if the approved operating envelope puts trailer gross weight over 3,000 lb, or if the Honda owner's manual requires trailer brakes at the approved load. A pilot envelope below both does not wait on it. Proposed, not installed. Nothing is ordered or fitted, and any change needs Premier's written approval during the rent-to-own term.",
+      "detail": "Priority: Critical. Commissioning class: essential for HUDUMA. Honda's 2020 Odyssey owner's manual calls for trailer brakes on any trailer of 1,000 lb or more, and BEBA's listed empty weight already exceeds that, so working trailer brakes and a controller are required for every HUDUMA load. South Carolina also requires brakes over 3,000 lb gross. Proposed, not installed. Nothing is ordered or fitted, and any change needs Premier's written approval during the rent-to-own term.",
       "evidence_state": "requested",
       "source_type": "smashpro",
       "visibility": "public",

@@ -47,7 +47,7 @@ Trailers by Premier owns the trailer until every rent-to-own payment is made or 
 |---|---|---|---|
 | UP-001 | Adjustable rise ball mount | Critical | Essential outcome (level trailer); product optional — measure the fitted drop mount first |
 | UP-002 | Permanent dual 7-way RV blade / 4-flat electrical socket | Critical | Essential outcome (working lights); 7-way only if brakes are used |
-| UP-003 | Compatible trailer brake controller and necessary wiring | Critical | Conditional — required above 3,000 lb trailer gross or where Honda's manual requires trailer brakes |
+| UP-003 | Compatible trailer brake controller and necessary wiring | Critical | Essential behind HUDUMA: Honda's 2020 Odyssey manual calls for trailer brakes at 1,000 lb or more and BEBA's listed empty weight exceeds that; SC requires brakes over 3,000 lb gross |
 | UP-004 | Tongue-weight measurement system | High | Essential measurement; product optional |
 | UP-005 | Safety chain and electrical cable clearance correction | High | Essential |
 | UP-006 | Trailer hitch and coupler security | Optional | Optional (security), not a prerequisite |
