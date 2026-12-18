@@ -436,6 +436,18 @@
       "sort_order": 19
     },
     {
+      "id": "beba-ut-rel-garage-ldl-pilot",
+      "asset_id": "SP-BEBA-UT-LD-26",
+      "kind": "relationship",
+      "title": "SmashPro Garage project: Light-Duty Retail Logistics Pilot",
+      "detail": "HUDUMA and BEBA Utility are documented together as SmashPro's first light-duty retail logistics pilot, with the Too big for your trunk? holiday campaign and field study SP-FS-UTL-001. The project shows commissioning progress; it is not a dispatch approval.",
+      "evidence_state": "verified",
+      "source_type": "smashpro",
+      "visibility": "public",
+      "url": "/project/sp-ldl-pilot-01/",
+      "sort_order": 19
+    },
+    {
       "id": "beba-ut-cfg-ramp",
       "asset_id": "SP-BEBA-UT-LD-26",
       "kind": "configuration",
