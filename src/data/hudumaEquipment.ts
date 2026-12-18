@@ -1,8 +1,8 @@
 import type { Equipment, EquipmentHeroMedia } from "../types/equipment";
 
 // SP-HUDUMA-27 · Mobile Service Unit 001. Public showroom and index entry; the Passport page is
-// rendered from hudumaPassport.json. Acquisition is scheduled, not complete: do not mark the
-// vehicle acquired, delivered or commissioned until physical possession is confirmed.
+// rendered from hudumaPassport.json. Acquired December 17, 2026 (physical possession confirmed);
+// do not mark it commissioned or in service until registration, insurance, recalls and towing checks pass.
 // Financial terms, the full VIN, insurance references, receipts and correspondence stay in
 // Digital HQ private records. Dealer photographs are not reused publicly without permission.
 
@@ -44,11 +44,11 @@ export const hudumaEquipment: Equipment = {
   slug: "sp-huduma-27", publicPath: "/sp-huduma-27.html", fleetId: "SP-HUDUMA-27", name: "HUDUMA",
   category: "Mobile Service Unit 001 · 2020 Honda Odyssey EX-L", manufacturer: "Honda",
   meaning: "Swahili for “service”", slogan: "Built to Serve",
-  overview: "HUDUMA is SmashPro's planned Mobile Service Unit 001: a 2020 Honda Odyssey EX-L for mobile home services, trailer work and SmashPro Garage development. Pickup is scheduled for December 18, 2026; every modification is proposed, not installed.",
-  capabilityStatement: "Planned mobile home-service vehicle with flexible passenger and cargo use. Acquisition scheduled; not yet in service.",
+  overview: "HUDUMA is SmashPro's planned Mobile Service Unit 001: a 2020 Honda Odyssey EX-L for mobile home services, trailer work and SmashPro Garage development. Acquired December 17, 2026; every modification is proposed, not installed.",
+  capabilityStatement: "Mobile home-service vehicle with flexible passenger and cargo use. Acquired; commissioning pending, not yet in service.",
   heroImage: conceptRender.src, heroMedia: conceptRender,
-  status: "planned", statusLabel: "Acquisition Scheduled",
-  statusDetail: "Pickup is scheduled for December 18, 2026 at Lugoff Chevrolet Buick GMC. A reservation deposit is paid; financing and insurance activation are pending. Not acquired, delivered or commissioned until physical possession is confirmed.",
+  status: "commissioning", statusLabel: "Acquired · Commissioning Pending",
+  statusDetail: "Acquired December 17, 2026 at Lugoff Chevrolet Buick GMC. Registration, insurance confirmation, recall checks and towing commissioning are pending. Not commissioned or in service.",
   identity: { passportId: "SPP-2027-0002", model: "SP-HUDUMA-27", factoryModel: "Odyssey EX-L", edition: "Mobile Service Unit 001", finish: "Silver / gray leather", assetClass: "Mobile service minivan", powertrain: "3.5L V6, 10-speed automatic, FWD", modelYear: 2020 },
   specifications: [
     { id: "huduma-spec-fleet-id", groupId: "identity", label: "Fleet ID", value: "SP-HUDUMA-27", confirmed: true, group: "Identity", source: "SmashPro fleet identity", sortOrder: 1 },
@@ -60,16 +60,16 @@ export const hudumaEquipment: Equipment = {
   factoryOptions: [], upgrades: [], packageRules: [], attachments: [], includedItems: [], documents: [], serviceHistory: [],
   timeline: [
     { id: "huduma-reserved", kind: "purchase", title: "Reservation deposit paid", detail: "The vehicle is reserved. Amount and payment details are kept in private records. A reservation is not ownership.", publicDisplay: true },
-    { id: "huduma-pickup-scheduled", occurredAt: "2026-12-18", kind: "status", title: "Pickup scheduled", detail: "Pickup at Lugoff Chevrolet Buick GMC is scheduled for Friday, December 18, 2026. Financing and insurance activation are pending.", publicDisplay: true },
+    { id: "huduma-acquired", occurredAt: "2026-12-17", kind: "status", title: "Acquired", detail: "Physical possession taken at Lugoff Chevrolet Buick GMC on December 17, 2026, one day ahead of the scheduled pickup. Used the same day to move BEBA Utility (SP-BEBA-UT-LD-26). Commissioning pending.", publicDisplay: true },
   ],
   media: [], scores: { documentation: 0, maintenance: 0 }, valuation: { currency: "USD", status: "pending" },
-  capabilities: ["Mobile home services", "Passenger and cargo flexibility", "Utility trailer integration (planned)", "SmashPro Garage development"],
+  capabilities: ["Mobile home services", "Passenger and cargo flexibility", "Utility trailer integration (BEBA Utility, pending commissioning)", "SmashPro Garage development"],
   idealUses: ["Mobile home-service jobs", "Tool and material transport", "SmashPro Garage content"],
   restrictions: [
-    "Not acquired, delivered or commissioned; nothing here is evidence of ownership.",
+    "Acquired but not commissioned or in service.",
     "All modifications and capabilities are proposed, not installed or in service.",
-    "No towing until a receiver and wiring are installed and the towing rating is confirmed.",
+    "Towing only after the specific driver, vehicle, trailer, job and load combination is verified against Honda's model-specific limits.",
   ],
   gallery: [],
-  requirements: [{ title: "Acquisition", detail: "Financing execution, insurance activation, pickup inspection and recall verification are required before HUDUMA enters service." }],
+  requirements: [{ title: "Commissioning", detail: "Registration, insurance confirmation, recall verification and a combination-specific towing check are required before HUDUMA enters service." }],
 };

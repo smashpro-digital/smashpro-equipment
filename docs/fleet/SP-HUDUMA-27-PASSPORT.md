@@ -2,7 +2,7 @@
 
 > **SmashPro Fleet Equipment Passport**<br>
 > Version: 1.0<br>
-> Status: Acquisition Scheduled<br>
+> Status: Acquired · Commissioning Pending<br>
 > Last Updated: 2026-12-17
 
 Live Passport: <https://smashpro.app/equipment/sp-huduma-27.html> · Acquisition record: [SP-HUDUMA-27-ACQUISITION.md](SP-HUDUMA-27-ACQUISITION.md)
@@ -32,21 +32,20 @@ Under the fleet naming convention, the year suffix is the commissioning year (Ph
 
 # Acquisition Status
 
-Current public state: **Acquisition Scheduled**
+Current public state: **Acquired · Commissioning Pending**
 
 - ✅ Dealer listing identified and owner-verified
 - ✅ Dealer photographs reviewed (originals private)
 - ✅ Reservation deposit paid (amount private)
-- 🟢 Financing: pending final execution (current gate)
-- ⬜ Insurance: written quote received; awaiting lender information and activation
-- ⬜ Pickup: scheduled for Friday, December 18, 2026
-- ⬜ Physical possession, registration and title
+- ✅ Purchase completed December 17, 2026 (terms private)
+- ✅ Physical possession: December 17, 2026 (scheduled December 18 pickup superseded)
+- 🟢 Registration, title and insurance confirmation (current gate)
 - ⬜ Fleet commissioning (Phase 02)
 - ⬜ Field validation
 
-**HUDUMA is not acquired, delivered or commissioned until physical possession is confirmed.**
+**HUDUMA is acquired but not commissioned or in service.** Associated trailer: [SP-BEBA-UT-LD-26 BEBA Utility](SP-BEBA-UT-LD-26-PASSPORT.md), qualified per combination, not exclusively assigned.
 
-Open items at pickup: possible rear liftgate dent (pending physical inspection), outstanding recalls (pending verification and resolution), odometer reading. The dealer confirmed that no trailer hitch is installed.
+Open items: possible rear liftgate dent, outstanding recalls and odometer reading are filed privately before publication. A receiver with a drop ball mount was used on December 17; its class and rating are pending verification.
 
 ---
 

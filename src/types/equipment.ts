@@ -1,5 +1,5 @@
 export type EquipmentStatus = "commissioning" | "fleet-build" | "shipping" | "planned" | "request-only";
-export type EquipmentShowroomGroup = "field-fleet" | "fabrication";
+export type EquipmentShowroomGroup = "field-fleet" | "trailers-transport" | "fabrication";
 export type RecordVisibility = "public" | "private";
 export type TimelineKind = "factory-build" | "purchase" | "delivery" | "upgrade" | "maintenance" | "attachment" | "media" | "rental" | "revenue" | "hours" | "state" | "status";
 
@@ -35,8 +35,8 @@ export interface TimelineEvent { id: string; occurredAt?: string; kind: Timeline
 export interface MediaRecord { id: string; title: string; kind: "image" | "video" | "youtube"; role?: "installation" | "walkaround" | "review" | "maintenance" | "short" | "build"; url: string; publishedAt?: string; description?: string; upgradeId?: string; }
 export interface EquipmentHeroMedia {
   src: string; srcSet?: string; width: number; height: number; alt: string;
-  mediaType: "promotional_artwork" | "documentary_photo";
-  evidenceClass: "concept_or_identity_art" | "factory_evidence" | "production_evidence" | "field_evidence";
+  mediaType: "promotional_artwork" | "documentary_photo" | "dealer_listing";
+  evidenceClass: "concept_or_identity_art" | "factory_evidence" | "production_evidence" | "field_evidence" | "dealer_reference";
   productionEvidence: boolean; factoryEvidence: boolean; fieldEvidence: boolean; public: boolean;
 }
 export interface PassportScores { documentation: number; maintenance: number; }
