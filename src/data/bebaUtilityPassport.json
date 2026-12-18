@@ -87,7 +87,7 @@
         "id": "hold",
         "label": "Current gate",
         "title": "Operational hold",
-        "detail": "Critical upgrades UP-001 to UP-003 and the plate, weight, brake and registration checks must pass before dispatch."
+        "detail": "Essential outcomes must pass before dispatch: level trailer (UP-001), working lights (UP-002), measured tongue weight (UP-004), chain and cable clearance (UP-005), plate and VIN, weighing, registration, insurance and Premier's written permission. Trailer brakes and a controller (UP-003) are required when the approved load puts trailer gross over 3,000 lb or Honda's manual requires them."
       },
       {
         "id": "combination",
