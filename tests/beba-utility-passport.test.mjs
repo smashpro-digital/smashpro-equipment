@@ -109,3 +109,9 @@ test('listed in Equipment Showcase under Trailers & Transport, index, build entr
   assert.match(readFileSync('public/sitemap.xml', 'utf8'), /equipment\/sp-beba-ut-ld-26\.html/);
   assert.match(readFileSync('sp-beba-ut-ld-26.html', 'utf8'), /<link rel="canonical" href="https:\/\/smashpro\.app\/equipment\/sp-beba-ut-ld-26\.html"/);
 });
+
+test('passports link to the published Garage light-duty pilot project', () => {
+  const rel = p.records.find(r => r.id === 'beba-ut-rel-garage-ldl-pilot');
+  assert.equal(rel.url, 'https://smashpro.app/project/sp-ldl-pilot-01/', 'absolute URL survives the public projection');
+  assert.match(rel.detail, /not a dispatch approval/);
+});
