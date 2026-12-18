@@ -54,5 +54,5 @@ export const bebaUtilityEquipment: Equipment = {
     "Each driver, tow vehicle, job and load combination is approved separately.",
   ],
   gallery: [],
-  requirements: [{ title: "Commissioning", detail: "Essential before dispatch: level trailer, working lights, measured tongue weight, chain and cable clearance, certification-plate verification, weighing, registration, insurance and Premier's written permission. Trailer brakes and a controller are required when the approved load puts trailer gross over 3,000 lb or Honda's manual requires them." }],
+  requirements: [{ title: "Commissioning", detail: "Essential before dispatch: level trailer, working lights, trailer brakes and a controller (required behind HUDUMA at every load), measured tongue weight, chain and cable clearance, certification-plate verification, weighing, registration, insurance and Premier's written permission." }],
 };
