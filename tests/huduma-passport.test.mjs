@@ -27,20 +27,25 @@ test('HUDUMA is Mobile Service Unit 001 on the generic dealer-stock renderer', (
   assert.equal(p.asset.build_type, 'dealer_stock');
   assert.equal(p.asset.passport_id, 'SPP-2027-0002');
   assert.equal(item.identity.passportId, 'SPP-2027-0002');
-  assert.equal(p.asset.status_label, 'Acquisition Scheduled');
-  assert.equal(item.statusLabel, 'Acquisition Scheduled');
+  assert.equal(p.asset.status_label, 'Acquired · Commissioning Pending');
+  assert.equal(item.statusLabel, 'Acquired · Commissioning Pending');
   assert.match(html, /data-build-type="dealer_stock"/);
   assert.match(html, /Mobile Service Unit 001/);
   assert.match(html, /2020 Honda Odyssey EX-L|Odyssey EX-L/);
 });
 
-test('acquisition stays scheduled: reservation complete, possession and later stages pending', () => {
-  for (const stage of ['candidate', 'dealer_review', 'reservation']) assert.equal(domain.lifecycleStageStatus(p, stage), 'complete', stage);
-  assert.equal(domain.lifecycleStageStatus(p, 'contract'), 'current');
-  for (const stage of ['delivery', 'registration', 'commissioning', 'field_validation', 'service']) assert.equal(domain.lifecycleStageStatus(p, stage), 'pending', stage);
-  assert.ok(!p.records.some(r => r.evidence_classification), 'no shipped, received or commissioned evidence');
-  assert.doesNotMatch(p.asset.status_label, /acquired|delivered|commissioned|in service/i);
-  assert.match(p.asset.status_detail, /not acquired, delivered or commissioned until physical possession is confirmed/);
+test('acquired December 17: possession complete, registration current, commissioning pending', () => {
+  for (const stage of ['candidate', 'dealer_review', 'reservation', 'contract', 'delivery']) assert.equal(domain.lifecycleStageStatus(p, stage), 'complete', stage);
+  assert.equal(domain.lifecycleStageStatus(p, 'registration'), 'current');
+  for (const stage of ['commissioning', 'field_validation', 'service']) assert.equal(domain.lifecycleStageStatus(p, stage), 'pending', stage);
+  assert.ok(!p.records.some(r => r.evidence_classification), 'no commissioned evidence');
+  assert.doesNotMatch(p.asset.status_label, /\bcommissioned\b|in service/i);
+  assert.match(p.asset.status_detail, /Acquired December 17, 2026/);
+  assert.match(p.asset.status_detail, /not commissioned or in service/);
+  assert.equal(source.records.find(r => r.id === 'huduma-pickup-scheduled').evidence_state, 'superseded');
+  const rel = p.records.find(r => r.id === 'huduma-rel-beba-utility');
+  assert.equal(rel.target_id, 'SP-BEBA-UT-LD-26');
+  assert.match(rel.detail, /not an exclusive assignment/);
   assert.ok(p.records.filter(r => r.kind === 'field_test').every(r => r.test_state === 'planned'));
 });
 
@@ -129,7 +134,7 @@ test('HUDUMA is registered in the showroom, index, build entry and sitemap', () 
   assert.ok(item, 'equipment entry exists');
   assert.equal(row.fleet_id, 'SP-HUDUMA-27');
   assert.equal(row.public_path, '/equipment/sp-huduma-27.html');
-  assert.equal(row.status_label, 'Acquisition Scheduled');
+  assert.equal(row.status_label, 'Acquired · Commissioning Pending');
   assert.match(readFileSync('vite.config.ts', 'utf8'), /sp-huduma-27\.html/);
   assert.match(readFileSync('public/sitemap.xml', 'utf8'), /equipment\/sp-huduma-27\.html/);
   assert.match(readFileSync('sp-huduma-27.html', 'utf8'), /<link rel="canonical" href="https:\/\/smashpro\.app\/equipment\/sp-huduma-27\.html"/);

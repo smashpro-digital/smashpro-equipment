@@ -11,7 +11,7 @@ const umba = readFileSync("src/data/umbaEquipment.ts", "utf8");
 const config = readFileSync("src/domain/publicEquipmentIndex.ts", "utf8");
 
 test("showroom taxonomy is data-driven and separates Field Fleet from fabrication", () => {
-  assert.match(types, /EquipmentShowroomGroup = "field-fleet" \| "fabrication"/);
+  assert.match(types, /EquipmentShowroomGroup = "field-fleet" \| "trailers-transport" \| "fabrication"/);
   assert.equal((data.match(/showroomGroup: "field-fleet"/g) || []).length, 2);
   assert.match(nyasi, /showroomGroup: "field-fleet"/);
   assert.match(liftmate, /showroomGroup: "field-fleet"/);

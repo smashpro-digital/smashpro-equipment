@@ -12,12 +12,12 @@
     "build_type": "dealer_stock",
     "hero_media_id": "huduma-concept-render-r02",
     "hero_fallback_media_id": "huduma-identity-graphic",
-    "current_lifecycle_stage": "contract",
-    "status_label": "Acquisition Scheduled",
-    "status_detail": "Pickup is scheduled for December 18, 2026 at Lugoff Chevrolet Buick GMC. A reservation deposit is paid; financing and insurance activation are pending. HUDUMA is not acquired, delivered or commissioned until physical possession is confirmed.",
+    "current_lifecycle_stage": "registration",
+    "status_label": "Acquired · Commissioning Pending",
+    "status_detail": "Acquired December 17, 2026 at Lugoff Chevrolet Buick GMC; SmashPro has physical possession. Registration, insurance confirmation, recall checks and towing commissioning are pending. HUDUMA is not commissioned or in service.",
     "public_path": "/sp-huduma-27.html",
     "edition": "Mobile Service Unit 001 · Built to Serve",
-    "overview": "HUDUMA (Swahili for “service”) is SmashPro's planned Mobile Service Unit 001: a 2020 Honda Odyssey EX-L for mobile home services, trailer work and SmashPro Garage development. Every modification shown here is proposed, not installed."
+    "overview": "HUDUMA (Swahili for “service”) is SmashPro's Mobile Service Unit 001: a 2020 Honda Odyssey EX-L for mobile home services, trailer work and SmashPro Garage development. Acquired December 17, 2026; every modification shown here is proposed, not installed."
   },
   "build": {
     "id": "huduma-dealer-stock-acquisition",
@@ -26,9 +26,9 @@
     "renderer": "generic",
     "sections": {
       "overview": {
-        "eyebrow": "Acquisition gate",
-        "title": "Scheduled, not yet acquired.",
-        "description": "Pickup is scheduled for December 18, 2026. Ownership, delivery and commissioning are recorded only after physical possession is confirmed."
+        "eyebrow": "Acquisition milestone",
+        "title": "Acquired. Not yet commissioned.",
+        "description": "SmashPro took physical possession on December 17, 2026. Registration, insurance confirmation, recalls and towing commissioning are separate gates."
       },
       "identity": {
         "eyebrow": "Source and identity",
@@ -47,8 +47,8 @@
       },
       "journey": {
         "eyebrow": "Acquisition journey",
-        "title": "Evidence, then possession.",
-        "description": "Reservation is complete. Financing execution and insurance activation come before pickup; possession, registration and commissioning are separate gates."
+        "title": "Evidence, then possession, then commissioning.",
+        "description": "Listing, reservation, purchase and possession are complete. Registration and commissioning come next."
       },
       "specifications": {
         "eyebrow": "Vehicle reference",
@@ -57,8 +57,8 @@
       },
       "fieldTests": {
         "eyebrow": "Acceptance checks",
-        "title": "Inspect before accepting.",
-        "description": "No pickup inspection, recall check or towing check has been performed yet."
+        "title": "Inspect, then commission.",
+        "description": "Pickup inspection results, recall checks and towing checks are not yet recorded publicly."
       },
       "media": {
         "eyebrow": "Media",
@@ -81,13 +81,13 @@
         "id": "phase-00",
         "label": "Phase 00 · December 2026",
         "title": "Acquisition",
-        "detail": "Reservation deposit paid. Financing pending final execution; insurance quote received, awaiting lender information and activation. Pickup scheduled December 18, 2026."
+        "detail": "Reservation deposit paid, purchase completed and possession taken December 17, 2026. Terms stay private."
       },
       {
         "id": "pickup",
         "label": "Pickup checks",
-        "title": "Inspect on December 18",
-        "detail": "Possible rear liftgate dent, outstanding recalls, odometer and overall condition are checked in person. No hitch is installed."
+        "title": "Possession · December 17",
+        "detail": "Liftgate, recalls, odometer and condition are recorded at possession; results are filed privately before publication."
       },
       {
         "id": "phase-01",
@@ -103,9 +103,9 @@
       }
     ],
     "restrictions": [
-      "HUDUMA is not acquired, delivered or commissioned. Nothing on this page is evidence of ownership.",
+      "HUDUMA is acquired but not commissioned or in service.",
       "Every modification and capability listed is proposed, not installed or in service.",
-      "No trailer may be towed until a receiver and wiring are installed and the manufacturer's towing rating is confirmed.",
+      "HUDUMA may tow a trailer only after the specific driver, vehicle, trailer, job and load combination passes SmashPro's safety and compliance checks, using Honda's model-specific towing limits rather than a generic rating.",
       "SP-GoRide and SP-GoDelivery use requires the applicable licensing and commercial insurance before any service starts.",
       "Underglow and other lighting changes must comply with South Carolina law before road use.",
       "Wheel upgrades are subject to engineering and fitment validation.",
@@ -290,7 +290,7 @@
       "asset_id": "SP-HUDUMA-27",
       "kind": "evidence",
       "title": "Insurance quote received",
-      "detail": "A written auto insurance quote has been received. Activation waits for lender information. Insurer and policy references are kept in private records.",
+      "detail": "A written auto insurance quote was received December 16. Policy activation is confirmed in private records before commissioning; insurer and policy references are never published.",
       "evidence_state": "submitted",
       "source_type": "smashpro",
       "visibility": "public",
@@ -303,22 +303,23 @@
       "id": "huduma-financing-pending",
       "asset_id": "SP-HUDUMA-27",
       "kind": "evidence",
-      "title": "Financing pending final execution",
-      "detail": "Financing has not been executed. Terms are kept in private records and are never published.",
-      "evidence_state": "review_pending",
+      "title": "Purchase completed",
+      "detail": "The purchase was completed at the dealership on December 17, 2026. Terms and signed documents are kept in private records and are never published.",
+      "evidence_state": "submitted",
       "source_type": "smashpro",
       "visibility": "public",
       "sort_order": 10,
       "source_ref": "Private acquisition record (Digital HQ)",
-      "source_visibility": "private"
+      "source_visibility": "private",
+      "occurred_at": "2026-12-17"
     },
     {
       "id": "huduma-pickup-scheduled",
       "asset_id": "SP-HUDUMA-27",
       "kind": "evidence",
-      "title": "Pickup scheduled for December 18, 2026",
-      "detail": "Pickup at Lugoff Chevrolet Buick GMC is scheduled for Friday, December 18, 2026. The vehicle is not acquired, delivered or commissioned until physical possession is confirmed.",
-      "evidence_state": "submitted",
+      "title": "Pickup scheduled for December 18, 2026 (superseded)",
+      "detail": "Pickup had been scheduled for December 18, 2026. Possession took place one day earlier, on December 17.",
+      "evidence_state": "superseded",
       "source_type": "smashpro",
       "visibility": "public",
       "sort_order": 11,
@@ -365,9 +366,9 @@
       "id": "huduma-cfg-hitch",
       "asset_id": "SP-HUDUMA-27",
       "kind": "configuration",
-      "title": "Dealer-confirmed: no trailer hitch installed",
-      "detail": "The dealer confirmed that no hitch is fitted. No towing is possible until a receiver and wiring are installed and the towing rating is confirmed.",
-      "evidence_state": "submitted",
+      "title": "Pending verification: hitch receiver in use",
+      "detail": "A receiver with a drop ball mount was used to move BEBA Utility on December 17. Receiver class, rating and installation records are pending verification; the dealer had earlier confirmed no hitch was fitted.",
+      "evidence_state": "review_pending",
       "source_type": "supplier",
       "visibility": "public",
       "sort_order": 15
@@ -421,7 +422,7 @@
       "asset_id": "SP-HUDUMA-27",
       "kind": "configuration",
       "title": "Planned capability: Utility trailer integration",
-      "detail": "Tow a SmashPro utility trailer once a receiver, wiring and a confirmed towing rating are in place. Planned, not in service.",
+      "detail": "Tow SmashPro trailers, starting with BEBA Utility (SP-BEBA-UT-LD-26), once each combination is verified. Planned, not in service.",
       "evidence_state": "requested",
       "source_type": "smashpro",
       "visibility": "public",
@@ -889,6 +890,65 @@
       "visibility": "public",
       "sort_order": 54,
       "document_kind": "commissioning_checklist"
+    },
+    {
+      "id": "huduma-possession",
+      "kind": "evidence",
+      "title": "Physical possession · December 17, 2026",
+      "detail": "SmashPro took possession of HUDUMA at Lugoff Chevrolet Buick GMC on December 17, 2026 and used it the same day to move BEBA Utility. Possession is not commissioning.",
+      "evidence_state": "verified",
+      "source_type": "smashpro",
+      "occurred_at": "2026-12-17",
+      "source_ref": "Owner-confirmed possession; acquisition photographs private",
+      "source_visibility": "private",
+      "asset_id": "SP-HUDUMA-27",
+      "visibility": "public",
+      "sort_order": 55
+    },
+    {
+      "id": "huduma-contract-complete",
+      "kind": "lifecycle_event",
+      "title": "Purchase completed",
+      "detail": "Purchase completed at the dealership. Terms are private.",
+      "evidence_state": "verified",
+      "source_type": "smashpro",
+      "stage_id": "contract",
+      "event_type": "completion",
+      "evidence_ids": [
+        "huduma-financing-pending"
+      ],
+      "asset_id": "SP-HUDUMA-27",
+      "visibility": "public",
+      "sort_order": 56
+    },
+    {
+      "id": "huduma-delivery-complete",
+      "kind": "lifecycle_event",
+      "title": "Vehicle acquired",
+      "detail": "Possession taken December 17, 2026. Registration, insurance confirmation, recalls and commissioning remain open.",
+      "evidence_state": "verified",
+      "source_type": "smashpro",
+      "stage_id": "delivery",
+      "event_type": "completion",
+      "evidence_ids": [
+        "huduma-possession"
+      ],
+      "asset_id": "SP-HUDUMA-27",
+      "visibility": "public",
+      "sort_order": 57
+    },
+    {
+      "id": "huduma-rel-beba-utility",
+      "kind": "relationship",
+      "title": "Associated trailer: SP-BEBA-UT-LD-26 · BEBA Utility",
+      "detail": "HUDUMA moved BEBA Utility from the dealer on December 17, 2026. This is an association, not an exclusive assignment; each tow combination is qualified separately before road work.",
+      "evidence_state": "verified",
+      "source_type": "smashpro",
+      "url": "/equipment/sp-beba-ut-ld-26.html",
+      "target_id": "SP-BEBA-UT-LD-26",
+      "asset_id": "SP-HUDUMA-27",
+      "visibility": "public",
+      "sort_order": 58
     }
   ]
 }

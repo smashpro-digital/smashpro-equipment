@@ -157,6 +157,7 @@ export default defineConfig(({ mode, command }) => {
         liftmate: resolve(projectDirectory, "sp-liftmate-27.html"),
         huduma: resolve(projectDirectory, "sp-huduma-27.html"),
         bebaDump: resolve(projectDirectory, "sp-beba-dp-hd-26.html"),
+        bebaUtility: resolve(projectDirectory, "sp-beba-ut-ld-26.html"),
         nyasi: resolve(projectDirectory, "sp-nyasi-26.html"),
         mediaCamera: resolve(projectDirectory, "sp-med-cam-001.html"),
         shelleyesEvaluation: resolve(projectDirectory, "shelleyes-s7p-evaluation.html"),

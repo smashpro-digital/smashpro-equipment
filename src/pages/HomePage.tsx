@@ -23,6 +23,7 @@ const passportPillars = [
 export function HomePage() {
   const byShowroomOrder = (a: Equipment, b: Equipment) => a.showroomOrder - b.showroomOrder;
   const fieldFleet = equipment.filter(item => item.showroomGroup === "field-fleet").sort(byShowroomOrder);
+  const trailersTransport = equipment.filter(item => item.showroomGroup === "trailers-transport").sort(byShowroomOrder);
   const fabrication = equipment.filter(item => item.showroomGroup === "fabrication").sort(byShowroomOrder);
   return <PageFrame>
     <section className="home-hero">
@@ -33,12 +34,17 @@ export function HomePage() {
 
     <div className="home-flow expo-showroom">
         <ExpoBanner />
-      <nav className="showroom-jump shell" aria-label="Equipment showroom sections"><a href="#fleet">Field Fleet</a><a href="#passports">Passports</a><a href="#attachments">Attachments</a><a href="#field-support">Field support</a><a href="#fabrication">Fabrication</a><a href="#development">Development</a></nav>
+      <nav className="showroom-jump shell" aria-label="Equipment showroom sections"><a href="#fleet">Field Fleet</a><a href="#trailers-transport">Trailers &amp; Transport</a><a href="#passports">Passports</a><a href="#attachments">Attachments</a><a href="#field-support">Field support</a><a href="#fabrication">Fabrication</a><a href="#development">Development</a></nav>
 
       <section className="section shell showroom-group showroom-group--field" id="fleet" aria-labelledby="field-fleet-title">
         <div className="fleet-heading"><p className="eyebrow">01 / Field Fleet</p><h2 id="field-fleet-title">Purpose-built machines. One connected workflow.</h2><p className="fleet-heading__subtitle">Meet the growing SmashPro fleet.</p></div>
         <div className="fleet-grid">{fieldFleet.map(item => <FleetEquipmentCard key={item.fleetId} item={item} />)}</div>
       </section>
+
+      {trailersTransport.length > 0 && <section className="section shell showroom-group showroom-group--field" id="trailers-transport" aria-labelledby="trailers-transport-title">
+        <div className="fleet-heading"><p className="eyebrow">Field Fleet / Trailers &amp; Transport</p><h2 id="trailers-transport-title">Carry the tools. Carry the load.</h2><p className="fleet-heading__subtitle">Trailers are approved per tow vehicle, driver, job and load.</p></div>
+        <div className="fleet-grid">{trailersTransport.map(item => <FleetEquipmentCard key={item.fleetId} item={item} />)}</div>
+      </section>}
 
       <section className="passport-system" id="passports" aria-labelledby="passport-system-title"><div className="shell"><div className="section-heading"><div><p className="eyebrow">Connected Equipment</p><h2 id="passport-system-title">Every asset keeps its history.</h2></div><p>An Equipment Passport is the persistent public identity. It does not make every asset Field Fleet, and it never advances a milestone without evidence.</p></div><div className="passport-pillar-grid">{passportPillars.map(([number,title,copy]) => <article key={number}><span>{number}</span><h3>{title}</h3><p>{copy}</p></article>)}</div></div></section>
 
