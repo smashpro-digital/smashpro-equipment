@@ -48,7 +48,7 @@ For each final measurement, record: unique location ID, photographed reference w
 
 ## Safety and manufacturing constraints
 
-No decal may obscure safety markings, pivot points, hydraulic components, hoses, pinch zones, working edges, direct wear surfaces, or mounting/locking hardware. Verify all proposed graphics across the full operating envelope only after the attachment's mechanical fitment issue is resolved. Do not reach into unsupported raised jaws; follow manufacturer lockout/blocking instructions.
+No decal may obscure safety markings, pivot points, hydraulic components, hoses, pinch zones, working edges, direct wear surfaces, or mounting/locking hardware. The mechanical fitment was verified December 9, 2026, so the proposed graphics can now be checked across the full operating envelope. Do not reach into unsupported raised jaws; follow manufacturer lockout/blocking instructions.
 
 No adhesion, abrasion resistance, film compatibility, vendor sponsorship, design rights, final vector deliverable, budget, quote, or delivery schedule has been confirmed. Obtain supplier material and surface preparation recommendations and conduct a small adhesion test before production approval.
 
@@ -70,6 +70,8 @@ SmashPro supplies the **exact existing approved SmashPro logo vector** (previous
 | 2026-11-17 | RHINO BITE concept and actual grapple geometry documented | Concept approved, production pending |
 | 2026-11-17 | Measurement and placement photo batches received in conversation | Preliminary only |
 | 2026-11-17 | Google Drive artwork folders created | Completed; 21 measurement JPGs uploaded and indexed (file-level dimensions pending) |
+| 2026-12-04 | R2 revision requested from the vendor | Design revision only; no proof recorded yet |
+| 2026-12-09 | Grapple commissioned, fitment verified (owner confirmation) | Rust-Oleum finish pending; it must cure before any decal is applied to those surfaces |
 | Pending | Verify master logo and SP-ID vectors | Not started |
 | Pending | Validate panel dimensions and exclusions | Not completed |
 | Pending | Approve illustration, production proof, quote and rights | Not completed |
