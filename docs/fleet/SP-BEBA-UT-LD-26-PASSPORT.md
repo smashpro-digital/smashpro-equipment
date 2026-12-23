@@ -3,7 +3,7 @@
 > **SmashPro Fleet Equipment Passport**<br>
 > Status: Acquired · Commissioning Pending<br>
 > Lifecycle: Acquired · Commissioning: Pending · Dispatch: Restricted<br>
-> Last Updated: 2026-12-17
+> Last Updated: 2026-12-22
 
 Live Passport: <https://smashpro.app/equipment/sp-beba-ut-ld-26.html> · Equipment Showcase: <https://smashpro.app/equipment/#trailers-transport>
 
@@ -56,6 +56,21 @@ Trailers by Premier owns the trailer until every rent-to-own payment is made or 
 Cosmetic work (underglow, cabin lighting, tint, wrap, audio) is never a commissioning prerequisite.
 
 Hookup photographs show a drop ball mount and an apparent nose-low trailer attitude. The 4-flat-to-7-pin adapter runs lights only; it does not prove electric trailer brakes. No hitch rise has been measured. Owner photographs on December 18, 2026 show a drop ball mount fitted in HUDUMA's receiver; its ratings are not legible and the trailer was not coupled, so this is not a commissioning pass.
+
+## Fleet graphics (proposed, none printed or installed)
+
+| Item | State |
+|---|---|
+| Artwork revision | v0.2, preliminary (December 22, 2026). v0.1 kept for history |
+| Rear gate, permanent | 48 × 12 in: official logo, tagline, SmashPro.app, 803-857-1929 |
+| Rear gate, interchangeable campaign | 48 × 18 in: first sign "Too Big for Your Trunk?", Pickup • Delivery • Hauling, Scan to Book QR |
+| Sides, front rail section | 24 × 8 in each: logo, 803-857-1929, SmashPro.app, with or without the QR |
+| QR destination | `https://smashpro.app/book/`, tagged per sign. Codes decode; **printing is on hold until the full booking form loads reliably** |
+| Color | Logo green #81C342 unchanged. Brighter accent greens wait for a laminated physical sample |
+| Mounting | Removable concepts only. **No drilling, welding, clamping or other alteration without the trailer owner's written approval** |
+| Still needed | Gate and rail measurements, panel choice, ramp-down clearance check, owner approval |
+
+Sizes come from photographs and the listed gate size, not a tape measure. Graphics are cosmetic and never a commissioning prerequisite.
 
 ## Commissioning checks (none performed)
 
