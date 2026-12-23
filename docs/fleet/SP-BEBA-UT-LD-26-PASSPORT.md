@@ -61,16 +61,31 @@ Hookup photographs show a drop ball mount and an apparent nose-low trailer attit
 
 | Item | State |
 |---|---|
-| Artwork revision | v0.3, preliminary (December 22, 2026). v0.1 and v0.2 kept for history |
-| Rear gate, name strip | 48 × 6 in: official logo, tagline, SmashPro.app, 803-857-1929. Replaces the 48 × 12 in sign on this trailer |
-| Rear gate, interchangeable campaign | 48 × 18 in: first sign "Too Big for Your Trunk?", Pickup • Delivery • Hauling, Scan to Book QR |
-| Sides, front rail section | 24 × 8 in each: logo, 803-857-1929, SmashPro.app, with or without the QR |
+| Artwork revision | v0.4, preliminary (December 23, 2026). v0.1 to v0.3 kept for history |
+| Rear gate | Proposed: vertical modules, 14 × 30 in (recommended) or 14 × 36 in (owner's proposal), one per bay. Start with two |
+| Sides, first rail opening | 18 × 8 in each: logo, 803-857-1929, SmashPro.app. Replaces 24 × 8 in, which does not fit the opening |
+| Front rail | 24 × 8 in, optional |
 | QR destination | `https://smashpro.app/book/`, tagged per sign. Codes decode; **printing is on hold until the full booking form loads reliably** |
-| Color | Logo green #81C342 unchanged. Accent green #7CE11E confirmed by the owner; the printed match waits for a laminated physical sample |
-| Mounting | Proposed: clamped side signs, and one lift-off rear frame that comes off before the ramp goes down. **No drilling, welding, clamping or other alteration without the trailer owner's written approval** |
-| Still needed | Gate and rail measurements, panel choice, ramp-down clearance check, owner approval |
+| Color | Logo green #81C342 unchanged. Accent green #7CE11E confirmed by the owner. The first finished side sign is the proposed color approval piece |
+| Mounting | Removable concepts only. Rear signs come off before the ramp goes down. **No drilling, welding, clamping or other alteration without the trailer owner's written approval** |
 
-Sizes come from photographs and the listed gate size, not a tape measure. Graphics are cosmetic and never a commissioning prerequisite.
+### Signage measurements read from the December 23, 2026 tape photos
+
+Planning sizes, about ¼ in at best. Not cut sizes.
+
+| Item | Reading | Note |
+|---|---|---|
+| Front opening | 24.75 × 11 in clear | Reported as 25 in; remeasure |
+| Side opening, first bay | 19 × 8.75 to 9 in clear | One side measured |
+| Gate, outside | about 73.6 × 48 in | Top of the tape is out of frame |
+| Gate bays, clear width, left to right | 15.7, 15.6, 18.0, 15.8 in | Third bay is wider than reported |
+| Gate bays, clear height | about 42 in | From the flattened rear photo |
+| Left bay above the plate bracket | about 38 in | From the flattened rear photo |
+| Uprights and outer posts, width | about 1.5 and 2 in | Depth from the mesh not measured |
+
+Comparison figures at 70 mph, 0.00256 × V² × 1.2 × area, no safety factor: two 14 × 30 in 88 lb, two 14 × 36 in 105 lb, four 14 × 30 in 176 lb, four 14 × 36 in 211 lb. Ramp-down clearance if a module is left on, assuming a 20 in deck: about 3.6 in for 30 in modules, 1.0 in for 36 in modules.
+
+Graphics are cosmetic and never a commissioning prerequisite.
 
 ## Commissioning checks (none performed)
 
