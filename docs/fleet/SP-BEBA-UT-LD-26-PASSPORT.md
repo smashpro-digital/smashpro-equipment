@@ -61,13 +61,13 @@ Hookup photographs show a drop ball mount and an apparent nose-low trailer attit
 
 | Item | State |
 |---|---|
-| Artwork revision | v0.2, preliminary (December 22, 2026). v0.1 kept for history |
-| Rear gate, permanent | 48 × 12 in: official logo, tagline, SmashPro.app, 803-857-1929 |
+| Artwork revision | v0.3, preliminary (December 22, 2026). v0.1 and v0.2 kept for history |
+| Rear gate, name strip | 48 × 6 in: official logo, tagline, SmashPro.app, 803-857-1929. Replaces the 48 × 12 in sign on this trailer |
 | Rear gate, interchangeable campaign | 48 × 18 in: first sign "Too Big for Your Trunk?", Pickup • Delivery • Hauling, Scan to Book QR |
 | Sides, front rail section | 24 × 8 in each: logo, 803-857-1929, SmashPro.app, with or without the QR |
 | QR destination | `https://smashpro.app/book/`, tagged per sign. Codes decode; **printing is on hold until the full booking form loads reliably** |
-| Color | Logo green #81C342 unchanged. Brighter accent greens wait for a laminated physical sample |
-| Mounting | Removable concepts only. **No drilling, welding, clamping or other alteration without the trailer owner's written approval** |
+| Color | Logo green #81C342 unchanged. Accent green #7CE11E confirmed by the owner; the printed match waits for a laminated physical sample |
+| Mounting | Proposed: clamped side signs, and one lift-off rear frame that comes off before the ramp goes down. **No drilling, welding, clamping or other alteration without the trailer owner's written approval** |
 | Still needed | Gate and rail measurements, panel choice, ramp-down clearance check, owner approval |
 
 Sizes come from photographs and the listed gate size, not a tape measure. Graphics are cosmetic and never a commissioning prerequisite.
