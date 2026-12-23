@@ -83,7 +83,7 @@ Planning sizes, about ¼ in at best. Not cut sizes.
 | Left bay above the plate bracket | about 38 in | From the flattened rear photo |
 | Uprights and outer posts, width | about 1.5 and 2 in | Depth from the mesh not measured |
 
-Comparison figures at 70 mph, 0.00256 × V² × 1.2 × area, no safety factor: two 14 × 30 in 88 lb, two 14 × 36 in 105 lb, four 14 × 30 in 176 lb, four 14 × 36 in 211 lb. Ramp-down clearance if a module is left on, assuming a 20 in deck: about 3.6 in for 30 in modules, 1.0 in for 36 in modules.
+Comparison figures at 70 mph, 0.00256 × V² × 1.2 × area, no safety factor: two 14 × 30 in 88 lb, two 14 × 36 in 105 lb, four 14 × 30 in 176 lb, four 14 × 36 in 211 lb. Ramp-down clearance if a module is left on, for a 48 in gate, a 20 in deck and flat ground: about 3.6 to 3.9 in for 30 in modules (top edge 9.4 in from the gate top), and 1.0 to 1.1 in for 36 in modules (top edge 2.7 in from the gate top). The low figures allow for a gate frame about 1.6 in thick, which is not measured.
 
 Graphics are cosmetic and never a commissioning prerequisite.
 
