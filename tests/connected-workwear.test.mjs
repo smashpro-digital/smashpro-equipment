@@ -162,8 +162,19 @@ test("public state is ordered / design review; no future gate is complete or cla
 test("dated events: Dec 6 outreach, Dec 7 quotation, Dec 8 colours/selection/REV01, Dec 9 order, Dec 10 identifier and model designation", () => {
   for (const p of projected) {
     const events = p.records.filter(r => r.kind === "lifecycle_event").map(r => [r.occurred_at, r.stage_id]);
-    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-09", "order_placed"], ["2026-12-10", "design_review"], ["2026-12-10", "design_review"]]);
+    assert.deepEqual(events, [["2026-12-06", "concept"], ["2026-12-07", "concept"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-08", "design_review"], ["2026-12-09", "order_placed"], ["2026-12-10", "design_review"], ["2026-12-10", "design_review"], ["2026-12-26", "partner_proof"]]);
     assert.match(p.records.find(r => r.id.endsWith("-event-package-rev01")).detail, /not factory approved/);
+    // Dec 26: first physical prototype evidence is a proof-stage event, never production, QC or acceptance.
+    const proto = p.records.find(r => r.id.endsWith("-event-prototype"));
+    assert.match(proto.title, /First physical prototype production evidence received — design verification and QC pending/);
+    assert.match(proto.detail, /not confirmation of finished production, final branding, fit, certification or factory acceptance/);
+    assert.deepEqual([proto.source_type, proto.evidence_state, proto.event_type], ["supplier", "submitted", "planning"]);
+    const ev = p.records.find(r => r.id.endsWith("-ev-prototype"));
+    assert.match(ev.detail, /archived privately/);
+    assert.doesNotMatch(JSON.stringify(p), /drive\.google\.com|whatsapp|wa\.me|\+1 ?803/i, "no private links or channel identifiers in the public projection");
+    assert.match(ev.detail, /Not published/);
+    for (const g of ["quality-acceptance", "device-fitment", "official-artwork", "media-release"]) assert.ok(p.build.gates.some(x => x.id === g), g);
+    assert.ok(!p.records.some(r => r.kind === "media" && r.media_kind !== "concept"), "prototype media is not published");
     assert.match(p.records.find(r => r.id.endsWith("-event-selection")).detail, /not factory approval/);
     const identifier = p.records.find(r => r.id.endsWith("-event-identifier"));
     assert.match(identifier.detail, /not a product, artwork or factory approval/);
