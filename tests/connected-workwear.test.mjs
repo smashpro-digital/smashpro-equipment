@@ -124,19 +124,19 @@ test("landing page: SmashPro Workwear, Connected Workwear collection, Founders E
 test("shared manufacturing journey: presented once, reconciled, and no future milestone is complete", () => {
   const journey = ww.workwearJourney;
   assert.deepEqual(journey.map(j => j.label), [
-    "Product concept development", "OEM supplier selection", "Prototype design selection", "Commercial quotation accepted",
-    "Alibaba order created", "Initial payment submitted", "Payment settlement confirmation", "Official production artwork",
-    "Factory design approval", "Manufacturing", "Quality inspection", "Final payment", "Shipping", "Delivery", "Field testing", "Commissioning",
+    "Product concept development", "OEM supplier selection", "Prototype design selection",
+    "Prototype order recorded", "Official production artwork",
+    "Factory design approval", "Manufacturing", "Quality inspection", "Shipping", "Delivery", "Field testing", "Commissioning",
   ]);
   const completed = journey.filter(j => j.status === "completed").map(j => j.id);
-  assert.deepEqual(completed, ["concept", "supplier-selection", "design-selection", "quotation", "order", "initial-payment"]);
+  assert.deepEqual(completed, ["concept", "supplier-selection", "design-selection", "order"]);
   assert.deepEqual(journey.filter(j => j.status === "in_progress").map(j => j.id), ["artwork"]);
   const firstOpen = journey.findIndex(j => j.status !== "completed");
   assert.ok(journey.slice(firstOpen).every(j => j.status !== "completed"), "no later milestone is complete");
   for (const j of journey) if (j.date) assert.ok(j.date >= "2026-12-06" && j.date <= "2026-12-09", j.id);
-  assert.match(journey.find(j => j.id === "initial-payment").basis, /not settlement/);
+  assert.match(journey.find(j => j.id === "order").basis, /Written confirmation/);
   assert.equal((landing.match(/id="manufacturing-journey"/g) ?? []).length, 1);
-  assert.equal((landing.match(/class="workwear-journey__step/g) ?? []).length, 16);
+  assert.equal((landing.match(/class="workwear-journey__step/g) ?? []).length, 12);
   for (const p of projected) {
     assert.ok(!render(p).includes("workwear-journey__step"), "passports reference the shared journey instead of duplicating it");
     assert.equal(p.records.find(r => r.id.endsWith("-rel-journey")).url, "/equipment/workwear/#manufacturing-journey");
@@ -366,7 +366,7 @@ test("branding gate: official vectors required, render colours not approved, mac
 test("body camera: Snake Eyes mapping is attributed and pending; dimensions are manufacturer-reported; radio unidentified", () => {
   for (const p of projected) {
     const spec = t => p.records.find(r => r.kind === "specification" && r.title === t);
-    assert.match(spec("Body camera").value, /working name for the Shelleyes S7\+.*owner confirmation pending.*not yet received/);
+    assert.match(spec("Body camera").value, /working name for the Shelleyes S7\+.*owner confirmation pending.*received 2026-12-11.*commissioning pending/);
     assert.match(spec("Camera size and mount (manufacturer-reported)").value, /83 × 55 × 29 mm · 155 g.*not measured/);
     assert.match(spec("Radio and shoulder mic").value, /^Not identified/);
     assert.equal(spec("Radio and shoulder mic").evidence_state, "requested");
@@ -390,9 +390,9 @@ test("Dec 9 order milestone completes no stage", () => {
     assert.equal(ev.event_type, "planning");
     assert.equal(ev.evidence_state, "submitted");
     assert.match(ev.detail, /one sample per model/);
-    assert.match(p.asset.status_detail, /settlement confirmation pending/);
+    assert.match(p.asset.status_detail, /Prototype order recorded December 9, 2026/);
     assert.ok(p.build.gates.some(g => g.id === "model-confirmation"));
-    assert.ok(p.build.restrictions.some(r => /Final payment has not been made/.test(r)));
+    assert.ok(p.build.restrictions.some(r => /Not design-verified, quality accepted, received or field evaluated/.test(r)));
   }
 });
 
@@ -409,4 +409,12 @@ test("SS27 campaign poster renders on the Workwear collection page", () => {
   const html = renderToStaticMarkup(React.createElement(MemoryRouter, null, React.createElement(WorkwearPage)));
   assert.match(html, /sp-wrk-ss27-workwear-poster-2026-12-10\.webp/);
   assert.match(html, /Built for the field\./);
+});
+
+
+test("public Workwear journey, projections and rendered pages exclude commercial settlement state", () => {
+  const forbidden = /\b(?:payment|settlement|Alibaba|sample credit|extra colour charge|commercial quotation)\b/i;
+  for (const surface of [JSON.stringify(ww.workwearJourney), landing, ...projected.map(p => JSON.stringify(p)), ...projected.map(render)]) {
+    assert.doesNotMatch(surface, forbidden);
+  }
 });

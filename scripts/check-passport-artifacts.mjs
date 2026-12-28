@@ -51,7 +51,10 @@ try {
     assert.ok(!heldWorkwearIdentifiers.test(artifact), 'Held workwear filename in production output');
     const file = `${out}/${artifact}`;
     if (inspectTextArtifact.test(artifact) && statSync(file).isFile()) {
-      assert.ok(!heldWorkwearIdentifiers.test(readFileSync(file,'utf8')), 'Held workwear identifier in production artifact: ' + artifact);
+      const contents = readFileSync(file,'utf8');
+      assert.ok(!heldWorkwearIdentifiers.test(contents), 'Held workwear identifier in production artifact: ' + artifact);
+      // Workwear-specific historical phrases: avoid rejecting unrelated fleet payment records.
+      assert.ok(!/(?:Prototype order created; initial payment submitted|Order placed; final payment held|Payment settlement confirmation|Supplier confirmed two colours without extra colour charge|Supplier confirmed two colours at no extra colour charge|Prototype order and initial payment record|Alibaba order created|Final payment has not been made)/i.test(contents), 'Private Workwear commercial wording in public artifact: ' + artifact);
     }
   }
   assert.match(bundle,/data-passport-renderer/);

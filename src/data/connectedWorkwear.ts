@@ -68,7 +68,7 @@ const fieldVest: Model = {
   prefix: "fv",
   edition: "Founders Edition · founder-exclusive",
   overview:
-    "Founder-exclusive modular workwear designed to support body camera mounting, radio communications, equipment storage and connected field operations. One unit is planned for the SmashPro founder; it is not a technician uniform, retail product or fleet ordering option. A prototype order has been placed; nothing has been factory approved, manufactured, received or field evaluated.",
+    "Founder-exclusive modular workwear designed to support body camera mounting, radio communications, equipment storage and connected field operations. One unit is planned for the SmashPro founder; it is not a technician uniform, retail product or fleet ordering option. A prototype order has been placed; finished production, factory approval, receiving and field evaluation are not established.",
   views: { front: { width: 360, height: 515 }, rear: { width: 345, height: 515 } },
   design: [
     ["Physical manufacturing reference: supplier's orange MOLLE vest", "The supplier's existing orange MOLLE vest is the construction reference for this model, including its center chest panel, three front utility pouches and rear zippered MOLLE storage. Only colourway, branding and device provisions change. Exact purple is pending a physical material sample."],
@@ -123,7 +123,7 @@ const serviceVest: Model = {
   prefix: "sv",
   edition: "Technician Standard · company-issued",
   overview:
-    "Company-issued workwear designed to support technician identification, body camera mounting, radio communications and everyday field service operations. It is the standard platform planned for future technician fleet expansion. A prototype order has been placed; nothing has been factory approved, manufactured, received or field evaluated.",
+    "Company-issued workwear designed to support technician identification, body camera mounting, radio communications and everyday field service operations. It is the standard platform planned for future technician fleet expansion. A prototype order has been placed; finished production, factory approval, receiving and field evaluation are not established.",
   views: { front: { width: 470, height: 590 }, rear: { width: 465, height: 590 } },
   design: [
     ["Fluorescent yellow-green primary", "Exact fabric and colour standard pending a physical sample. No high-visibility compliance is claimed."],
@@ -180,12 +180,12 @@ const sharedSpecs: Spec[] = [
   ["identity", "Shared procurement", "One private Digital HQ procurement record · one of two linked prototype lines", "review_pending"],
   ["construction", "Materials", "Pending supplier specification", "requested"],
   ["construction", "Country of origin", "Unknown · pending supplier documentation", "requested"],
-  ["camera", "Body camera", "Snake Eyes = working name for the Shelleyes S7+ 4G US LTE (SP-LiveView record) · owner confirmation pending · purchased, shipped 2026-12-02, not yet received", "submitted"],
+  ["camera", "Body camera", "Snake Eyes = working name for the Shelleyes S7+ 4G US LTE (SP-LiveView record) · owner confirmation pending · evaluation unit received 2026-12-11 · limited telemetry in testing · commissioning pending", "submitted"],
   ["camera", "Camera size and mount (manufacturer-reported)", "83 × 55 × 29 mm · 155 g · metal clip with 360° rotation · magnetic connector supported · not measured", "submitted"],
-  ["camera", "Mount status", "Provisional dock built to the manufacturer-reported envelope · retention and stability unvalidated until the camera is received", "requested"],
+  ["camera", "Mount status", "Provisional dock built to the manufacturer-reported envelope · retention and stability unvalidated; physical fitment pending", "requested"],
   ["radio", "Radio and shoulder mic", "Not identified · no radio procurement found · camera has built-in PTT, speaker and 3.5 mm audio · owner to confirm whether a separate radio is used", "requested"],
   ["radio", "Cable routing", "Shoulder-mic routing designed in · snag and entanglement review planned after receipt", "requested"],
-  ["quality", "Factory quality inspection", "Pending · completed-prototype photo and video evidence for both models is required before final payment", "requested"],
+  ["quality", "Factory quality inspection", "Pending · supplier-submitted prototype evidence requires design verification and independent QC", "requested"],
   ["quality", "Receiving inspection", "Pending · stitching, closures, webbing, reflective trim, branding placement and device fit checked on receipt", "requested"],
   ["delivery", "Delivery", "Not shipped · not delivered", "requested"],
   ["delivery", "Commissioning", "Not commissioned · requires receiving inspection, device fitment and field evaluation", "requested"],
@@ -198,7 +198,7 @@ const sharedSpecs: Spec[] = [
   ["branding", "RAL 6018", "ARDHI machine paint finish · physical colour reference only · not a digital wordmark value or a garment fabric standard", "review_pending"],
   ["branding", "Garment fabric colours", "Matched physically to supplier samples · fluorescent fabric is not a brand colour · render-stated values not approved", "requested"],
   ["compliance", "Safety certification", "None claimed · no ANSI/ISEA or other standard verified", "requested"],
-  ["compliance", "Operational readiness", "Not ready · prototype sample not manufactured", "requested"],
+  ["compliance", "Operational readiness", "Not ready · assembled prototype evidence received; fitment and quality acceptance pending", "requested"],
 ];
 
 const sharedGates: PassportBuild["gates"] = [
@@ -206,7 +206,7 @@ const sharedGates: PassportBuild["gates"] = [
   { id: "supplier-reconfirmation", label: "Supplier", title: "Revised configuration needs reconfirmation", detail: "The supplier confirmed two colours on December 8. The latest revised configuration still needs supplier reconfirmation before any proof." },
   { id: "official-artwork", label: "Branding", title: "Branding approval pending", detail: "Production uses only official SmashPro vector masters held privately. Renders are not production artwork and do not set colour values. The December 26 prototype evidence shows no SmashPro patches applied yet; patch artwork, sizes and placement still need owner approval. REV01 production files need updating to the SP-WRK-VST identifiers." },
   { id: "model-confirmation", label: "Order", title: "One sample per model pending confirmation", detail: "Both concept references are attached to the prototype order. Written supplier confirmation of one Founders Edition and one Technician Standard sample is pending." },
-  { id: "payment", label: "Payment", title: "Order placed; final payment held", detail: "A prototype order was created and an initial payment was submitted on December 9, 2026 (owner-recorded; settlement confirmation pending). Final payment is held until completed-prototype photo and video evidence for both models has been reviewed and the owner approves it through Digital HQ." },
+  { id: "development-review", label: "Development", title: "Prototype development remains in review", detail: "Prototype order recorded December 9, 2026. Supplier-submitted evidence received December 26, 2026 is not design verification, factory approval or final quality acceptance." },
   { id: "quality-acceptance", label: "Quality", title: "Final quality acceptance pending", detail: "Supplier prototype photographs and walkthrough videos received on December 26, 2026 are design-verification evidence only. Measurements, material and reflective specifications, seam and hardware durability, independent quality control and receiving inspection are pending." },
   { id: "device-fitment", label: "Fitment", title: "Device fitment pending", detail: "No dedicated body-camera mount, radio pouch, shoulder-microphone tab or cable routing is confirmed on the prototypes yet. Fitment with the actual Snake Eyes camera and radio is checked after receipt." },
   { id: "media-release", label: "Media", title: "Prototype media not released", detail: "Prototype photographs and videos are archived privately. They are not published until asset-specific release clearance is documented and the owner approves it." },
@@ -246,17 +246,17 @@ function build(m: Model): CanonicalPassport {
     // "submitted" (recorded, not independently verified here) and no stage completes.
     rec({ id: `${p}-ev-outreach`, kind: "evidence", title: "Initial concept and supplier outreach", detail: "Owner-recorded. Correspondence is held privately in Digital HQ.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-06", ...hq }),
     rec({ id: `${p}-event-outreach`, kind: "lifecycle_event", stage_id: "concept", event_type: "planning", title: "Concept and supplier outreach", detail: "Connected Workwear concept defined and the supplier was contacted about two prototype samples.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-06", evidence_ids: [`${p}-ev-outreach`] }),
-    rec({ id: `${p}-ev-quote`, kind: "evidence", title: "Combined two-sample quotation and revised offer", detail: "A combined package quotation including shipping, then a revised commercial offer with a sample credit toward a possible future bulk order and an agreement to provide production and QC photos and videos. Terms are held privately in Digital HQ. A quotation is not an order.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", ...hq }),
-    rec({ id: `${p}-event-quote`, kind: "lifecycle_event", stage_id: "concept", event_type: "planning", title: "Quotation and media agreement received", detail: "Supplier quoted both samples as one package and offered production and QC media. No order was placed.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", evidence_ids: [`${p}-ev-quote`] }),
-    rec({ id: `${p}-ev-colours`, kind: "evidence", title: "Supplier colour confirmation", detail: "Supplier confirmed two colours at no extra colour charge. The latest revised configuration still needs reconfirmation.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", ...hq }),
-    rec({ id: `${p}-event-colours`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "Two-colour confirmation", detail: "Supplier confirmed two colours without extra colour charge.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", evidence_ids: [`${p}-ev-colours`] }),
+    rec({ id: `${p}-ev-quote`, kind: "evidence", title: "Supplier prototype evidence plan", detail: "Supplier agreed to provide production and QC photographs and videos for the two prototype samples. This is not factory approval or a confirmed order.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", ...hq }),
+    rec({ id: `${p}-event-quote`, kind: "lifecycle_event", stage_id: "concept", event_type: "planning", title: "Prototype evidence plan recorded", detail: "Supplier offered production and QC media for the prototype samples. No order was placed at this stage.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-07", evidence_ids: [`${p}-ev-quote`] }),
+    rec({ id: `${p}-ev-colours`, kind: "evidence", title: "Supplier colour confirmation", detail: "Supplier confirmed two colours. The latest revised configuration still needs reconfirmation.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", ...hq }),
+    rec({ id: `${p}-event-colours`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "Two-colour confirmation", detail: "Supplier confirmed two colours.", evidence_state: "submitted", source_type: "supplier", occurred_at: "2026-12-08", evidence_ids: [`${p}-ev-colours`] }),
     rec({ id: `${p}-event-selection`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "Owner design selection", detail: "The owner selected this design direction. This is not factory approval, proof approval or manufacturing authorization.", decision: "Design direction selected by owner; factory approval pending", evidence_state: "review_pending", source_type: "smashpro", occurred_at: "2026-12-08", evidence_ids: [`${p}-concept-render`] }),
     rec({ id: `${p}-event-package-rev01`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: "OEM production package REV01 prepared", detail: "Technical pack, production patch artwork (from the unaltered equipment master), device mounting, QC and manufacturing documentation specifications prepared for owner review. Not sent to the supplier; not factory approved.", evidence_state: "review_pending", source_type: "smashpro", occurred_at: "2026-12-08", ...hq }),
     // Dec 9: owner-recorded order milestone. Sanitized: no amounts, seller, order
     // number, payment method or dispatch location (all held privately in Digital HQ).
     // "planning" + "submitted": it records the event without completing any stage.
-    rec({ id: `${p}-ev-order`, kind: "evidence", title: "Prototype order and initial payment record", detail: "Owner-recorded. The prototype order was created on the supplier platform and an initial payment was submitted. Settlement confirmation is pending. Order and payment records are held privately in Digital HQ.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", ...hq }),
-    rec({ id: `${p}-event-order`, kind: "lifecycle_event", stage_id: "order_placed", event_type: "planning", title: "Prototype order created; initial payment submitted", detail: "Both concept references are attached to the order. Written confirmation of one sample per model, settlement of the initial payment, factory design approval, manufacturing, quality control, final payment, shipment and commissioning remain pending. Placing the order does not complete artwork, material, size or factory-proof approval.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", evidence_ids: [`${p}-ev-order`] }),
+    rec({ id: `${p}-ev-order`, kind: "evidence", title: "Prototype order record", detail: "Owner-recorded prototype order created. Supporting procurement records are held privately in Digital HQ.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", ...hq }),
+    rec({ id: `${p}-event-order`, kind: "lifecycle_event", stage_id: "order_placed", event_type: "planning", title: "Prototype order recorded", detail: "Both concept references are attached to the order. Written confirmation of one sample per model, factory design approval, manufacturing acceptance, quality control, shipment and commissioning remain pending. Placing the order does not complete artwork, material, size or factory-proof approval.", evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-09", evidence_ids: [`${p}-ev-order`] }),
     // Dec 10: owner-approved identifier standard and model-specific assignment direction.
     rec({ id: `${p}-ev-identifier`, kind: "evidence", title: "Canonical identifier approval", detail: `Owner approved WRK as the Workwear category and VST as the vest product type. ${a} replaces ${m.model.developmentReference}, which stays a historical development reference. The proposed WWR codes are retired.`, evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-10" }),
     rec({ id: `${p}-event-identifier`, kind: "lifecycle_event", stage_id: "design_review", event_type: "planning", title: `Canonical identifier ${a} approved`, detail: `Owner-approved identifier. ${m.model.developmentReference} is kept as a historical development reference for procurement and order reconciliation. An identifier decision is not a product, artwork or factory approval.`, decision: `Canonical identifier ${a}`, evidence_state: "submitted", source_type: "smashpro", occurred_at: "2026-12-10", evidence_ids: [`${p}-ev-identifier`] }),
@@ -288,7 +288,7 @@ function build(m: Model): CanonicalPassport {
       hero_media_id: `${p}-concept-render`,
       current_lifecycle_stage: "design_review",
       status_label: workwearPublicState,
-      status_detail: "Owner design direction selected December 8, 2026. Prototype order created and initial payment submitted December 9, 2026; settlement confirmation pending. First physical prototype evidence (supplier photographs and walkthrough video) received December 26, 2026; design verification and QC pending. Factory design approval, branding approval, material and size approval, device fitment, final quality acceptance, final payment, shipment, commissioning and media release are pending.",
+      status_detail: "Owner design direction selected December 8, 2026. Prototype order recorded December 9, 2026. First physical prototype evidence (supplier photographs and walkthrough video) received December 26, 2026; design verification and QC pending. Factory design approval, branding approval, material and size approval, device fitment, final quality acceptance, shipment, commissioning and media release are pending.",
       public_path: m.model.publicPath,
       edition: m.edition,
       overview: m.overview,
@@ -304,7 +304,7 @@ function build(m: Model): CanonicalPassport {
         identity: { eyebrow: "Identity", title: m.model.name, description: `Official product identifier ${a} in the Workwear (WRK) category, vest (VST) product type. A catalog product, not a fleet asset. Digital HQ allocates the permanent Passport ID; each issued garment gets its own serial on receipt.` },
         configuration: { eyebrow: "Design direction", title: "Owner-selected direction, not factory approved", description: "Each item stays under review until supplier reconfirmation, official artwork and a factory proof exist." },
         partners: { eyebrow: "Supplier", title: "Prototype supplier", description: "Supplier identity and commercial terms are held privately in Digital HQ." },
-        journey: { eyebrow: "Manufacturing journey", title: "Two samples, one shared procurement", description: `Both Workwear models are linked prototype lines in one shared procurement. Package costs are not divided between the models. The shared journey is presented once on the Workwear collection page.` },
+        journey: { eyebrow: "Manufacturing journey", title: "Two samples, one shared procurement", description: `Both Workwear models are linked prototype lines in one shared procurement. The shared journey is presented once on the Workwear collection page.` },
         specifications: { eyebrow: "Specifications", title: "Construction, mounting, devices and care", description: "Pending values are listed as pending rather than estimated." },
         fieldTests: { eyebrow: "Fitment and field evaluation", title: "Planned after receipt", description: "Every check is planned. None has been performed." },
         media: { eyebrow: "Media", title: "Concept renders, then evidence", description: `The images shown are conceptual presentations derived from the owner-selected renders, front and rear, ${m.model.brandPatches === "applied" ? "with the official SmashPro badge placed digitally on the brand patches" : "with brand patches shown blank"}. Supplier photographs and a walkthrough video of the assembled prototype were received on December 26, 2026 and are archived privately; they are not shown until release clearance is documented.` },
@@ -314,7 +314,7 @@ function build(m: Model): CanonicalPassport {
       gates: sharedGates,
       restrictions: [
         ...m.restrictions,
-        "Supplier-assembled prototype evidence received December 26, 2026. Not design-verified, quality accepted, received or field evaluated. Final payment has not been made.",
+        "Supplier-assembled prototype evidence received December 26, 2026. Not design-verified, quality accepted, received or field evaluated.",
         "No safety certification or high-visibility standard compliance is claimed.",
         "Not cleared for operational use. Body camera streaming and radio integration are not operational.",
         "Concept renders are not supplier photographs, factory proofs or manufactured product.",
