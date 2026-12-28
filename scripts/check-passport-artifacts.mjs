@@ -46,6 +46,20 @@ try {
     }
     assert.ok(bundle.includes('"/equipment/workwear/"'), 'Released navigation link missing');
   }
+  // Do not reject legitimate fleet lifecycle labels in shared assets (e.g. NYASI).
+  const uniqueWorkwearCommercial = /(?:Prototype order created; initial payment submitted|Order placed; final payment held|Supplier confirmed two colours without extra colour charge|Supplier confirmed two colours at no extra colour charge|Prototype order and initial payment record)/i;
+  const workwearRouteArtifact = /^workwear(?:[\/\\\\]|$)/i;
+  const workwearCommercial = /\b(?:payment|settlement|Alibaba|sample credit|extra colour charge|commercial quotation)\b/i;
+  const privateWorkwearCommercialWording = (artifact, contents) =>
+    uniqueWorkwearCommercial.test(contents) ||
+    (workwearRouteArtifact.test(artifact) && workwearCommercial.test(contents));
+  // Guard both the positive and negative branches before inspecting built output.
+  assert.equal(privateWorkwearCommercialWording('assets/catalog.js', 'Alibaba Order Created'), false, 'NYASI lifecycle must not block catalog validation');
+  assert.equal(privateWorkwearCommercialWording('sp-nyasi-26.html', 'Final payment has not been made'), false);
+  assert.equal(privateWorkwearCommercialWording('workwear/sp-wrk-vst-001/index.html', 'Alibaba order created'), true);
+  assert.equal(privateWorkwearCommercialWording('workwear/index.html', 'Payment settlement confirmation'), true);
+  assert.equal(privateWorkwearCommercialWording('assets/catalog.js', 'Prototype order and initial payment record'), true);
+  assert.equal(privateWorkwearCommercialWording('workwear/index.html', 'Prototype order recorded'), false);
   const inspectTextArtifact = /(?:\.(?:html?|json|js|mjs|cjs|css|map|svg|xml|txt|webmanifest)|(?:^|[/\\])\.htaccess)$/i;
   for (const artifact of readdirSync(out, {recursive:true, encoding:'utf8'})) {
     assert.ok(!heldWorkwearIdentifiers.test(artifact), 'Held workwear filename in production output');
@@ -53,8 +67,10 @@ try {
     if (inspectTextArtifact.test(artifact) && statSync(file).isFile()) {
       const contents = readFileSync(file,'utf8');
       assert.ok(!heldWorkwearIdentifiers.test(contents), 'Held workwear identifier in production artifact: ' + artifact);
-      // Workwear-specific historical phrases: avoid rejecting unrelated fleet payment records.
-      assert.ok(!/(?:Prototype order created; initial payment submitted|Order placed; final payment held|Payment settlement confirmation|Supplier confirmed two colours without extra colour charge|Supplier confirmed two colours at no extra colour charge|Prototype order and initial payment record|Alibaba order created|Final payment has not been made)/i.test(contents), 'Private Workwear commercial wording in public artifact: ' + artifact);
+      // Unique historical Workwear phrases can be checked in shared bundles. Generic
+      // commercial words are checked only on Workwear route artifacts; the separate
+      // connected-workwear test checks projected records, journey and rendered views.
+      assert.ok(!privateWorkwearCommercialWording(artifact, contents), 'Private Workwear commercial wording in public artifact: ' + artifact);
     }
   }
   assert.match(bundle,/data-passport-renderer/);
