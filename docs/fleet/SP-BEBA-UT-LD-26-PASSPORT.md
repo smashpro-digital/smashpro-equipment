@@ -3,7 +3,7 @@
 > **SmashPro Fleet Equipment Passport**<br>
 > Status: Acquired · Commissioning Pending<br>
 > Lifecycle: Acquired · Commissioning: Pending · Dispatch: Restricted<br>
-> Last Updated: 2026-12-22
+> Last Updated: 2026-12-28
 
 Live Passport: <https://smashpro.app/equipment/sp-beba-ut-ld-26.html> · Equipment Showcase: <https://smashpro.app/equipment/#trailers-transport>
 
@@ -80,6 +80,30 @@ Certified GVWR and GAWR · verified empty weight · receiver rating and size · 
 
 - **SP-HUDUMA-27 HUDUMA**: moved the trailer from the dealer; first planned tow vehicle. Association, not exclusive assignment. Each driver, tow vehicle, trailer, job and load combination is qualified separately.
 - **SP-FS-UTL-001**: four-month commercial field study (pallet collection, material transport, retail delivery, Home Services logistics, light haul-away), ending in a buyout, continue or return decision.
+
+## Cargo securement — DC Cargo in-kind equipment evaluation (December 28, 2026)
+
+**Supplier support approved in writing · shipment pending · evaluation proposed · affiliate review pending.**
+
+[DC Cargo](https://dccargomall.com/) previously supplied green ratchet straps purchased by SmashPro. Original field-use product photographs were shared with the supplier on December 28. The photographs are evidence of use, not proof of a safe or rated cargo-securement configuration.
+
+DC Cargo agreed in writing to provide the following hardware at no cost on December 28. Its revised same-day quote lists the quantities and full discounts below; the receiving details were confirmed directly to the supplier. The quote and correspondence are retained in private records; no tracking or delivery confirmation has been received.
+
+| Item | SKU | Quantity | Quoted value | Net price |
+|---|---|---:|---:|---:|
+| 5-ft black powder-coated horizontal E-Track rail | 5HETP | 2 | $43.98 | $0.00 |
+| E-Track backing plate | ETP | 6 | $35.94 | $0.00 |
+| **Hardware subtotal** | | **8** | **$79.92** | **$0.00** |
+
+Revised quote: $79.92 discount, $0.00 shipping, $0.00 tax, $0.00 order total. Carrier, tracking number, delivery estimate, receipt and inspection remain pending. This is in-kind hardware support, not a cash payment, receipt of goods, exclusive supplier arrangement or signed affiliate agreement. No O-rings or recessed D-rings are included in this quote.
+
+### Evaluation and installation status
+
+- The proposed 120-day field evaluation would begin after verified installation and commissioning of the new anchors, subject to supplier agreement; no start/end date or deliverables have been contractually confirmed. Proposed evidence: baseline and inspection photographs, documented fitment, handling, durability and corrosion observations, and an end-of-evaluation report.
+- Affiliate opportunity is under DC Cargo's internal review; no approved referral link, promotional code, commission, exclusivity or official affiliate designation. Keep this workstream distinct from the existing Strapinno field-evaluation agreement. Disclose in-kind support in any subsequently authorized content; no public partner badge or promotional release is authorized by this record.
+- Two existing galvanized horizontal E-Track rails are owner-reported as provisionally positioned using four 1½-inch SD connector screws per rail. The installed anchor rating is unverified; these rails are not commissioned. The black rails and backing plates are not received, installed or commissioned. Separately sourced black recessed D-rings remain unverified for installation, and the proposed rail-mounted toolbox is a separate upgrade.
+- Manufacturer mounting instructions, compatible fasteners and spacing, backing plate placement, allowable load directions and working load limits have been requested. Verify the deck, crossmembers, under-deck clearances and wiring, attachment/load path and lessor's written approval before modifications. Do not derive installed anchor capacity from screw count, strap webbing markings or component ratings.
+- Receipt, inspection, approved fitment and installation, and load-specific verification are distinct gates. No unverified anchor is approved for road cargo restraint; existing asset commissioning and dispatch restrictions remain in force. Reconcile with Digital HQ [#570](https://github.com/smashpro-digital/digital-hq/issues/570), [#546](https://github.com/smashpro-digital/digital-hq/issues/546) and [#575](https://github.com/smashpro-digital/digital-hq/issues/575) before any change in readiness.
 
 ## Media
 
